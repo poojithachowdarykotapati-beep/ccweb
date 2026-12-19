@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Refined custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(107, 114, 128, 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(107, 114, 128, 0.5);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.25);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 163, 175, 0.4);
+}
+
+/* Clean card utility — transition only border & shadow to avoid dark-mode flash */
+.editorial-card {
+  @apply bg-white dark:bg-surface-dark border border-gray-200/80 dark:border-gray-800/80 rounded-xl shadow-card transition-[border-color,box-shadow] duration-150;
+}
+
+.editorial-card-hover {
+  @apply hover:border-gray-300 dark:hover:border-gray-700 hover:shadow-card-hover;
+}
+
+/* Code editor font styling */
+.code-editor-area {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  tab-size: 4;
+  -moz-tab-size: 4;
+}
+
+/* Subtle paper grid background for hero accents */
+.subtle-grid {
+  background-image: linear-gradient(to right, rgba(30, 58, 138, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 58, 138, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.dark .subtle-grid {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Print stylesheet for ATS Resume / Profile */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .editorial-card {
+    border: 1px solid #d1d5db !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}
+
+/* Simple fade-in animation (no forwards transform so fixed children stay viewport-relative) */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-view {
+  animation: fadeSlideUp 0.2s ease-out;
+}
+
+/* Console table formatting */
+.console-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.console-table th {
+  text-align: left;
+  padding: 8px 12px;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(156, 163, 175, 0.35);
+  white-space: nowrap;
+}
+
+.console-table td {
+  padding: 7px 12px;
+  border-bottom: 1px solid rgba(156, 163, 175, 0.16);
+  white-space: nowrap;
+}
+
+.console-table tr:last-child td {
+  border-bottom: none;
+}
