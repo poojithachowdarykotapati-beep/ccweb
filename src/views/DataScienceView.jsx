@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   Database,
   BookOpen,
@@ -14,18 +14,14 @@ import {
   ExternalLink,
   Search,
   Play,
-  RotateCcw,
-  Copy,
-  Check,
   Loader2,
-  Upload,
   FileText,
-  Image as ImageIcon,
   Table2,
 } from 'lucide-react';
 import { MODULES, EXPERIMENTS, TOOLS, DATASETS } from '../data/libraryData';
-import { runPythonCode, runSqlQuery } from '../utils/pyodideEngine';
+import { runSqlQuery } from '../utils/pyodideEngine';
 import PdfViewer from '../components/PdfViewer';
+import AdvancedPythonCompiler from '../components/AdvancedPythonCompiler';
 
 const SQL_PRESETS = [
   { label: 'All Students', sql: 'SELECT * FROM students LIMIT 15;' },
@@ -70,6 +66,7 @@ export default function DataScienceView({
     if (exp) {
       return (
         <ExperimentLab
+          key={exp.id}
           exp={exp}
           onBack={() => {
             setTab('experiments');
@@ -347,47 +344,6 @@ function ExperimentsTab({ onOpenExp }) {
 /* ---------- INTERACTIVE PYTHON LAB ---------- */
 function ExperimentLab({ exp, onBack }) {
   const [activePart, setActivePart] = useState(exp.subExperiments[0]);
-  const [code, setCode] = useState(exp.subExperiments[0].codeContent);
-  const [rightTab, setRightTab] = useState('console');
-  const [running, setRunning] = useState(false);
-  const [status, setStatus] = useState('');
-  const [output, setOutput] = useState(null);
-  const [copied, setCopied] = useState(false);
-  const [uploadedFiles, setUploadedFiles] = useState({});
-  const fileRef = useRef(null);
-
-  const selectPart = (sub) => {
-    setActivePart(sub);
-    setCode(sub.codeContent);
-    setOutput(null);
-    setStatus('');
-  };
-
-  const handleRun = async () => {
-    setRunning(true);
-    setRightTab('console');
-    try {
-      const res = await runPythonCode(code, { extraFiles: uploadedFiles, onStatus: setStatus });
-      setOutput(res);
-      if (res.plots.length > 0 && !res.stdout.trim() && !res.error) setRightTab('plots');
-      setStatus(`Done (${res.durationMs}ms)`);
-    } catch (err) {
-      setOutput({ stdout: '', stderr: '', error: err?.message || String(err), plots: [], durationMs: 0 });
-      setStatus('Error');
-    } finally {
-      setRunning(false);
-    }
-  };
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(code);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
-    } catch {
-      // ignore
-    }
-  };
 
   return (
     <div className="space-y-5 animate-view">
@@ -395,13 +351,13 @@ function ExperimentLab({ exp, onBack }) {
         <div className="space-y-1">
           <button
             onClick={onBack}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-accent-700"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-cyan-400"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to Data Science Experiments
           </button>
-          <h1 className="font-display text-xl sm:text-2xl font-bold text-ink dark:text-ink-dark">
-            <span className="font-mono text-accent-700 dark:text-accent-300 mr-2">{exp.code}</span>
+          <h1 className="font-display text-xl sm:text-2xl font-bold text-ink dark:text-white">
+            <span className="font-mono text-indigo-600 dark:text-cyan-300 mr-2">{exp.code}</span>
             {exp.title}
           </h1>
         </div>
@@ -411,15 +367,15 @@ function ExperimentLab({ exp, onBack }) {
             href={exp.flipbookUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-surface-dark px-3 py-1.5 text-xs font-medium hover:bg-slate-50 dark:hover:bg-slate-800"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200/70 dark:border-white/10 bg-white/75 dark:bg-white/5 px-3 py-1.5 text-xs font-medium hover:border-cyan-400/50"
           >
-            <BookOpenCheck className="h-3.5 w-3.5 text-accent-700 dark:text-accent-300" />
+            <BookOpenCheck className="h-3.5 w-3.5 text-indigo-600 dark:text-cyan-300" />
             Flipbook
           </a>
           <a
             href={exp.pdfUrl}
             download={exp.pdfFile}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-surface-dark px-3 py-1.5 text-xs font-medium hover:bg-slate-50 dark:hover:bg-slate-800"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200/70 dark:border-white/10 bg-white/75 dark:bg-white/5 px-3 py-1.5 text-xs font-medium hover:border-cyan-400/50"
           >
             <Download className="h-3.5 w-3.5" />
             {exp.pdfFile}
@@ -432,11 +388,11 @@ function ExperimentLab({ exp, onBack }) {
         {exp.subExperiments.map((sub) => (
           <button
             key={sub.id}
-            onClick={() => selectPart(sub)}
-            className={`rounded-lg px-3 py-1.5 font-mono text-xs font-medium whitespace-nowrap transition-colors border ${
+            onClick={() => setActivePart(sub)}
+            className={`rounded-lg px-3 py-1.5 font-mono text-xs font-medium whitespace-nowrap transition-all border ${
               sub.id === activePart.id
-                ? 'bg-accent-700 border-accent-700 text-white'
-                : 'bg-white dark:bg-surface-dark border-slate-200 dark:border-slate-700 text-ink-secondary hover:border-slate-300'
+                ? 'btn-aurora border-transparent text-white'
+                : 'bg-white/75 dark:bg-white/5 border-indigo-200/70 dark:border-white/10 text-ink-secondary dark:text-slate-300 hover:border-cyan-400/50'
             }`}
           >
             {sub.code}
@@ -444,162 +400,18 @@ function ExperimentLab({ exp, onBack }) {
         ))}
       </div>
 
-      <div className="grid xl:grid-cols-12 gap-5 items-start">
-        {/* Code Editor */}
-        <div className="xl:col-span-7 clean-card overflow-hidden">
-          <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50">
-            <span className="text-xs font-semibold text-ink dark:text-ink-dark truncate">
-              {activePart.fullName}
-            </span>
-            <div className="flex items-center gap-1.5">
-              <button
-                onClick={handleCopy}
-                className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-surface-dark px-2.5 py-1.5 text-[11px] font-medium inline-flex items-center gap-1"
-              >
-                {copied ? <Check className="h-3 w-3 text-emerald-600" /> : <Copy className="h-3 w-3" />}
-                Copy
-              </button>
-              <button
-                onClick={() => setCode(activePart.codeContent)}
-                className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-surface-dark px-2.5 py-1.5 text-[11px] font-medium inline-flex items-center gap-1"
-              >
-                <RotateCcw className="h-3 w-3" />
-                Reset
-              </button>
-              <button
-                onClick={handleRun}
-                disabled={running}
-                className="rounded-lg bg-accent-700 hover:bg-accent-800 disabled:opacity-60 px-3.5 py-1.5 text-xs font-semibold text-white inline-flex items-center gap-1.5"
-              >
-                {running ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Play className="h-3.5 w-3.5 fill-current" />}
-                {running ? 'Running...' : 'Run Code'}
-              </button>
-            </div>
-          </div>
-
-          <textarea
-            value={code}
-            onChange={(e) => setCode(e.target.value)}
-            spellCheck={false}
-            rows={17}
-            className="code-editor-area w-full bg-[#0D1117] text-slate-100 p-4 text-[13px] leading-relaxed focus:outline-none resize-y"
-          />
-
-          <div className="flex items-center justify-between px-4 py-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 text-[11px]">
-            <button
-              onClick={() => fileRef.current?.click()}
-              className="inline-flex items-center gap-1 font-medium text-ink-secondary hover:text-ink"
-            >
-              <Upload className="h-3 w-3" /> Upload CSV
-            </button>
-            <input
-              ref={fileRef}
-              type="file"
-              accept=".csv,.json,.txt,.html"
-              className="hidden"
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                if (!file) return;
-                const r = new FileReader();
-                r.onload = () => {
-                  setUploadedFiles((p) => ({ ...p, [file.name]: String(r.result || '') }));
-                  setStatus(`Mounted ${file.name}`);
-                };
-                r.readAsText(file);
-              }}
-            />
-            <span className="font-mono text-ink-muted">{status || 'Python 3.12 (Pyodide)'}</span>
-          </div>
-        </div>
-
-        {/* Output / Plots / PDF */}
-        <div className="xl:col-span-5 clean-card overflow-hidden">
-          <div className="flex border-b border-slate-200 dark:border-slate-800 px-2 bg-slate-50/70 dark:bg-slate-900/50">
-            {[
-              { id: 'console', label: 'Console', icon: Terminal },
-              { id: 'plots', label: `Plots${output?.plots?.length ? ` (${output.plots.length})` : ''}`, icon: ImageIcon },
-              { id: 'pdf', label: 'Lab PDF', icon: FileText },
-            ].map((t) => {
-              const Icon = t.icon;
-              return (
-                <button
-                  key={t.id}
-                  onClick={() => setRightTab(t.id)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-3 text-xs font-semibold border-b-2 ${
-                    rightTab === t.id
-                      ? 'border-accent-700 text-accent-800 dark:border-accent-300 dark:text-accent-200'
-                      : 'border-transparent text-ink-muted hover:text-ink'
-                  }`}
-                >
-                  <Icon className="h-3.5 w-3.5" />
-                  {t.label}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="p-4 min-h-[380px] max-h-[520px] overflow-y-auto">
-            {rightTab === 'console' && (
-              <>
-                {!output && !running && (
-                  <div className="py-16 text-center text-xs text-ink-muted">
-                    Click <strong className="text-accent-700 dark:text-accent-300">Run Code</strong> to execute in your browser.
-                  </div>
-                )}
-                {running && (
-                  <div className="flex items-center gap-2 text-xs text-accent-700 dark:text-accent-300 p-3 rounded-lg bg-accent-50 dark:bg-accent-950/40">
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                    {status || 'Loading Python runtime...'}
-                  </div>
-                )}
-                {output && (
-                  <div className="space-y-3">
-                    {output.stdout && (
-                      <pre className="rounded-lg bg-[#0D1117] text-emerald-200 p-3.5 font-mono text-xs overflow-x-auto whitespace-pre">
-                        {output.stdout}
-                      </pre>
-                    )}
-                    {output.stderr && (
-                      <pre className="rounded-lg bg-amber-950/80 text-amber-200 p-3.5 font-mono text-xs overflow-x-auto whitespace-pre-wrap">
-                        {output.stderr}
-                      </pre>
-                    )}
-                    {output.error && (
-                      <pre className="rounded-lg bg-rose-950/90 text-rose-100 p-3.5 font-mono text-xs overflow-x-auto whitespace-pre-wrap">
-                        {output.error}
-                      </pre>
-                    )}
-                  </div>
-                )}
-              </>
-            )}
-
-            {rightTab === 'plots' && (
-              <div className="space-y-3">
-                {output?.plots?.length ? (
-                  output.plots.map((b64, i) => (
-                    <div key={i} className="rounded-lg border border-slate-200 bg-white p-2">
-                      <img src={`data:image/png;base64,${b64}`} alt={`Plot ${i + 1}`} className="w-full h-auto rounded" />
-                    </div>
-                  ))
-                ) : (
-                  <div className="py-16 text-center text-xs text-ink-muted">No plots generated yet.</div>
-                )}
-              </div>
-            )}
-
-            {rightTab === 'pdf' && (
-              <PdfViewer
-                url={exp.pdfUrl}
-                fileName={exp.pdfFile}
-                title={exp.fullTitle}
-                flipbookUrl={exp.flipbookUrl}
-                initialHeight={400}
-              />
-            )}
-          </div>
-        </div>
-      </div>
+      <AdvancedPythonCompiler
+        title={activePart.fullName}
+        subtitle="Python 3.12 • All DS Packages Auto-Installed • Matplotlib Plots • Datasets Mounted"
+        initialCode={activePart.codeContent}
+        downloadName={`${activePart.code.replace(/[^a-zA-Z0-9_-]/g, '_')}.py`}
+        pdfMeta={{
+          url: exp.pdfUrl,
+          fileName: exp.pdfFile,
+          title: exp.fullTitle,
+          flipbookUrl: exp.flipbookUrl,
+        }}
+      />
     </div>
   );
 }

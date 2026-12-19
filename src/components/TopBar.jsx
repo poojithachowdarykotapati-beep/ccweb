@@ -5,6 +5,7 @@ import { PROFILE } from '../data/libraryData';
 function getBreadcrumb(route) {
   if (route === 'home') return { parent: 'Library', label: 'Home' };
   if (route === 'subjects') return { parent: 'Library', label: 'Subjects' };
+  if (route === 'compiler') return { parent: 'Library', label: 'Python Compiler' };
   if (route === 'subjects/cc') return { parent: 'Subjects', label: 'Cloud Computing' };
   if (route === 'subjects/ds') return { parent: 'Subjects', label: 'Data Science' };
   if (route.startsWith('experiment/')) {
@@ -32,7 +33,7 @@ export default function TopBar({
   const crumb = getBreadcrumb(activeRoute);
 
   return (
-    <header className="no-print sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between border-b border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-surface-dark/90 backdrop-blur-md px-4 sm:px-6 lg:px-8">
+    <header className="no-print sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between border-b border-indigo-200/60 dark:border-white/10 bg-white/70 dark:bg-[#090F20]/70 backdrop-blur-xl px-4 sm:px-6 lg:px-8">
       <div className="flex items-center gap-3 min-w-0">
         <button
           onClick={onOpenMobile}

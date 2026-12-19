@@ -12,13 +12,13 @@ export function loadLibraryState() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) {
       return {
-        theme: 'light',
+        theme: 'dark',
         ccData: { ...DEFAULT_CC_DATA },
       };
     }
     const parsed = JSON.parse(raw);
     return {
-      theme: parsed.theme === 'dark' ? 'dark' : 'light',
+      theme: parsed.theme === 'light' ? 'light' : 'dark',
       ccData: {
         modules: Array.isArray(parsed.ccData?.modules) ? parsed.ccData.modules : [],
         experiments: Array.isArray(parsed.ccData?.experiments) ? parsed.ccData.experiments : [],
@@ -28,7 +28,7 @@ export function loadLibraryState() {
     };
   } catch {
     return {
-      theme: 'light',
+      theme: 'dark',
       ccData: { ...DEFAULT_CC_DATA },
     };
   }

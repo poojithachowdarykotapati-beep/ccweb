@@ -36,7 +36,7 @@ export default function HomeView({ onNavigate, ccData }) {
             <span>{PROFILE.department}</span>
           </div>
 
-          <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-ink dark:text-ink-dark leading-[1.15]">
+          <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.1] gradient-title">
             Poojitha&rsquo;s Digital Library
           </h1>
 
@@ -47,10 +47,16 @@ export default function HomeView({ onNavigate, ccData }) {
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <button
               onClick={() => onNavigate('subjects')}
-              className="inline-flex items-center gap-2 rounded-lg bg-accent-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent-800 transition-colors"
+              className="btn-aurora inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold text-white"
             >
               Browse Subjects
               <ArrowRight className="h-4 w-4" />
+            </button>
+            <button
+              onClick={() => onNavigate('compiler')}
+              className="inline-flex items-center gap-2 rounded-lg border border-indigo-200/80 dark:border-cyan-400/35 bg-white/70 dark:bg-cyan-500/10 px-4 py-2.5 text-sm font-medium text-indigo-700 dark:text-cyan-200 hover:border-cyan-400 transition-colors"
+            >
+              Python Compiler
             </button>
             <button
               onClick={() => onNavigate('certifications')}
