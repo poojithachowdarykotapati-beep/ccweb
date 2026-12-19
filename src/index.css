@@ -29,124 +29,79 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(192, 132, 252, 0.35);
+  background: rgba(146, 57, 97, 0.4);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(251, 113, 133, 0.55);
+  background: rgba(150, 233, 239, 0.65);
 }
 
-/* Animated Prism Aurora Ribbons */
-.prism-orb {
+/* Subtle warm berry & icy-cyan ambient depth blobs */
+.poli-glow {
   position: absolute;
   border-radius: 9999px;
   filter: blur(115px);
   will-change: transform;
 }
 
-.prism-orb-rose {
+.poli-glow-berry {
   width: 44vw;
   height: 44vw;
   max-width: 600px;
   max-height: 600px;
   top: -16%;
-  left: -8%;
-  background: radial-gradient(circle, rgba(251, 113, 133, 0.28), transparent 70%);
-  animation: prismDriftA 18s ease-in-out infinite alternate;
+  left: -10%;
+  background: radial-gradient(circle, rgba(146, 57, 97, 0.42), transparent 70%);
+  animation: poliDriftA 20s ease-in-out infinite alternate;
 }
 
-.prism-orb-lavender {
+.poli-glow-ice {
+  width: 38vw;
+  height: 38vw;
+  max-width: 520px;
+  max-height: 520px;
+  top: 10%;
+  right: -10%;
+  background: radial-gradient(circle, rgba(150, 233, 239, 0.2), transparent 70%);
+  animation: poliDriftB 24s ease-in-out infinite alternate;
+}
+
+.poli-glow-plum {
   width: 46vw;
   height: 46vw;
-  max-width: 640px;
-  max-height: 640px;
-  top: 8%;
-  right: -12%;
-  background: radial-gradient(circle, rgba(192, 132, 252, 0.3), transparent 70%);
-  animation: prismDriftB 22s ease-in-out infinite alternate;
+  max-width: 620px;
+  max-height: 620px;
+  bottom: -20%;
+  left: 24%;
+  background: radial-gradient(circle, rgba(146, 57, 97, 0.3), transparent 72%);
+  animation: poliDriftA 26s ease-in-out infinite alternate-reverse;
 }
 
-.prism-orb-mint {
-  width: 40vw;
-  height: 40vw;
-  max-width: 540px;
-  max-height: 540px;
-  bottom: -16%;
-  left: 18%;
-  background: radial-gradient(circle, rgba(94, 234, 212, 0.22), transparent 70%);
-  animation: prismDriftA 25s ease-in-out infinite alternate-reverse;
-}
-
-.prism-orb-peach {
-  width: 34vw;
-  height: 34vw;
-  max-width: 460px;
-  max-height: 460px;
-  bottom: 10%;
-  right: 14%;
-  background: radial-gradient(circle, rgba(253, 186, 116, 0.22), transparent 70%);
-  animation: prismDriftB 20s ease-in-out infinite alternate-reverse;
-}
-
-@keyframes prismDriftA {
+@keyframes poliDriftA {
   0% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(45px, 28px, 0) scale(1.1); }
-  100% { transform: translate3d(-20px, 52px, 0) scale(0.96); }
+  100% { transform: translate3d(48px, 32px, 0) scale(1.08); }
 }
 
-@keyframes prismDriftB {
-  0% { transform: translate3d(0, 0, 0) scale(1.05); }
-  50% { transform: translate3d(-52px, -28px, 0) scale(0.95); }
-  100% { transform: translate3d(24px, -46px, 0) scale(1.12); }
+@keyframes poliDriftB {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-44px, -28px, 0) scale(1.1); }
 }
 
-/* Animated undulating silk aurora wave curtain */
-.aurora-wave-ribbon {
-  position: absolute;
-  inset: -20%;
-  background: linear-gradient(
-    118deg,
-    transparent 18%,
-    rgba(251, 113, 133, 0.22) 32%,
-    rgba(192, 132, 252, 0.26) 48%,
-    rgba(94, 234, 212, 0.22) 64%,
-    rgba(253, 186, 116, 0.16) 76%,
-    transparent 88%
-  );
-  filter: blur(75px);
-  animation: ribbonSway 14s ease-in-out infinite alternate;
-  will-change: transform;
-}
-
-@keyframes ribbonSway {
-  0% { transform: translate3d(-6%, -4%, 0) rotate(-6deg) scale(1); }
-  50% { transform: translate3d(5%, 3%, 0) rotate(3deg) scale(1.08); }
-  100% { transform: translate3d(-2%, 6%, 0) rotate(-3deg) scale(1.02); }
-}
-
-/* Delicate micro-dot backdrop grid */
-.sparkle-grid {
-  background-image: radial-gradient(rgba(192, 132, 252, 0.16) 1px, transparent 1px);
-  background-size: 30px 30px;
-  mask-image: radial-gradient(ellipse 85% 75% at 50% 42%, #000 25%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 42%, #000 25%, transparent 100%);
-}
-
-/* Frosted Prism Glass Cards with subtle specular hover sheen */
+/* Signature Polisync frosted hairline cards */
 .clean-card,
 .editorial-card {
-  @apply bg-white/75 dark:bg-[#140E26]/60 backdrop-blur-xl border border-fuchsia-200/60 dark:border-white/10 rounded-2xl shadow-card transition-[border-color,box-shadow] duration-200 relative overflow-hidden;
+  @apply bg-white/80 dark:bg-[#2A1826]/70 backdrop-blur-xl border border-[#3D2437]/10 dark:border-[#FAF8F9]/15 rounded-2xl shadow-card transition-[border-color,box-shadow] duration-200 relative overflow-hidden;
 }
 
 .dark .clean-card,
 .dark .editorial-card {
-  box-shadow: 0 10px 36px -10px rgba(4, 1, 14, 0.55), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 36px -12px rgba(12, 4, 10, 0.55), inset 0 1px 0 0 rgba(250, 248, 249, 0.08);
 }
 
 .clean-card-hover:hover,
 .editorial-card-hover:hover {
-  @apply border-fuchsia-400/70 dark:border-rose-300/45 shadow-card-hover;
+  @apply border-[#923961]/50 dark:border-[#96E9EF]/55 shadow-card-hover;
 }
 
 .clean-card-hover::after,
@@ -156,9 +111,9 @@
   inset: 0;
   background: linear-gradient(
     115deg,
-    transparent 30%,
-    rgba(255, 255, 255, 0.14) 50%,
-    transparent 70%
+    transparent 32%,
+    rgba(150, 233, 239, 0.14) 50%,
+    transparent 68%
   );
   transform: translateX(-120%);
   transition: transform 0.65s ease;
@@ -170,41 +125,44 @@
   transform: translateX(120%);
 }
 
-/* Animated shimmering headline text (Rose-Gold → Lavender → Mint!) */
+/* Soft Editorial Display Headline (Fraunces + Berry/Ice shimmer) */
 .gradient-title {
-  background: linear-gradient(120deg, #e11d48 0%, #9333ea 38%, #0d9488 72%, #e11d48 100%);
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  background: linear-gradient(115deg, #3D2437 0%, #923961 48%, #1C7C88 85%, #3D2437 100%);
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: shimmerFlow 7s linear infinite;
+  animation: titleFlow 8s linear infinite;
 }
 
 .dark .gradient-title {
-  background: linear-gradient(120deg, #fda4af 0%, #d8b4fe 38%, #5eead4 72%, #fda4af 100%);
+  background: linear-gradient(115deg, #FAF8F9 0%, #96E9EF 45%, #F2A6C4 80%, #FAF8F9 100%);
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: shimmerFlow 7s linear infinite;
+  animation: titleFlow 8s linear infinite;
 }
 
-@keyframes shimmerFlow {
+@keyframes titleFlow {
   0% { background-position: 0% center; }
   100% { background-position: 220% center; }
 }
 
-/* Luminous animated primary button */
+/* Signature Berry -> Icy Cyan action button */
 .btn-aurora {
-  background: linear-gradient(120deg, #ec4899 0%, #9333ea 50%, #14b8a6 100%);
+  background: linear-gradient(120deg, #923961 0%, #6E2647 55%, #2D8E9B 100%);
   background-size: 200% 200%;
   transition: background-position 0.4s ease, box-shadow 0.25s ease, opacity 0.2s ease;
-  box-shadow: 0 6px 22px -4px rgba(236, 72, 153, 0.45);
+  box-shadow: 0 8px 24px -6px rgba(146, 57, 97, 0.55);
 }
 
 .btn-aurora:hover {
   background-position: 100% 0%;
-  box-shadow: 0 10px 30px -4px rgba(192, 132, 252, 0.55);
+  box-shadow: 0 10px 28px -6px rgba(150, 233, 239, 0.45);
 }
 
 .code-editor-area {
@@ -232,13 +190,13 @@
   text-align: left;
   padding: 9px 14px;
   font-weight: 600;
-  border-bottom: 1px solid rgba(192, 132, 252, 0.25);
+  border-bottom: 1px solid rgba(150, 233, 239, 0.28);
   white-space: nowrap;
 }
 
 .console-table td {
   padding: 8px 14px;
-  border-bottom: 1px solid rgba(192, 132, 252, 0.12);
+  border-bottom: 1px solid rgba(250, 248, 249, 0.1);
   white-space: nowrap;
 }
 
@@ -249,7 +207,7 @@
 @media print {
   body {
     background: #ffffff !important;
-    color: #0f172a !important;
+    color: #3d2437 !important;
   }
   .no-print {
     display: none !important;
@@ -261,7 +219,7 @@
   }
   .clean-card,
   .editorial-card {
-    border: 1px solid #cbd5e1 !important;
+    border: 1px solid #d8c7d3 !important;
     box-shadow: none !important;
     backdrop-filter: none !important;
     background: #fff !important;

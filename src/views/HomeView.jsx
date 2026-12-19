@@ -36,8 +36,8 @@ export default function HomeView({ onNavigate, ccData }) {
             <span>{PROFILE.department}</span>
           </div>
 
-          <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.1] gradient-title">
-            Poojitha&rsquo;s Digital Library
+          <h1 className="font-editorial text-4xl sm:text-5xl tracking-tight leading-[1.24] pb-1.5 gradient-title">
+            Poojitha&rsquo;s <span className="italic font-medium">Digital Library</span>
           </h1>
 
           <p className="text-sm sm:text-[15px] leading-relaxed text-ink-secondary dark:text-ink-darkSecondary max-w-xl">
