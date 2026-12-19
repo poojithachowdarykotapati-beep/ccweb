@@ -1,36 +1,53 @@
 import React, { useEffect, useRef } from 'react';
 
-const DARK_COLORS = [
-  'rgba(56, 189, 248, ',   // cyan-400
-  'rgba(129, 140, 248, ',  // indigo-400
-  'rgba(192, 132, 252, ',  // purple-400
-  'rgba(244, 114, 182, ',  // pink-400
-  'rgba(253, 230, 138, ',  // warm gold shimmer
-  'rgba(255, 255, 255, ',  // crisp white sparkle
+const DARK_PALETTE = [
+  'rgba(251, 113, 133, ', // rose-400
+  'rgba(192, 132, 252, ', // purple-400
+  'rgba(94, 234, 212, ',  // teal-300 (mint)
+  'rgba(253, 186, 116, ', // orange-300 (peach-gold)
+  'rgba(254, 240, 138, ', // yellow-200 (sparkle gold)
+  'rgba(255, 255, 255, ', // crisp diamond white
 ];
 
-const LIGHT_COLORS = [
-  'rgba(14, 165, 233, ',   // sky-500
-  'rgba(99, 102, 241, ',   // indigo-500
-  'rgba(168, 85, 247, ',   // purple-500
-  'rgba(236, 72, 153, ',   // pink-500
-  'rgba(20, 184, 166, ',   // teal-500
+const LIGHT_PALETTE = [
+  'rgba(244, 63, 94, ',   // rose-500
+  'rgba(168, 85, 247, ',  // purple-500
+  'rgba(20, 184, 166, ',  // teal-500
+  'rgba(245, 158, 11, ',  // amber-500
+  'rgba(236, 72, 153, ',  // pink-500
 ];
 
-function drawStar(ctx, x, y, outerR, innerR, color) {
+function drawDiamondStar(ctx, x, y, r, color) {
   ctx.save();
   ctx.translate(x, y);
   ctx.beginPath();
   for (let i = 0; i < 8; i++) {
-    const r = i % 2 === 0 ? outerR : innerR;
+    const rad = i % 2 === 0 ? r : r * 0.28;
     const angle = (i * Math.PI) / 4;
-    const px = Math.cos(angle) * r;
-    const py = Math.sin(angle) * r;
+    const px = Math.cos(angle) * rad;
+    const py = Math.sin(angle) * rad;
     if (i === 0) ctx.moveTo(px, py);
     else ctx.lineTo(px, py);
   }
   ctx.closePath();
   ctx.fillStyle = color;
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawSprinklePill(ctx, x, y, len, thick, angle, color) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(angle);
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  const r = thick / 2;
+  ctx.moveTo(-len / 2 + r, -r);
+  ctx.lineTo(len / 2 - r, -r);
+  ctx.arc(len / 2 - r, 0, r, -Math.PI / 2, Math.PI / 2);
+  ctx.lineTo(-len / 2 + r, r);
+  ctx.arc(-len / 2 + r, 0, r, Math.PI / 2, -Math.PI / 2);
+  ctx.closePath();
   ctx.fill();
   ctx.restore();
 }
@@ -50,69 +67,154 @@ export default function SparkleBackdrop({ theme }) {
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
-    const palette = isDark ? DARK_COLORS : LIGHT_COLORS;
-    const count = Math.min(72, Math.max(38, Math.floor((width * height) / 22000)));
+    const palette = isDark ? DARK_PALETTE : LIGHT_PALETTE;
+    const count = Math.min(82, Math.max(46, Math.floor((width * height) / 18000)));
 
+    // Ambient particles: mix of rotating sprinkle pills, twinkling stars & bokeh dots
     const particles = Array.from({ length: count }, (_, idx) => {
-      const isStar = idx % 5 === 0;
+      const kind = idx % 4 === 0 ? 'star' : idx % 3 === 0 ? 'sprinkle' : 'dot';
       return {
+        kind,
         x: Math.random() * width,
         y: Math.random() * height,
-        r: isStar ? 2.4 + Math.random() * 2.8 : 0.9 + Math.random() * 2.0,
-        vx: (Math.random() - 0.5) * 0.18,
-        vy: -0.08 - Math.random() * 0.22,
+        r: kind === 'star' ? 3.2 + Math.random() * 3.4 : kind === 'sprinkle' ? 6 + Math.random() * 6 : 1.1 + Math.random() * 2.2,
+        thick: 1.8 + Math.random() * 1.4,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.018,
+        vx: (Math.random() - 0.5) * 0.28,
+        vy: -0.14 - Math.random() * 0.34,
         phase: Math.random() * Math.PI * 2,
-        twinkleSpeed: 0.012 + Math.random() * 0.022,
+        twinkleSpeed: 0.018 + Math.random() * 0.028,
         baseAlpha: isDark
-          ? isStar ? 0.55 + Math.random() * 0.35 : 0.22 + Math.random() * 0.42
-          : isStar ? 0.34 + Math.random() * 0.26 : 0.16 + Math.random() * 0.25,
+          ? kind === 'star' ? 0.65 + Math.random() * 0.3 : kind === 'sprinkle' ? 0.28 + Math.random() * 0.28 : 0.24 + Math.random() * 0.42
+          : kind === 'star' ? 0.42 + Math.random() * 0.28 : kind === 'sprinkle' ? 0.24 + Math.random() * 0.22 : 0.18 + Math.random() * 0.25,
         colorPrefix: palette[idx % palette.length],
-        isStar,
       };
     });
+
+    // Shooting stars
+    const shootingStars = [];
+    let shootCooldown = 140;
+
+    // Interactive cursor sparkle trail
+    const trail = [];
+    let lastMouseTs = 0;
+
+    const onMouseMove = (e) => {
+      if (prefersReduced) return;
+      const now = performance.now();
+      if (now - lastMouseTs < 40) return;
+      lastMouseTs = now;
+      if (trail.length > 26) trail.shift();
+      trail.push({
+        x: e.clientX + (Math.random() - 0.5) * 14,
+        y: e.clientY + (Math.random() - 0.5) * 14,
+        r: 2.2 + Math.random() * 2.6,
+        life: 1,
+        vy: -0.35 - Math.random() * 0.35,
+        colorPrefix: palette[Math.floor(Math.random() * palette.length)],
+      });
+    };
 
     const onResize = () => {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
     };
+
     window.addEventListener('resize', onResize);
+    window.addEventListener('mousemove', onMouseMove, { passive: true });
 
     const renderFrame = () => {
       ctx.clearRect(0, 0, width, height);
 
+      // 1. Ambient sprinkles, stars & bokeh dots
       for (const p of particles) {
         if (!prefersReduced) {
           p.x += p.vx;
           p.y += p.vy;
+          p.angle += p.spin;
           p.phase += p.twinkleSpeed;
-          if (p.y < -12) {
-            p.y = height + 12;
+          if (p.y < -18) {
+            p.y = height + 18;
             p.x = Math.random() * width;
           }
-          if (p.x < -12) p.x = width + 12;
-          if (p.x > width + 12) p.x = -12;
+          if (p.x < -18) p.x = width + 18;
+          if (p.x > width + 18) p.x = -18;
         }
 
-        const twinkle = 0.55 + 0.45 * Math.sin(p.phase);
-        const alpha = Math.max(0.05, Math.min(1, p.baseAlpha * twinkle));
+        const twinkle = 0.5 + 0.5 * Math.sin(p.phase);
+        const alpha = Math.max(0.05, Math.min(1, p.baseAlpha * (0.55 + 0.55 * twinkle)));
 
-        if (p.isStar) {
-          // Soft outer glow halo
-          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.8);
-          grad.addColorStop(0, `${p.colorPrefix}${(alpha * 0.55).toFixed(3)})`);
-          grad.addColorStop(1, `${p.colorPrefix}0)`);
-          ctx.fillStyle = grad;
+        if (p.kind === 'star') {
+          const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3);
+          glow.addColorStop(0, `${p.colorPrefix}${(alpha * 0.5).toFixed(3)})`);
+          glow.addColorStop(1, `${p.colorPrefix}0)`);
+          ctx.fillStyle = glow;
           ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r * 2.8, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, p.r * 3, 0, Math.PI * 2);
           ctx.fill();
-
-          drawStar(ctx, p.x, p.y, p.r, p.r * 0.32, `${p.colorPrefix}${alpha.toFixed(3)})`);
+          drawDiamondStar(ctx, p.x, p.y, p.r, `${p.colorPrefix}${alpha.toFixed(3)})`);
+        } else if (p.kind === 'sprinkle') {
+          drawSprinklePill(ctx, p.x, p.y, p.r, p.thick, p.angle, `${p.colorPrefix}${alpha.toFixed(3)})`);
         } else {
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
           ctx.fillStyle = `${p.colorPrefix}${alpha.toFixed(3)})`;
           ctx.fill();
         }
+      }
+
+      // 2. Smooth diagonal shooting stars
+      if (!prefersReduced) {
+        shootCooldown -= 1;
+        if (shootCooldown <= 0 && shootingStars.length < 2) {
+          shootingStars.push({
+            x: Math.random() * width * 0.65,
+            y: Math.random() * height * 0.35,
+            len: 95 + Math.random() * 85,
+            speed: 8 + Math.random() * 4.5,
+            alpha: isDark ? 0.85 : 0.45,
+            colorPrefix: palette[Math.floor(Math.random() * palette.length)],
+          });
+          shootCooldown = 190 + Math.random() * 210;
+        }
+
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const s = shootingStars[i];
+          const tx = s.x - s.len;
+          const ty = s.y - s.len * 0.52;
+          const grad = ctx.createLinearGradient(s.x, s.y, tx, ty);
+          grad.addColorStop(0, `${s.colorPrefix}${s.alpha.toFixed(3)})`);
+          grad.addColorStop(1, `${s.colorPrefix}0)`);
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 2;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(s.x, s.y);
+          ctx.lineTo(tx, ty);
+          ctx.stroke();
+
+          drawDiamondStar(ctx, s.x, s.y, 4.2, `${s.colorPrefix}${s.alpha.toFixed(3)})`);
+
+          s.x += s.speed;
+          s.y += s.speed * 0.52;
+          s.alpha -= 0.013;
+          if (s.alpha <= 0 || s.x > width + 180 || s.y > height + 180) {
+            shootingStars.splice(i, 1);
+          }
+        }
+      }
+
+      // 3. Interactive cursor stardust trail
+      for (let i = trail.length - 1; i >= 0; i--) {
+        const t = trail[i];
+        t.y += t.vy;
+        t.life -= 0.032;
+        if (t.life <= 0) {
+          trail.splice(i, 1);
+          continue;
+        }
+        drawDiamondStar(ctx, t.x, t.y, t.r * t.life, `${t.colorPrefix}${(t.life * (isDark ? 0.85 : 0.55)).toFixed(3)})`);
       }
 
       if (!prefersReduced) {
@@ -124,38 +226,23 @@ export default function SparkleBackdrop({ theme }) {
 
     return () => {
       window.removeEventListener('resize', onResize);
+      window.removeEventListener('mousemove', onMouseMove);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, [isDark]);
 
   return (
     <div className="no-print fixed inset-0 -z-10 overflow-hidden pointer-events-none select-none" aria-hidden="true">
-      {/* Ambient Aurora Mesh Gradient Orbs */}
-      <div
-        className={`aurora-orb aurora-orb-1 ${
-          isDark ? 'bg-cyan-500/20' : 'bg-sky-300/40'
-        }`}
-      />
-      <div
-        className={`aurora-orb aurora-orb-2 ${
-          isDark ? 'bg-indigo-600/25' : 'bg-indigo-300/35'
-        }`}
-      />
-      <div
-        className={`aurora-orb aurora-orb-3 ${
-          isDark ? 'bg-fuchsia-500/18' : 'bg-pink-300/32'
-        }`}
-      />
-      <div
-        className={`aurora-orb aurora-orb-4 ${
-          isDark ? 'bg-violet-500/18' : 'bg-violet-300/30'
-        }`}
-      />
+      {/* Animated Prism Aurora Ribbons */}
+      <div className={`prism-orb prism-orb-rose ${isDark ? 'opacity-100' : 'opacity-65'}`} />
+      <div className={`prism-orb prism-orb-lavender ${isDark ? 'opacity-100' : 'opacity-60'}`} />
+      <div className={`prism-orb prism-orb-mint ${isDark ? 'opacity-100' : 'opacity-55'}`} />
+      <div className={`prism-orb prism-orb-peach ${isDark ? 'opacity-90' : 'opacity-50'}`} />
 
-      {/* Subtle Luminous Dot Grid */}
+      {/* Micro starlight dot overlay */}
       <div className="sparkle-grid absolute inset-0" />
 
-      {/* Animated Floating Sparkle Sprinkles Canvas */}
+      {/* Interactive Confetti Sprinkles + Shooting Stars + Cursor Shimmer Canvas */}
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
     </div>
   );

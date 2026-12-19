@@ -15,7 +15,6 @@ import ProfileView from './views/ProfileView';
 import { PROFILE } from './data/libraryData';
 import { loadLibraryState, saveLibraryState } from './utils/storage';
 import SparkleBackdrop from './components/SparkleBackdrop';
-import AdvancedPythonCompiler from './components/AdvancedPythonCompiler';
 
 function readHashRoute() {
   const hash = window.location.hash.replace(/^#\/?/, '').trim();
@@ -114,20 +113,6 @@ export default function App() {
         return <SkillsView />;
       case 'careers':
         return <CareersView />;
-      case 'compiler':
-        return (
-          <div className="space-y-5 animate-view">
-            <div>
-              <h1 className="font-display text-2xl sm:text-3xl font-extrabold gradient-title">
-                Advanced Python Compiler
-              </h1>
-              <p className="mt-1 text-sm text-ink-secondary dark:text-slate-300">
-                Write and execute Python 3.12 right in your browser with NumPy, Pandas, Matplotlib, SciPy, Scikit-Learn, SQLite, and instant pip package installation.
-              </p>
-            </div>
-            <AdvancedPythonCompiler />
-          </div>
-        );
       case 'profile':
         return <ProfileView />;
       default:

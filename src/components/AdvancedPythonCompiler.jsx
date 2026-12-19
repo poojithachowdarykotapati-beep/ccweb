@@ -20,6 +20,8 @@ import {
   POPULAR_PACKAGES,
   getInstalledPackages,
   installPackages,
+  preloadPyodide,
+  isPyodideReady,
   runPythonCode,
 } from '../utils/pyodideEngine';
 import PdfViewer from './PdfViewer';
@@ -61,16 +63,26 @@ export default function AdvancedPythonCompiler({
   const [pkgInput, setPkgInput] = useState('');
   const [installedList, setInstalledList] = useState(() => getInstalledPackages());
   const [pkgToast, setPkgToast] = useState('');
-  const [status, setStatus] = useState('Ready — click Run Code (Ctrl+Enter)');
+  const [status, setStatus] = useState(() =>
+    isPyodideReady() ? 'Python Ready (Fast Mode)' : 'Warming up Python in background...'
+  );
   const [output, setOutput] = useState(null);
   const [copied, setCopied] = useState(false);
   const [uploadedFiles, setUploadedFiles] = useState({});
   const fileRef = useRef(null);
 
+  // Silently pre-warm Python on lab open so Run Code feels instant!
+  useEffect(() => {
+    preloadPyodide((msg) => {
+      setStatus(msg);
+      if (isPyodideReady()) setInstalledList(getInstalledPackages());
+    });
+  }, []);
+
   useEffect(() => {
     setCode(initialCode);
     setOutput(null);
-    setStatus('Ready — click Run Code (Ctrl+Enter)');
+    setStatus(isPyodideReady() ? 'Python Ready (Fast Mode)' : 'Warming up Python...');
   }, [initialCode]);
 
   const handleRun = async () => {
@@ -152,7 +164,7 @@ export default function AdvancedPythonCompiler({
       <div className="clean-card p-3.5 flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-gradient-to-br from-cyan-400 via-indigo-500 to-fuchsia-500 text-white">
+            <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-gradient-to-br from-rose-400 via-purple-500 to-teal-400 text-white">
               <Terminal className="h-3.5 w-3.5" />
             </span>
             <h2 className="font-display text-sm font-bold text-ink dark:text-white truncate">

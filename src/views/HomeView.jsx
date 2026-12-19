@@ -53,12 +53,6 @@ export default function HomeView({ onNavigate, ccData }) {
               <ArrowRight className="h-4 w-4" />
             </button>
             <button
-              onClick={() => onNavigate('compiler')}
-              className="inline-flex items-center gap-2 rounded-lg border border-indigo-200/80 dark:border-cyan-400/35 bg-white/70 dark:bg-cyan-500/10 px-4 py-2.5 text-sm font-medium text-indigo-700 dark:text-cyan-200 hover:border-cyan-400 transition-colors"
-            >
-              Python Compiler
-            </button>
-            <button
               onClick={() => onNavigate('certifications')}
               className="inline-flex items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-surface-dark px-4 py-2.5 text-sm font-medium text-ink dark:text-ink-dark hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
             >
