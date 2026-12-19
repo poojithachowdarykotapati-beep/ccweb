@@ -131,11 +131,11 @@ export default function SparkleBackdrop({ theme }) {
         ctx.lineWidth = 1;
         ctx.strokeStyle = isDark
           ? i % 2 === 0
-            ? 'rgba(150, 233, 239, 0.16)'
-            : 'rgba(229, 142, 181, 0.16)'
+            ? 'rgba(125, 211, 252, 0.2)'
+            : 'rgba(96, 165, 250, 0.16)'
           : i % 2 === 0
-          ? 'rgba(146, 57, 97, 0.14)'
-          : 'rgba(28, 124, 136, 0.14)';
+          ? 'rgba(29, 78, 216, 0.14)'
+          : 'rgba(14, 165, 233, 0.14)';
         ctx.stroke();
       }
 
@@ -148,8 +148,8 @@ export default function SparkleBackdrop({ theme }) {
         const [p0, p1, p2, p3] = threads[pulse.threadIdx];
         const pt = cubicPoint(p0, p1, p2, p3, pulse.t);
         const color = pulse.isIce
-          ? isDark ? 'rgba(150, 233, 239, ' : 'rgba(28, 124, 136, '
-          : isDark ? 'rgba(242, 166, 196, ' : 'rgba(146, 57, 97, ';
+          ? isDark ? 'rgba(125, 211, 252, ' : 'rgba(14, 165, 233, '
+          : isDark ? 'rgba(96, 165, 250, ' : 'rgba(29, 78, 216, ';
 
         const glow = ctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, 14);
         glow.addColorStop(0, `${color}0.7)`);
@@ -186,8 +186,8 @@ export default function SparkleBackdrop({ theme }) {
           ctx.beginPath();
           ctx.arc(x, y, radius, 0, Math.PI * 2);
           ctx.fillStyle = isDark
-            ? `rgba(150, 233, 239, ${(0.08 + depthRatio * 0.14).toFixed(3)})`
-            : `rgba(146, 57, 97, ${(0.07 + depthRatio * 0.11).toFixed(3)})`;
+            ? `rgba(125, 211, 252, ${(0.08 + depthRatio * 0.16).toFixed(3)})`
+            : `rgba(37, 99, 235, ${(0.06 + depthRatio * 0.12).toFixed(3)})`;
           ctx.fill();
         }
       }
@@ -221,14 +221,14 @@ export default function SparkleBackdrop({ theme }) {
         const fill =
           f.tint === 'ice'
             ? isDark
-              ? `rgba(150, 233, 239, ${f.alpha.toFixed(3)})`
-              : `rgba(28, 124, 136, ${(f.alpha * 0.8).toFixed(3)})`
+              ? `rgba(186, 230, 253, ${f.alpha.toFixed(3)})`
+              : `rgba(14, 165, 233, ${(f.alpha * 0.72).toFixed(3)})`
             : f.tint === 'berry'
             ? isDark
-              ? `rgba(242, 166, 196, ${f.alpha.toFixed(3)})`
-              : `rgba(146, 57, 97, ${(f.alpha * 0.75).toFixed(3)})`
+              ? `rgba(96, 165, 250, ${f.alpha.toFixed(3)})`
+              : `rgba(37, 99, 235, ${(f.alpha * 0.65).toFixed(3)})`
             : isDark
-            ? `rgba(250, 248, 249, ${f.alpha.toFixed(3)})`
+            ? `rgba(248, 250, 252, ${f.alpha.toFixed(3)})`
             : `rgba(255, 255, 255, ${Math.min(0.95, f.alpha + 0.2).toFixed(3)})`;
 
         ctx.beginPath();
@@ -263,13 +263,13 @@ export default function SparkleBackdrop({ theme }) {
 
       const snowGrad = ctx.createLinearGradient(0, height - 26, 0, height);
       if (isDark) {
-        snowGrad.addColorStop(0, 'rgba(214, 244, 248, 0.92)');
-        snowGrad.addColorStop(0.5, 'rgba(244, 248, 252, 0.96)');
-        snowGrad.addColorStop(1, 'rgba(150, 233, 239, 0.9)');
+        snowGrad.addColorStop(0, 'rgba(186, 230, 253, 0.92)');
+        snowGrad.addColorStop(0.5, 'rgba(241, 245, 249, 0.98)');
+        snowGrad.addColorStop(1, 'rgba(125, 211, 252, 0.92)');
       } else {
-        snowGrad.addColorStop(0, 'rgba(150, 233, 239, 0.65)');
+        snowGrad.addColorStop(0, 'rgba(147, 197, 253, 0.65)');
         snowGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0.95)');
-        snowGrad.addColorStop(1, 'rgba(235, 230, 235, 0.95)');
+        snowGrad.addColorStop(1, 'rgba(219, 234, 254, 0.95)');
       }
       ctx.fillStyle = snowGrad;
       ctx.fill();
@@ -286,8 +286,8 @@ export default function SparkleBackdrop({ theme }) {
         ctx.beginPath();
         ctx.arc(t.x, t.y, Math.max(0.5, t.r * t.life), 0, Math.PI * 2);
         ctx.fillStyle = t.isIce
-          ? `rgba(150, 233, 239, ${(t.life * 0.85).toFixed(3)})`
-          : `rgba(250, 248, 249, ${(t.life * 0.85).toFixed(3)})`;
+          ? `rgba(125, 211, 252, ${(t.life * 0.9).toFixed(3)})`
+          : `rgba(248, 250, 252, ${(t.life * 0.9).toFixed(3)})`;
         ctx.fill();
       }
 
