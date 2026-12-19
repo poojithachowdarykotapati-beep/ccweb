@@ -1,42 +1,43 @@
-const STORAGE_KEY = 'ccweb_workspace_state_v1';
+const STORAGE_KEY = 'poojitha_library_ccweb_v2';
 
-export const DEFAULT_SETTINGS = {
-  theme: 'light',
-  fontSize: 13,
-  tabSize: 4,
-  lineNumbers: true,
-  wordWrap: false,
+export const DEFAULT_CC_DATA = {
+  modules: [],
+  experiments: [],
+  tools: [],
+  projects: [],
 };
 
-export function loadWorkspaceState() {
+export function loadLibraryState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) {
       return {
-        completedParts: [],
-        settings: DEFAULT_SETTINGS,
-        codeDrafts: {},
+        theme: 'light',
+        ccData: { ...DEFAULT_CC_DATA },
       };
     }
     const parsed = JSON.parse(raw);
     return {
-      completedParts: Array.isArray(parsed.completedParts) ? parsed.completedParts : [],
-      settings: { ...DEFAULT_SETTINGS, ...(parsed.settings || {}) },
-      codeDrafts: parsed.codeDrafts && typeof parsed.codeDrafts === 'object' ? parsed.codeDrafts : {},
+      theme: parsed.theme === 'dark' ? 'dark' : 'light',
+      ccData: {
+        modules: Array.isArray(parsed.ccData?.modules) ? parsed.ccData.modules : [],
+        experiments: Array.isArray(parsed.ccData?.experiments) ? parsed.ccData.experiments : [],
+        tools: Array.isArray(parsed.ccData?.tools) ? parsed.ccData.tools : [],
+        projects: Array.isArray(parsed.ccData?.projects) ? parsed.ccData.projects : [],
+      },
     };
   } catch {
     return {
-      completedParts: [],
-      settings: DEFAULT_SETTINGS,
-      codeDrafts: {},
+      theme: 'light',
+      ccData: { ...DEFAULT_CC_DATA },
     };
   }
 }
 
-export function saveWorkspaceState(state) {
+export function saveLibraryState(state) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch {
-    // Ignore storage quota errors gracefully
+    // ignore quota errors
   }
 }

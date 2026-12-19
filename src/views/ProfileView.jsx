@@ -28,13 +28,13 @@ export default function ProfileView() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-lg border border-gray-200 dark:border-gray-700 bg-surface-muted/60 dark:bg-surface-darkMuted p-0.5">
+          <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/80 p-0.5">
             <button
               onClick={() => setMode('portfolio')}
               className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
                 mode === 'portfolio'
-                  ? 'bg-white dark:bg-surface-dark text-ink dark:text-ink-dark shadow-sm'
-                  : 'text-ink-muted'
+                  ? 'bg-white dark:bg-slate-700 text-ink dark:text-white shadow-sm'
+                  : 'text-ink-muted dark:text-slate-400'
               }`}
             >
               Editorial Profile
@@ -43,8 +43,8 @@ export default function ProfileView() {
               onClick={() => setMode('ats')}
               className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
                 mode === 'ats'
-                  ? 'bg-white dark:bg-surface-dark text-ink dark:text-ink-dark shadow-sm'
-                  : 'text-ink-muted'
+                  ? 'bg-white dark:bg-slate-700 text-ink dark:text-white shadow-sm'
+                  : 'text-ink-muted dark:text-slate-400'
               }`}
             >
               ATS Resume View
@@ -187,7 +187,7 @@ export default function ProfileView() {
         <article className="editorial-card max-w-4xl mx-auto p-8 sm:p-12 bg-white text-gray-900 dark:bg-white dark:text-gray-900 space-y-6">
           <header className="border-b-2 border-gray-900 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
-              <h2 className="font-serif text-3xl font-bold tracking-tight text-gray-900">
+              <h2 className="font-display text-2xl font-extrabold tracking-tight text-gray-900">
                 {PROFILE.name}
               </h2>
               <p className="text-sm text-gray-700 mt-0.5">

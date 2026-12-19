@@ -4,6 +4,7 @@ import {
   Search,
   BookOpen,
   FlaskConical,
+  Cloud,
   Wrench,
   FolderGit2,
   Trophy,
@@ -25,9 +26,7 @@ import {
   JOB_ROLES,
 } from '../data/libraryData';
 
-const QUICK_SUGGESTIONS = ['Pandas', 'K-Means', 'Sentiment', 'SQL', 'Kubernetes', 'Time Series'];
-
-export default function CommandSearch({ open, onClose, onNavigate }) {
+export default function CommandSearch({ open, onClose, onNavigate, ccData }) {
   const [query, setQuery] = useState('');
   const inputRef = useRef(null);
 
@@ -48,47 +47,87 @@ export default function CommandSearch({ open, onClose, onNavigate }) {
   }, [open, onClose]);
 
   const index = useMemo(() => {
-    const items = [];
+    const items = [
+      {
+        group: 'Subjects',
+        icon: Cloud,
+        title: 'Cloud Computing',
+        subtitle: 'Open Cloud Computing workspace (add modules, experiments, tools & projects)',
+        keywords: 'cc cloud aws azure docker kubernetes',
+        route: 'subjects/cc',
+      },
+      {
+        group: 'Subjects',
+        icon: BookOpen,
+        title: 'Data Science',
+        subtitle: '5 modules, 10 lab experiments, Python tools & datasets',
+        keywords: 'ds data science pandas numpy matplotlib ml nlp',
+        route: 'subjects/ds',
+      },
+    ];
+
     MODULES.forEach((m) =>
       items.push({
-        group: 'Modules',
+        group: 'DS Module',
         icon: BookOpen,
-        title: `${m.code}: ${m.title}`,
+        title: m.fullTitle,
         subtitle: m.desc,
         keywords: m.topics.join(' '),
-        route: 'modules',
-        meta: { moduleId: m.id },
+        route: 'subjects/ds',
+        meta: { tab: 'modules' },
       })
     );
-    EXPERIMENTS.forEach((exp) => {
+    EXPERIMENTS.forEach((exp) =>
       items.push({
-        group: 'Experiments',
+        group: 'DS Lab',
         icon: FlaskConical,
-        title: `${exp.code} — ${exp.title}`,
+        title: exp.fullTitle,
         subtitle: exp.summary,
-        keywords: `${exp.category} ${exp.technologies.join(' ')}`,
+        keywords: exp.technologies.join(' '),
         route: `experiment/${exp.id}`,
-      });
-      exp.subExperiments.forEach((sub) => {
-        items.push({
-          group: 'Lab Parts',
-          icon: FlaskConical,
-          title: sub.fullName,
-          subtitle: `Inside ${exp.fullTitle}`,
-          keywords: exp.technologies.join(' '),
-          route: `experiment/${exp.id}`,
-          meta: { partId: sub.id },
-        });
-      });
-    });
+      })
+    );
+    (ccData?.modules || []).forEach((m) =>
+      items.push({
+        group: 'CC Module',
+        icon: Cloud,
+        title: m.title,
+        subtitle: m.desc,
+        keywords: 'cloud computing',
+        route: 'subjects/cc',
+        meta: { tab: 'modules' },
+      })
+    );
+    (ccData?.experiments || []).forEach((e) =>
+      items.push({
+        group: 'CC Lab',
+        icon: Cloud,
+        title: e.title,
+        subtitle: e.desc,
+        keywords: 'cloud computing',
+        route: 'subjects/cc',
+        meta: { tab: 'experiments' },
+      })
+    );
     TOOLS.forEach((t) =>
       items.push({
         group: 'Tools',
         icon: Wrench,
         title: t.name,
-        subtitle: `${t.category} — ${t.desc}`,
+        subtitle: t.desc,
         keywords: t.category,
-        route: 'tools',
+        route: 'subjects/ds',
+        meta: { tab: 'tools' },
+      })
+    );
+    CERTIFICATIONS.forEach((c) =>
+      items.push({
+        group: 'Certifications',
+        icon: Award,
+        title: c.title,
+        subtitle: `${c.provider} • ${c.issueDate}`,
+        keywords: c.track,
+        route: 'certifications',
       })
     );
     PROJECTS.forEach((p) =>
@@ -97,7 +136,7 @@ export default function CommandSearch({ open, onClose, onNavigate }) {
         icon: FolderGit2,
         title: p.name,
         subtitle: p.desc,
-        keywords: `${p.track} ${(p.technologies || []).join(' ')}`,
+        keywords: p.track,
         route: 'projects',
       })
     );
@@ -107,7 +146,7 @@ export default function CommandSearch({ open, onClose, onNavigate }) {
         icon: Trophy,
         title: h.title,
         subtitle: h.theme,
-        keywords: `${h.domain} ${(h.technologies || []).join(' ')}`,
+        keywords: h.domain,
         route: 'hackathons',
       })
     );
@@ -117,18 +156,8 @@ export default function CommandSearch({ open, onClose, onNavigate }) {
         icon: Sparkles,
         title: s.name,
         subtitle: s.desc,
-        keywords: `${s.track} ${(s.topics || []).join(' ')}`,
+        keywords: s.track,
         route: 'skills',
-      })
-    );
-    CERTIFICATIONS.forEach((c) =>
-      items.push({
-        group: 'Certifications',
-        icon: Award,
-        title: c.title,
-        subtitle: `${c.provider} • ${c.issueDate}`,
-        keywords: `${c.track} ${(c.skills || []).join(' ')}`,
-        route: 'certifications',
       })
     );
     INTERNSHIPS.forEach((i) =>
@@ -137,7 +166,7 @@ export default function CommandSearch({ open, onClose, onNavigate }) {
         icon: Briefcase,
         title: i.role,
         subtitle: `${i.status} • ${i.domain}`,
-        keywords: (i.technologies || []).join(' '),
+        keywords: i.domain,
         route: 'careers',
       })
     );
@@ -146,17 +175,17 @@ export default function CommandSearch({ open, onClose, onNavigate }) {
         group: 'Careers',
         icon: Briefcase,
         title: j.title,
-        subtitle: `${j.level} • ${j.domain}`,
-        keywords: (j.technologies || []).join(' '),
+        subtitle: j.domain,
+        keywords: j.level,
         route: 'careers',
       })
     );
     return items;
-  }, []);
+  }, [ccData]);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return index.filter((i) => i.group !== 'Lab Parts').slice(0, 10);
+    if (!q) return index.slice(0, 10);
     return index
       .filter(
         (item) =>
@@ -165,59 +194,35 @@ export default function CommandSearch({ open, onClose, onNavigate }) {
           item.keywords.toLowerCase().includes(q) ||
           item.group.toLowerCase().includes(q)
       )
-      .slice(0, 18);
+      .slice(0, 16);
   }, [index, query]);
 
   if (!open) return null;
 
   return createPortal(
     <div className="no-print fixed inset-0 z-[100] flex items-start justify-center pt-[10vh] px-4">
-      <div
-        className="fixed inset-0 bg-gray-950/45 backdrop-blur-sm"
-        onClick={onClose}
-      />
-      <div className="relative w-full max-w-2xl overflow-hidden rounded-2xl bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-800 shadow-elevated animate-view">
-        <div className="flex items-center gap-3 border-b border-gray-200 dark:border-gray-800 px-4 py-3.5">
-          <Search className="h-4 w-4 text-ink-muted shrink-0" />
+      <div className="fixed inset-0 bg-slate-950/50 backdrop-blur-[2px]" onClick={onClose} />
+      <div className="relative z-10 w-full max-w-xl overflow-hidden rounded-2xl bg-white dark:bg-surface-dark border border-slate-200 dark:border-slate-800 shadow-elevated animate-view">
+        <div className="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 px-4 py-3.5">
+          <Search className="h-4 w-4 text-slate-400 shrink-0" />
           <input
             ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search modules, experiments, sub-labs, skills, certificates, careers..."
-            className="w-full bg-transparent text-sm text-ink dark:text-ink-dark placeholder:text-ink-muted focus:outline-none"
+            placeholder="Search subjects, modules, labs, certifications..."
+            className="w-full bg-transparent text-sm text-ink dark:text-ink-dark placeholder:text-slate-400 focus:outline-none"
           />
           {query && (
-            <button
-              onClick={() => setQuery('')}
-              className="text-ink-muted hover:text-ink dark:hover:text-ink-dark p-1"
-            >
+            <button onClick={() => setQuery('')} className="text-slate-400 hover:text-ink p-1">
               <X className="h-4 w-4" />
             </button>
           )}
-          <kbd className="hidden sm:inline rounded border border-gray-200 dark:border-gray-700 px-1.5 py-0.5 font-mono text-[10px] text-ink-muted">
-            ESC
-          </kbd>
         </div>
 
-        {!query && (
-          <div className="flex flex-wrap items-center gap-1.5 px-4 py-2.5 border-b border-gray-100 dark:border-gray-800/80 bg-surface-muted/40 dark:bg-surface-darkMuted/40">
-            <span className="text-[11px] font-medium text-ink-muted mr-1">Try:</span>
-            {QUICK_SUGGESTIONS.map((s) => (
-              <button
-                key={s}
-                onClick={() => setQuery(s)}
-                className="rounded-md bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 px-2 py-0.5 text-[11px] text-ink-secondary dark:text-ink-darkSecondary hover:border-accent-500 hover:text-accent-700 dark:hover:text-accent-200 transition-colors"
-              >
-                {s}
-              </button>
-            ))}
-          </div>
-        )}
-
-        <div className="max-h-[60vh] overflow-y-auto p-2">
+        <div className="max-h-[55vh] overflow-y-auto p-2">
           {results.length === 0 ? (
-            <div className="py-12 text-center text-sm text-ink-muted">
-              No results found for &ldquo;{query}&rdquo;.
+            <div className="py-10 text-center text-xs text-ink-muted">
+              No results for &ldquo;{query}&rdquo;.
             </div>
           ) : (
             <ul className="space-y-0.5">
@@ -230,25 +235,25 @@ export default function CommandSearch({ open, onClose, onNavigate }) {
                         onNavigate(item.route, item.meta);
                         onClose();
                       }}
-                      className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left hover:bg-surface-muted dark:hover:bg-surface-darkMuted transition-colors group"
+                      className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left hover:bg-slate-100/80 dark:hover:bg-slate-800/70 transition-colors group"
                     >
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-50 dark:bg-accent-900/40 text-accent-700 dark:text-accent-200">
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-50 dark:bg-accent-900/40 text-accent-700 dark:text-accent-300">
                         <Icon className="h-4 w-4" />
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
-                          <span className="text-sm font-medium text-ink dark:text-ink-dark truncate">
+                          <span className="text-xs font-semibold text-ink dark:text-ink-dark truncate">
                             {item.title}
                           </span>
-                          <span className="shrink-0 rounded bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 font-mono text-[10px] text-ink-muted dark:text-gray-400">
+                          <span className="shrink-0 rounded bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-ink-muted">
                             {item.group}
                           </span>
                         </div>
-                        <p className="text-xs text-ink-muted dark:text-ink-darkSecondary truncate mt-0.5">
+                        <p className="text-[11px] text-ink-muted truncate mt-0.5">
                           {item.subtitle}
                         </p>
                       </div>
-                      <ArrowRight className="h-4 w-4 text-gray-300 group-hover:text-accent-600 dark:text-gray-700 dark:group-hover:text-accent-200 shrink-0" />
+                      <ArrowRight className="h-3.5 w-3.5 text-slate-300 group-hover:text-accent-700 shrink-0" />
                     </button>
                   </li>
                 );
