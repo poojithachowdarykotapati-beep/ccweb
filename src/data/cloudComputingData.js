@@ -62,7 +62,7 @@ export const CC_DEFAULT_MODULES = [
     category: 'CO1 • 10 Periods',
     periods: 10,
     co: 'CO1',
-    accent: 'from-emerald-600 to-teal-400',
+    accent: 'from-[#0B6375] to-[#1ECDCB]',
     desc: 'Origin & influences, concepts & terminology, goals, benefits, risks, roles & boundaries, cloud characteristics, and virtualization (Xen, VMware, Hyper-V).',
     topics: [
       'Origin & Influences',
@@ -93,7 +93,7 @@ export const CC_DEFAULT_MODULES = [
     category: 'CO2 • 08 Periods',
     periods: 8,
     co: 'CO2',
-    accent: 'from-teal-600 to-emerald-400',
+    accent: 'from-[#16B2B0] to-[#1ECDCB]',
     desc: 'NIST model, Jericho Cloud Cube model, deployment models (Public, Private, Hybrid, Community), service models (IaaS, PaaS, SaaS), cloud stack, Jolicloud & Chromium OS.',
     topics: [
       'NIST Reference Model',
@@ -124,7 +124,7 @@ export const CC_DEFAULT_MODULES = [
     category: 'CO3 • 09 Periods',
     periods: 9,
     co: 'CO3',
-    accent: 'from-lime-600 to-emerald-400',
+    accent: 'from-[#0B6375] to-[#FDB9A9]',
     desc: 'IaaS workloads (pods, aggregation, silos), Open SaaS & SOA, Salesforce CRM SaaS, IDaaS & interoperability, Compliance as a Service (CaaS), and Capacity Planning.',
     topics: [
       'Pods, Aggregation & Silos',
@@ -155,7 +155,7 @@ export const CC_DEFAULT_MODULES = [
     category: 'CO4 • 10 Periods',
     periods: 10,
     co: 'CO4',
-    accent: 'from-amber-500 to-emerald-400',
+    accent: 'from-[#1ECDCB] to-[#FDB9A9]',
     desc: 'PaaS frameworks (Drupal, Eccentex AppBase 3.0, LongJump, Squarespace, WaveMaker, Wolf), Google Toolkit & App Engine, Windows Azure Platform & Windows Live.',
     topics: [
       'Drupal & WaveMaker',
@@ -186,7 +186,7 @@ export const CC_DEFAULT_MODULES = [
     category: 'CO5 • 08 Periods',
     periods: 8,
     co: 'CO5',
-    accent: 'from-amber-600 to-orange-400',
+    accent: 'from-[#E87C64] to-[#FDB9A9]',
     desc: 'AWS components & services, EC2 (AMIs, pricing models, launching instances), Amazon storage (S3, EBS, CloudFront), and databases (SimpleDB, RDS & selection).',
     topics: [
       'AWS Global Infrastructure',

@@ -156,7 +156,7 @@ export default function App() {
           {renderView()}
         </main>
 
-        <footer className="no-print border-t border-slate-200/80 dark:border-slate-800 mt-10">
+        <footer className="no-print border-t border-[#0B6375]/15 dark:border-[#1ECDCB]/20 mt-10">
           <div className="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-ink-muted dark:text-ink-darkSecondary">
             <div>
               © 2026 <span className="font-medium text-ink dark:text-ink-dark">Poojitha&rsquo;s Digital Library</span> • {PROFILE.university}

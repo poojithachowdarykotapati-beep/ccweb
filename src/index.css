@@ -29,79 +29,79 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(16, 185, 129, 0.38);
+  background: rgba(30, 205, 203, 0.48);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(251, 191, 36, 0.65);
+  background: rgba(253, 185, 169, 0.85);
 }
 
-/* Obsidian Aurora: Emerald, Jade & Solar Gold ambient glows */
+/* Zenbase ambient depth glows: Deep Teal (#0B6375), Bright Aqua (#1ECDCB), Peach Coral (#FDB9A9) */
 .aurora-glow {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(110px);
+  filter: blur(115px);
   will-change: transform;
 }
 
 .aurora-glow-emerald {
   width: 52vw;
   height: 52vw;
-  max-width: 680px;
-  max-height: 680px;
+  max-width: 700px;
+  max-height: 700px;
   top: -18%;
-  left: -10%;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.48), transparent 68%);
+  left: -12%;
+  background: radial-gradient(circle, rgba(30, 205, 203, 0.36), transparent 68%);
   animation: auroraDriftA 18s ease-in-out infinite alternate;
 }
 
 .aurora-glow-gold {
-  width: 42vw;
-  height: 42vw;
-  max-width: 560px;
-  max-height: 560px;
-  top: 6%;
+  width: 44vw;
+  height: 44vw;
+  max-width: 600px;
+  max-height: 600px;
+  top: -6%;
   right: -12%;
-  background: radial-gradient(circle, rgba(245, 158, 11, 0.34), transparent 68%);
+  background: radial-gradient(circle, rgba(253, 185, 169, 0.44), transparent 68%);
   animation: auroraDriftB 22s ease-in-out infinite alternate;
 }
 
 .aurora-glow-teal {
   width: 50vw;
   height: 50vw;
-  max-width: 650px;
-  max-height: 650px;
+  max-width: 660px;
+  max-height: 660px;
   bottom: -22%;
-  left: 22%;
-  background: radial-gradient(circle, rgba(20, 184, 166, 0.38), transparent 70%);
+  left: 20%;
+  background: radial-gradient(circle, rgba(11, 99, 117, 0.42), transparent 70%);
   animation: auroraDriftA 25s ease-in-out infinite alternate-reverse;
 }
 
 @keyframes auroraDriftA {
   0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(56px, 38px, 0) scale(1.1); }
+  100% { transform: translate3d(52px, 34px, 0) scale(1.08); }
 }
 
 @keyframes auroraDriftB {
   0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(-48px, -30px, 0) scale(1.12); }
+  100% { transform: translate3d(-44px, -28px, 0) scale(1.1); }
 }
 
-/* Semi-translucent frosted glass so animated background visuals stay clearly visible */
+/* Semi-translucent frosted glass so Zenbase shapes & animations shine through clearly */
 .clean-card,
 .editorial-card {
-  @apply bg-white/75 dark:bg-[#0B1915]/[0.68] backdrop-blur-md border border-emerald-600/15 dark:border-emerald-300/20 rounded-2xl shadow-card transition-[border-color,box-shadow,transform] duration-200 relative overflow-hidden;
+  @apply bg-[#FFFDF7]/[0.82] dark:bg-[#084452]/[0.66] backdrop-blur-md border border-[#0B6375]/15 dark:border-[#1ECDCB]/25 rounded-2xl shadow-card transition-[border-color,box-shadow,transform] duration-200 relative overflow-hidden;
 }
 
 .dark .clean-card,
 .dark .editorial-card {
-  box-shadow: 0 12px 36px -12px rgba(1, 10, 8, 0.65), inset 0 1px 0 0 rgba(110, 231, 183, 0.14);
+  box-shadow: 0 12px 36px -12px rgba(3, 30, 36, 0.62), inset 0 1px 0 0 rgba(255, 242, 210, 0.14);
 }
 
 .clean-card-hover:hover,
 .editorial-card-hover:hover {
-  @apply border-emerald-500/55 dark:border-amber-300/55 shadow-card-hover;
+  @apply border-[#1ECDCB]/70 dark:border-[#FDB9A9]/65 shadow-card-hover;
 }
 
 .clean-card-hover::after,
@@ -112,9 +112,9 @@
   background: linear-gradient(
     115deg,
     transparent 30%,
-    rgba(110, 231, 183, 0.14) 48%,
-    rgba(252, 211, 77, 0.12) 54%,
-    transparent 70%
+    rgba(30, 205, 203, 0.16) 48%,
+    rgba(253, 185, 169, 0.16) 56%,
+    transparent 72%
   );
   transform: translateX(-120%);
   transition: transform 0.65s ease;
@@ -126,12 +126,12 @@
   transform: translateX(120%);
 }
 
-/* Editorial Display Headline (Fraunces + Emerald / Mint / Gold shimmer) */
+/* Editorial Display Headline (Fraunces + Zenbase Teal / Aqua / Peach / Cream shimmer) */
 .gradient-title {
   font-family: 'Fraunces', Georgia, serif;
   font-weight: 600;
   letter-spacing: -0.025em;
-  background: linear-gradient(115deg, #064E3B 0%, #059669 40%, #D97706 78%, #064E3B 100%);
+  background: linear-gradient(115deg, #0B6375 0%, #109E9D 42%, #E87C64 78%, #0B6375 100%);
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -140,7 +140,7 @@
 }
 
 .dark .gradient-title {
-  background: linear-gradient(115deg, #ECFDF5 0%, #6EE7B7 38%, #FCD34D 74%, #ECFDF5 100%);
+  background: linear-gradient(115deg, #FFF2D2 0%, #1ECDCB 38%, #FDB9A9 74%, #FFF2D2 100%);
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -153,17 +153,17 @@
   100% { background-position: 220% center; }
 }
 
-/* Vibrant Emerald -> Teal -> Warm Gold action button */
+/* Signature Zenbase Deep Teal -> Bright Aqua -> Soft Peach button */
 .btn-aurora {
-  background: linear-gradient(120deg, #059669 0%, #0D9488 52%, #D97706 100%);
+  background: linear-gradient(120deg, #0B6375 0%, #15B5B3 58%, #F29C89 100%);
   background-size: 200% 200%;
   transition: background-position 0.4s ease, box-shadow 0.25s ease, opacity 0.2s ease;
-  box-shadow: 0 8px 24px -6px rgba(16, 185, 129, 0.52);
+  box-shadow: 0 8px 24px -6px rgba(11, 99, 117, 0.5);
 }
 
 .btn-aurora:hover {
   background-position: 100% 0%;
-  box-shadow: 0 10px 28px -6px rgba(245, 158, 11, 0.5);
+  box-shadow: 0 10px 28px -6px rgba(30, 205, 203, 0.52);
 }
 
 .code-editor-area {
@@ -191,13 +191,13 @@
   text-align: left;
   padding: 9px 14px;
   font-weight: 600;
-  border-bottom: 1px solid rgba(52, 211, 153, 0.3);
+  border-bottom: 1px solid rgba(30, 205, 203, 0.34);
   white-space: nowrap;
 }
 
 .console-table td {
   padding: 8px 14px;
-  border-bottom: 1px solid rgba(110, 231, 183, 0.14);
+  border-bottom: 1px solid rgba(255, 242, 210, 0.16);
   white-space: nowrap;
 }
 
