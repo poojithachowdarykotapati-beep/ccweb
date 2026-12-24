@@ -139,7 +139,7 @@ export default function HomeView({ onNavigate, ccData }) {
                   Cloud Computing
                 </h3>
                 <p className="mt-1.5 text-sm text-ink-secondary dark:text-ink-darkSecondary leading-relaxed">
-                  Clean workspace ready for your Cloud Computing modules, lab experiments, tools, and projects.
+                  5 CHO-aligned module PDFs with 3D Flipbooks, 12 lab experiments (Exp 1 PDF preloaded + attach PDFs anytime), AWS/GCP tools, and Viva prep.
                 </p>
               </div>
             </div>
@@ -202,7 +202,7 @@ export default function HomeView({ onNavigate, ccData }) {
             { label: 'Projects', count: PROJECTS.length, icon: FolderGit2, route: 'projects' },
             { label: 'Hackathons', count: HACKATHONS.length, icon: Trophy, route: 'hackathons' },
             { label: 'Skills', count: SKILLS.length, icon: Sparkles, route: 'skills' },
-            { label: 'Careers', count: 'Internships & Roles', icon: Briefcase, route: 'careers' },
+            { label: 'Internships & Roles', count: 'Roadmaps & Prep', icon: Briefcase, route: 'careers' },
           ].map((item) => {
             const Icon = item.icon;
             return (

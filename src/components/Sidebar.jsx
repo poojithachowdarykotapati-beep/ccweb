@@ -157,7 +157,7 @@ export default function Sidebar({
               isMobile
             )}
             {renderLink(
-              { id: 'careers', label: 'Careers', icon: Briefcase, active: activeRoute === 'careers' },
+              { id: 'careers', label: 'Internships & Roles', icon: Briefcase, active: activeRoute === 'careers' },
               isMobile
             )}
           </ul>

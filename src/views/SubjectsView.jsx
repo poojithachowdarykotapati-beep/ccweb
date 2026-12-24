@@ -37,7 +37,7 @@ export default function SubjectsView({ onNavigate, ccData }) {
                 Cloud Computing
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-secondary dark:text-ink-darkSecondary">
-                Dedicated Cloud Computing workspace where you can add and organize your own modules, experiments, tools, and projects anytime.
+                Complete 22IT102003 Cloud Computing library with 5 CHO module PDFs, 3D Flipbooks, 12 lab exercises (Exp 1 PDF preloaded + PDF upload), tools, and Viva Q&amp;A.
               </p>
             </div>
 

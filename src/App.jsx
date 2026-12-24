@@ -72,6 +72,14 @@ export default function App() {
     setState((prev) => ({ ...prev, ccData: nextCcData }));
   };
 
+  const handleToggleBookmark = (id) => {
+    setState((prev) => {
+      const current = Array.isArray(prev.bookmarks) ? prev.bookmarks : [];
+      const next = current.includes(id) ? current.filter((x) => x !== id) : [...current, id];
+      return { ...prev, bookmarks: next };
+    });
+  };
+
   const expMatch = route.match(/^experiment\/(\d+)$/);
 
   const renderView = () => {
@@ -94,6 +102,8 @@ export default function App() {
             onUpdateCcData={handleUpdateCcData}
             onNavigate={navigate}
             initialTab={routeMeta.tab}
+            bookmarks={state.bookmarks || []}
+            onToggleBookmark={handleToggleBookmark}
           />
         );
       case 'subjects/ds':
@@ -110,7 +120,7 @@ export default function App() {
       case 'hackathons':
         return <HackathonsView />;
       case 'skills':
-        return <SkillsView />;
+        return <SkillsView onNavigate={navigate} />;
       case 'careers':
         return <CareersView />;
       case 'profile':
