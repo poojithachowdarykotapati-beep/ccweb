@@ -32,7 +32,7 @@ export default function TopBar({
   const crumb = getBreadcrumb(activeRoute);
 
   return (
-    <header className="no-print sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between border-b border-zinc-200/80 dark:border-white/[0.07] bg-white/75 dark:bg-[#09090B]/75 backdrop-blur-xl px-4 sm:px-6 lg:px-8">
+    <header className="no-print sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between border-b border-[#0B1A33]/[0.08] dark:border-[#DEC280]/[0.12] bg-white/[0.78] dark:bg-[#0A1529]/[0.78] backdrop-blur-xl px-4 sm:px-6 lg:px-8">
       <div className="flex items-center gap-3 min-w-0">
         <button
           onClick={onOpenMobile}
@@ -71,7 +71,7 @@ export default function TopBar({
           aria-label="Toggle theme"
           className="rounded-lg border border-slate-200 dark:border-slate-700/80 p-2 text-ink-secondary dark:text-ink-darkSecondary hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
         >
-          {theme === 'dark' ? <Sun className="h-4 w-4 text-zinc-200" /> : <Moon className="h-4 w-4 text-zinc-700" />}
+          {theme === 'dark' ? <Sun className="h-4 w-4 text-[#DEC280]" /> : <Moon className="h-4 w-4 text-[#0B1A33]" />}
         </button>
 
         <button

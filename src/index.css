@@ -29,79 +29,79 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(113, 113, 122, 0.32);
+  background: rgba(24, 50, 92, 0.22);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(99, 102, 241, 0.55);
+  background: rgba(184, 143, 63, 0.65);
 }
 
-/* Linear / Stripe Executive Studio ambient light cones */
+/* Midnight Navy & Champagne Gold calm executive glows */
 .aurora-glow {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(120px);
+  filter: blur(125px);
   will-change: transform;
 }
 
 .aurora-glow-emerald {
   width: 54vw;
-  height: 44vw;
+  height: 46vw;
   max-width: 760px;
-  max-height: 560px;
+  max-height: 600px;
   top: -18%;
-  left: 8%;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.24), transparent 70%);
+  left: -8%;
+  background: radial-gradient(circle, rgba(24, 50, 92, 0.26), transparent 70%);
   animation: auroraDriftA 22s ease-in-out infinite alternate;
 }
 
 .aurora-glow-gold {
   width: 44vw;
-  height: 38vw;
+  height: 40vw;
   max-width: 620px;
-  max-height: 500px;
+  max-height: 520px;
   top: -8%;
-  right: -8%;
-  background: radial-gradient(circle, rgba(167, 139, 250, 0.16), transparent 70%);
+  right: -10%;
+  background: radial-gradient(circle, rgba(204, 166, 88, 0.24), transparent 70%);
   animation: auroraDriftB 26s ease-in-out infinite alternate;
 }
 
 .aurora-glow-teal {
   width: 48vw;
-  height: 40vw;
+  height: 42vw;
   max-width: 660px;
-  max-height: 500px;
+  max-height: 520px;
   bottom: -24%;
-  left: 26%;
-  background: radial-gradient(circle, rgba(79, 70, 229, 0.14), transparent 72%);
+  left: 24%;
+  background: radial-gradient(circle, rgba(155, 176, 211, 0.24), transparent 72%);
   animation: auroraDriftA 28s ease-in-out infinite alternate-reverse;
 }
 
 @keyframes auroraDriftA {
   0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(42px, 24px, 0) scale(1.06); }
+  100% { transform: translate3d(44px, 24px, 0) scale(1.06); }
 }
 
 @keyframes auroraDriftB {
   0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(-38px, -20px, 0) scale(1.08); }
+  100% { transform: translate3d(-40px, -22px, 0) scale(1.08); }
 }
 
-/* Crisp Hairline Architectural Glass Cards (Linear / Vercel style) */
+/* Executive Pearl Glass (Light) & Midnight Navy Glass (Dark) */
 .clean-card,
 .editorial-card {
-  @apply bg-white/85 dark:bg-[#111114]/80 backdrop-blur-md border border-zinc-200/90 dark:border-white/[0.08] rounded-2xl shadow-card transition-[border-color,box-shadow,transform] duration-200 relative overflow-hidden;
+  @apply bg-white/[0.88] dark:bg-[#10203C]/[0.78] backdrop-blur-md border border-[#0B1A33]/[0.08] dark:border-[#DEC280]/[0.14] rounded-2xl shadow-card transition-[border-color,box-shadow,transform] duration-200 relative overflow-hidden;
 }
 
 .dark .clean-card,
 .dark .editorial-card {
-  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.05) inset, 0 14px 36px -16px rgba(0, 0, 0, 0.72);
+  box-shadow: 0 1px 0 0 rgba(235, 218, 176, 0.08) inset, 0 14px 38px -14px rgba(3, 10, 22, 0.7);
 }
 
 .clean-card-hover:hover,
 .editorial-card-hover:hover {
-  @apply border-zinc-300 dark:border-indigo-400/40 shadow-card-hover;
+  @apply border-[#CCA658]/60 dark:border-[#DEC280]/50 shadow-card-hover;
 }
 
 .clean-card-hover::after,
@@ -111,12 +111,12 @@
   inset: 0;
   background: linear-gradient(
     115deg,
-    transparent 35%,
-    rgba(255, 255, 255, 0.08) 50%,
-    transparent 65%
+    transparent 34%,
+    rgba(222, 194, 128, 0.12) 50%,
+    transparent 66%
   );
   transform: translateX(-120%);
-  transition: transform 0.65s ease;
+  transition: transform 0.7s ease;
   pointer-events: none;
 }
 
@@ -125,13 +125,13 @@
   transform: translateX(120%);
 }
 
-/* Refined Editorial Display Headline (Charcoal / Platinum / Soft Indigo sheen) */
+/* Prestigious Editorial Headline (Navy + Warm Champagne Gold shimmer) */
 .gradient-title {
   font-family: 'Fraunces', Georgia, serif;
   font-weight: 600;
-  letter-spacing: -0.03em;
-  background: linear-gradient(115deg, #09090B 0%, #3730A3 48%, #09090B 100%);
-  background-size: 200% auto;
+  letter-spacing: -0.028em;
+  background: linear-gradient(115deg, #0B1A33 0%, #1F3D6E 45%, #9C762D 80%, #0B1A33 100%);
+  background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -139,8 +139,8 @@
 }
 
 .dark .gradient-title {
-  background: linear-gradient(115deg, #FAFAFA 0%, #C7D2FE 48%, #A1A1AA 80%, #FAFAFA 100%);
-  background-size: 200% auto;
+  background: linear-gradient(115deg, #F5F7FB 0%, #EBDAB0 46%, #B6C4DB 80%, #F5F7FB 100%);
+  background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -149,19 +149,20 @@
 
 @keyframes titleFlow {
   0% { background-position: 0% center; }
-  100% { background-position: 200% center; }
+  100% { background-position: 220% center; }
 }
 
-/* Executive Primary Action Button */
+/* Signature Executive Navy & Warm Gold Button */
 .btn-aurora {
-  background: linear-gradient(135deg, #4F46E5 0%, #6366F1 100%);
-  transition: opacity 0.2s ease, box-shadow 0.25s ease, transform 0.15s ease;
-  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.22) inset, 0 8px 20px -8px rgba(79, 70, 229, 0.55);
+  background: linear-gradient(130deg, #0B1A33 0%, #1A3664 62%, #9C762D 100%);
+  background-size: 180% 180%;
+  transition: background-position 0.4s ease, box-shadow 0.25s ease, opacity 0.2s ease;
+  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.16) inset, 0 8px 22px -8px rgba(11, 26, 51, 0.48);
 }
 
 .btn-aurora:hover {
-  opacity: 0.94;
-  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.28) inset, 0 12px 26px -8px rgba(99, 102, 241, 0.65);
+  background-position: 100% 0%;
+  box-shadow: 0 1px 0 0 rgba(235, 218, 176, 0.28) inset, 0 10px 26px -8px rgba(184, 143, 63, 0.45);
 }
 
 .code-editor-area {
@@ -189,13 +190,13 @@
   text-align: left;
   padding: 9px 14px;
   font-weight: 600;
-  border-bottom: 1px solid rgba(113, 113, 122, 0.22);
+  border-bottom: 1px solid rgba(184, 143, 63, 0.28);
   white-space: nowrap;
 }
 
 .console-table td {
   padding: 8px 14px;
-  border-bottom: 1px solid rgba(113, 113, 122, 0.12);
+  border-bottom: 1px solid rgba(11, 26, 51, 0.08);
   white-space: nowrap;
 }
 

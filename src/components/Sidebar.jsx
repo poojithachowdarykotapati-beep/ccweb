@@ -33,8 +33,8 @@ export default function Sidebar({
       indent && !collapsed ? 'pl-8 pr-2.5 py-1.5 text-[12.5px]' : 'px-2.5 py-2 text-[13px]'
     } font-medium transition-colors ${
       active
-        ? 'bg-zinc-900 text-white dark:bg-white/[0.09] dark:text-white border border-zinc-900 dark:border-white/[0.12] shadow-sm'
-        : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-white/[0.05] dark:hover:text-zinc-100 border border-transparent'
+        ? 'bg-[#0B1A33] text-white dark:bg-[#DEC280]/15 dark:text-[#F6EED9] border border-[#0B1A33] dark:border-[#DEC280]/40 shadow-sm'
+        : 'text-[#324665] hover:bg-[#0B1A33]/[0.05] hover:text-[#0B1A33] dark:text-[#B6C4DB] dark:hover:bg-white/[0.06] dark:hover:text-white border border-transparent'
     } ${collapsed ? 'justify-center px-2' : ''}`;
 
   const renderLink = ({ id, label, icon: Icon, active, indent = false }, isMobile) => (
@@ -70,7 +70,7 @@ export default function Sidebar({
           }}
           className="flex items-center gap-2.5 text-left min-w-0"
         >
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 font-display font-bold text-xs tracking-tight shadow-sm ring-1 ring-black/10 dark:ring-white/15">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#0B1A33] via-[#1A3664] to-[#B88F3F] text-[#F6EED9] font-editorial font-bold text-xs tracking-tight shadow-sm ring-1 ring-[#DEC280]/30">
             PL
           </div>
           {(!collapsed || isMobile) && (
@@ -213,7 +213,7 @@ export default function Sidebar({
   return (
     <>
       <aside
-        className={`no-print hidden lg:flex lg:flex-col lg:shrink-0 border-r border-zinc-200/80 dark:border-white/[0.07] bg-white/80 dark:bg-[#0D0D10]/85 backdrop-blur-xl transition-[width] duration-200 h-screen sticky top-0 z-30 ${
+        className={`no-print hidden lg:flex lg:flex-col lg:shrink-0 border-r border-[#0B1A33]/[0.08] dark:border-[#DEC280]/[0.12] bg-white/[0.84] dark:bg-[#0C1930]/[0.86] backdrop-blur-xl transition-[width] duration-200 h-screen sticky top-0 z-30 ${
           collapsed ? 'w-[68px]' : 'w-60'
         }`}
       >
@@ -223,10 +223,10 @@ export default function Sidebar({
       {mobileOpen && (
         <div className="no-print fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-black/55 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-[#060E1E]/55 backdrop-blur-[2px]"
             onClick={onCloseMobile}
           />
-          <aside className="relative flex w-64 max-w-[82vw] flex-col bg-white/95 dark:bg-[#0D0D10]/95 backdrop-blur-xl border-r border-zinc-200/80 dark:border-white/[0.07] shadow-elevated h-full">
+          <aside className="relative flex w-64 max-w-[82vw] flex-col bg-white/95 dark:bg-[#0C1930]/95 backdrop-blur-xl border-r border-[#0B1A33]/[0.08] dark:border-[#DEC280]/[0.12] shadow-elevated h-full">
             {renderContent(true)}
           </aside>
         </div>

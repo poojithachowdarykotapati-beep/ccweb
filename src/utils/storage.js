@@ -5,8 +5,8 @@ import {
   CC_DEFAULT_PROJECTS,
 } from '../data/cloudComputingData';
 
-const STORAGE_KEY = 'poojitha_library_ccweb_v4';
-const LEGACY_STORAGE_KEY = 'poojitha_library_ccweb_v3';
+const STORAGE_KEY = 'poojitha_library_ccweb_v5';
+const LEGACY_KEYS = ['poojitha_library_ccweb_v4', 'poojitha_library_ccweb_v3'];
 
 export const DEFAULT_CC_DATA = {
   modules: CC_DEFAULT_MODULES,
@@ -50,7 +50,7 @@ function mergeOfficialDefaults(savedList, defaultList) {
 
 function buildDefaultState() {
   return {
-    theme: 'dark',
+    theme: 'light',
     bookmarks: [],
     ccData: {
       modules: CC_DEFAULT_MODULES.map((m) => ({ ...m })),
@@ -63,18 +63,20 @@ function buildDefaultState() {
 
 export function loadLibraryState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
+    const currentRaw = localStorage.getItem(STORAGE_KEY);
+    const raw = currentRaw || LEGACY_KEYS.map((k) => localStorage.getItem(k)).find(Boolean);
     if (!raw) {
       return buildDefaultState();
     }
     const parsed = JSON.parse(raw);
-    const isLegacy = !localStorage.getItem(STORAGE_KEY);
+    const isLegacy = !currentRaw;
     const rawExps = Array.isArray(parsed.ccData?.experiments) ? parsed.ccData.experiments : [];
     const filteredExps = isLegacy
       ? rawExps.filter((e) => e.id === 'cc-exp-1' || !e.isOfficial)
       : rawExps;
     return {
-      theme: parsed.theme === 'light' ? 'light' : 'dark',
+      // Fresh default to Light Mode when migrating to v5; respect user toggle afterward
+      theme: isLegacy ? 'light' : parsed.theme === 'dark' ? 'dark' : 'light',
       bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [],
       ccData: {
         modules: mergeOfficialDefaults(parsed.ccData?.modules, CC_DEFAULT_MODULES),
