@@ -139,7 +139,7 @@ export default function HomeView({ onNavigate, ccData }) {
                   Cloud Computing
                 </h3>
                 <p className="mt-1.5 text-sm text-ink-secondary dark:text-ink-darkSecondary leading-relaxed">
-                  5 CHO-aligned module PDFs with 3D Flipbooks, 12 lab experiments (Exp 1 PDF preloaded + attach PDFs anytime), AWS/GCP tools, and Viva prep.
+                  5 CHO-aligned module PDFs with 3D Flipbooks, Experiment 1 preloaded (add your own experiments anytime), AWS/GCP tools, and Viva prep.
                 </p>
               </div>
             </div>

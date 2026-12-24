@@ -14,7 +14,7 @@ import CareersView from './views/CareersView';
 import ProfileView from './views/ProfileView';
 import { PROFILE } from './data/libraryData';
 import { loadLibraryState, saveLibraryState } from './utils/storage';
-import SparkleBackdrop from './components/SparkleBackdrop';
+import AuroraBackdrop from './components/AuroraBackdrop';
 
 function readHashRoute() {
   const hash = window.location.hash.replace(/^#\/?/, '').trim();
@@ -132,7 +132,7 @@ export default function App() {
 
   return (
     <div className="relative flex min-h-screen bg-canvas dark:bg-canvas-dark text-ink dark:text-ink-dark overflow-x-clip">
-      <SparkleBackdrop theme={state.theme} />
+      <AuroraBackdrop theme={state.theme} />
       <Sidebar
         activeRoute={route}
         onNavigate={navigate}

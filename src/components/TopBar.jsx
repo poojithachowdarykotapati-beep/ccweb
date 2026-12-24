@@ -32,7 +32,7 @@ export default function TopBar({
   const crumb = getBreadcrumb(activeRoute);
 
   return (
-    <header className="no-print sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between border-b border-blue-200/60 dark:border-sky-200/10 bg-white/70 dark:bg-[#0A1224]/75 backdrop-blur-xl px-4 sm:px-6 lg:px-8">
+    <header className="no-print sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between border-b border-emerald-600/15 dark:border-emerald-300/15 bg-white/65 dark:bg-[#081511]/[0.68] backdrop-blur-xl px-4 sm:px-6 lg:px-8">
       <div className="flex items-center gap-3 min-w-0">
         <button
           onClick={onOpenMobile}

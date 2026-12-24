@@ -49,7 +49,7 @@ const EMPTY_FORM = {
   link: '',
   pdfUrl: '',
   pdfFile: '',
-  code: '',
+  terminalCode: '',
   hasLocalPdf: false,
   pendingDataUrl: '',
 };
@@ -206,7 +206,7 @@ export default function CloudComputingView({
       link: item.link || '',
       pdfUrl: item.pdfUrl || '',
       pdfFile: item.pdfFile || '',
-      code: item.code || '',
+      terminalCode: item.terminalCode || (item.code && !String(item.code).startsWith('EXP ') ? item.code : ''),
       hasLocalPdf: Boolean(item.hasLocalPdf),
       pendingDataUrl: '',
     });
@@ -260,7 +260,7 @@ export default function CloudComputingView({
       link: form.link || form.pdfUrl || '',
       pdfUrl: form.hasLocalPdf ? '' : form.pdfUrl || (form.link && form.link.toLowerCase().includes('.pdf') ? form.link : ''),
       pdfFile: form.pdfFile || (form.pdfUrl ? form.pdfUrl.split('/').pop() : ''),
-      code: form.code,
+      terminalCode: form.terminalCode,
       hasLocalPdf: form.hasLocalPdf,
     };
 
@@ -340,7 +340,7 @@ export default function CloudComputingView({
   };
 
   const handleReset = () => {
-    if (window.confirm('Reset Cloud Computing modules and experiments to official CHO defaults?')) {
+    if (window.confirm('Reset Cloud Computing modules and keep default Experiment 1?')) {
       onUpdateCcData(resetCcDataToDefault());
       setOpenModuleId('cc-mod-1');
       setPdfExpId('cc-exp-1');
@@ -370,10 +370,10 @@ export default function CloudComputingView({
     <div className="space-y-6 animate-view">
       {/* Executive Header Banner (inspired by reference portal hero) */}
       <section className="clean-card overflow-hidden">
-        <div className="h-1.5 w-full bg-gradient-to-r from-blue-600 via-sky-400 to-cyan-300" />
+        <div className="h-1.5 w-full bg-gradient-to-r from-emerald-500 via-teal-400 to-amber-400" />
         <div className="p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="flex items-start gap-4 max-w-2xl">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-sky-400 text-white shadow-md">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-amber-400 text-slate-950 shadow-md">
               <Cloud className="h-6 w-6" />
             </div>
             <div>
@@ -389,7 +389,7 @@ export default function CloudComputingView({
                 Cloud Computing
               </h1>
               <p className="mt-1 text-xs sm:text-sm text-ink-secondary dark:text-ink-darkSecondary">
-                Instructor: <span className="font-semibold text-ink dark:text-ink-dark">{CC_COURSE_INFO.instructor}</span> ({CC_COURSE_INFO.email}) — 5 CHO-aligned module PDFs, 12 lab exercises with PDF uploads, and Viva preparation.
+                Instructor: <span className="font-semibold text-ink dark:text-ink-dark">{CC_COURSE_INFO.instructor}</span> ({CC_COURSE_INFO.email}) — 5 CHO-aligned module PDFs, Experiment 1 preloaded (add your own experiments anytime), and Viva preparation.
               </p>
             </div>
           </div>
@@ -491,7 +491,7 @@ export default function CloudComputingView({
             const isOpen = openModuleId === mod.id;
             const showPdf = pdfModuleId === mod.id;
             const linked = (ccData?.experiments || []).filter((e) => (mod.linkedExperiments || []).includes(e.id));
-            const accent = mod.accent || 'from-blue-600 to-sky-400';
+            const accent = mod.accent || 'from-emerald-600 to-teal-400';
 
             return (
               <article key={mod.id} className="clean-card overflow-hidden">
@@ -660,7 +660,7 @@ export default function CloudComputingView({
               <input
                 value={expQuery}
                 onChange={(e) => setExpQuery(e.target.value)}
-                placeholder="Search 12 CC experiments (AWS, S3, Lambda, VirtualBox...)"
+                placeholder="Search CC experiments (VirtualBox, AWS, S3...)"
                 className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-surface-dark pl-9 pr-3 py-2 text-xs focus:border-accent-500 focus:outline-none"
               />
             </div>
@@ -775,18 +775,22 @@ export default function CloudComputingView({
                       </ul>
                     )}
 
-                    {exp.code && !exp.code.startsWith('EXP ') && (
-                      <div className="relative rounded-xl bg-slate-950 text-sky-100 p-3.5 overflow-x-auto">
-                        <button
-                          onClick={() => copyCode(exp.id, exp.code)}
-                          className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-md bg-slate-800/90 px-2 py-1 text-[10px] font-medium text-sky-200 hover:bg-slate-700"
-                        >
-                          {copiedId === exp.id ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
-                          {copiedId === exp.id ? 'Copied' : 'Copy'}
-                        </button>
-                        <pre className="font-mono text-[11px] pr-16 leading-relaxed">{exp.code}</pre>
-                      </div>
-                    )}
+                    {(() => {
+                      const snippet = exp.terminalCode || (exp.code && !String(exp.code).startsWith('EXP ') ? exp.code : '');
+                      if (!snippet) return null;
+                      return (
+                        <div className="relative rounded-xl bg-[#050d0a] border border-emerald-500/20 text-emerald-100 p-3.5 overflow-x-auto">
+                          <button
+                            onClick={() => copyCode(exp.id, snippet)}
+                            className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-md bg-emerald-950/90 border border-emerald-500/30 px-2 py-1 text-[10px] font-medium text-emerald-200 hover:bg-emerald-900"
+                          >
+                            {copiedId === exp.id ? <Check className="h-3 w-3 text-amber-300" /> : <Copy className="h-3 w-3" />}
+                            {copiedId === exp.id ? 'Copied' : 'Copy'}
+                          </button>
+                          <pre className="font-mono text-[11px] pr-16 leading-relaxed">{snippet}</pre>
+                        </div>
+                      );
+                    })()}
 
                     {/* PDF Action Bar */}
                     <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100 dark:border-slate-800/80">
@@ -822,7 +826,7 @@ export default function CloudComputingView({
                       ) : (
                         <button
                           onClick={() => openEdit(exp)}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-accent-400 dark:border-sky-400/60 bg-accent-50/70 dark:bg-accent-900/25 px-3.5 py-1.5 text-xs font-semibold text-accent-800 dark:text-accent-200 hover:bg-accent-100 dark:hover:bg-accent-900/40"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-emerald-500/60 dark:border-emerald-400/50 bg-emerald-50/70 dark:bg-emerald-900/25 px-3.5 py-1.5 text-xs font-semibold text-emerald-800 dark:text-emerald-200 hover:bg-emerald-100 dark:hover:bg-emerald-900/40"
                         >
                           <Paperclip className="h-3.5 w-3.5" />
                           Attach / Upload Experiment PDF
@@ -835,6 +839,31 @@ export default function CloudComputingView({
                 </article>
               );
             })}
+
+            {/* Friendly Add Next Experiment card */}
+            <button
+              type="button"
+              onClick={openAdd}
+              className="w-full clean-card clean-card-hover border-dashed border-emerald-400/60 dark:border-emerald-400/40 p-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-left group"
+            >
+              <div className="flex items-center gap-4">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500/20 to-amber-400/20 border border-emerald-400/40 text-emerald-600 dark:text-emerald-300">
+                  <Plus className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="font-display text-sm sm:text-base font-bold text-ink dark:text-ink-dark group-hover:text-accent-600 dark:group-hover:text-accent-300 transition-colors">
+                    Add Experiment {String((ccData?.experiments || []).length + 1).padStart(2, '0')}
+                  </h3>
+                  <p className="text-xs text-ink-muted dark:text-ink-darkSecondary mt-0.5">
+                    Add your next Cloud Computing lab with title, description, commands, and PDF upload.
+                  </p>
+                </div>
+              </div>
+              <span className="btn-aurora inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold text-white shrink-0">
+                <Plus className="h-3.5 w-3.5" />
+                Add Experiment
+              </span>
+            </button>
           </div>
         </div>
       )}
@@ -1133,7 +1162,7 @@ export default function CloudComputingView({
           </label>
 
           {(tab === 'modules' || tab === 'experiments') && (
-            <div className="rounded-xl border border-dashed border-accent-300 dark:border-sky-400/50 bg-accent-50/40 dark:bg-accent-900/15 p-4 space-y-2.5">
+            <div className="rounded-xl border border-dashed border-emerald-400/60 dark:border-emerald-400/45 bg-emerald-50/40 dark:bg-emerald-900/15 p-4 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold text-ink dark:text-ink-dark flex items-center gap-1.5">
                   <FileUp className="h-4 w-4 text-accent-700 dark:text-accent-300" />
@@ -1202,10 +1231,10 @@ export default function CloudComputingView({
               <span className="text-xs font-semibold text-ink dark:text-ink-dark">Commands / Starter Code (Optional)</span>
               <textarea
                 rows={4}
-                value={form.code}
-                onChange={(e) => setForm({ ...form, code: e.target.value })}
+                value={form.terminalCode}
+                onChange={(e) => setForm({ ...form, terminalCode: e.target.value })}
                 placeholder="aws s3 mb s3://my-bookstore-bucket"
-                className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-950 text-sky-100 px-3 py-2 font-mono text-xs focus:border-accent-500 focus:outline-none"
+                className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-[#050d0a] text-emerald-100 px-3 py-2 font-mono text-xs focus:border-accent-500 focus:outline-none"
               />
             </label>
           )}

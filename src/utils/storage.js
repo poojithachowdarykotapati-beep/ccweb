@@ -5,7 +5,8 @@ import {
   CC_DEFAULT_PROJECTS,
 } from '../data/cloudComputingData';
 
-const STORAGE_KEY = 'poojitha_library_ccweb_v3';
+const STORAGE_KEY = 'poojitha_library_ccweb_v4';
+const LEGACY_STORAGE_KEY = 'poojitha_library_ccweb_v3';
 
 export const DEFAULT_CC_DATA = {
   modules: CC_DEFAULT_MODULES,
@@ -34,51 +35,56 @@ function mergeOfficialDefaults(savedList, defaultList) {
       subTasks: existing.subTasks || def.subTasks || [],
       topics: existing.topics || def.topics || [],
       outcomes: existing.outcomes || def.outcomes || [],
-      linkedExperiments: existing.linkedExperiments || def.linkedExperiments || [],
+      linkedExperiments: def.linkedExperiments || [],
+      terminalCode: existing.terminalCode || def.terminalCode || '',
     };
   });
   // Append any custom user-created entries
-  byId.forEach((custom) => merged.push(custom));
+  byId.forEach((custom) => {
+    if (!custom.isOfficial) {
+      merged.push(custom);
+    }
+  });
   return merged;
+}
+
+function buildDefaultState() {
+  return {
+    theme: 'dark',
+    bookmarks: [],
+    ccData: {
+      modules: CC_DEFAULT_MODULES.map((m) => ({ ...m })),
+      experiments: CC_DEFAULT_EXPERIMENTS.map((e) => ({ ...e })),
+      tools: CC_DEFAULT_TOOLS.map((t) => ({ ...t })),
+      projects: CC_DEFAULT_PROJECTS.map((p) => ({ ...p })),
+    },
+  };
 }
 
 export function loadLibraryState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
     if (!raw) {
-      return {
-        theme: 'dark',
-        bookmarks: [],
-        ccData: {
-          modules: CC_DEFAULT_MODULES.map((m) => ({ ...m })),
-          experiments: CC_DEFAULT_EXPERIMENTS.map((e) => ({ ...e })),
-          tools: CC_DEFAULT_TOOLS.map((t) => ({ ...t })),
-          projects: CC_DEFAULT_PROJECTS.map((p) => ({ ...p })),
-        },
-      };
+      return buildDefaultState();
     }
     const parsed = JSON.parse(raw);
+    const isLegacy = !localStorage.getItem(STORAGE_KEY);
+    const rawExps = Array.isArray(parsed.ccData?.experiments) ? parsed.ccData.experiments : [];
+    const filteredExps = isLegacy
+      ? rawExps.filter((e) => e.id === 'cc-exp-1' || !e.isOfficial)
+      : rawExps;
     return {
       theme: parsed.theme === 'light' ? 'light' : 'dark',
       bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [],
       ccData: {
         modules: mergeOfficialDefaults(parsed.ccData?.modules, CC_DEFAULT_MODULES),
-        experiments: mergeOfficialDefaults(parsed.ccData?.experiments, CC_DEFAULT_EXPERIMENTS),
+        experiments: mergeOfficialDefaults(filteredExps, CC_DEFAULT_EXPERIMENTS),
         tools: mergeOfficialDefaults(parsed.ccData?.tools, CC_DEFAULT_TOOLS),
         projects: mergeOfficialDefaults(parsed.ccData?.projects, CC_DEFAULT_PROJECTS),
       },
     };
   } catch {
-    return {
-      theme: 'dark',
-      bookmarks: [],
-      ccData: {
-        modules: CC_DEFAULT_MODULES.map((m) => ({ ...m })),
-        experiments: CC_DEFAULT_EXPERIMENTS.map((e) => ({ ...e })),
-        tools: CC_DEFAULT_TOOLS.map((t) => ({ ...t })),
-        projects: CC_DEFAULT_PROJECTS.map((p) => ({ ...p })),
-      },
-    };
+    return buildDefaultState();
   }
 }
 
