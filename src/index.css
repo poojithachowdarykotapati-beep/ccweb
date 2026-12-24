@@ -29,79 +29,79 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(30, 205, 203, 0.48);
+  background: rgba(113, 113, 122, 0.32);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(253, 185, 169, 0.85);
+  background: rgba(99, 102, 241, 0.55);
 }
 
-/* Zenbase ambient depth glows: Deep Teal (#0B6375), Bright Aqua (#1ECDCB), Peach Coral (#FDB9A9) */
+/* Linear / Stripe Executive Studio ambient light cones */
 .aurora-glow {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(115px);
+  filter: blur(120px);
   will-change: transform;
 }
 
 .aurora-glow-emerald {
-  width: 52vw;
-  height: 52vw;
-  max-width: 700px;
-  max-height: 700px;
+  width: 54vw;
+  height: 44vw;
+  max-width: 760px;
+  max-height: 560px;
   top: -18%;
-  left: -12%;
-  background: radial-gradient(circle, rgba(30, 205, 203, 0.36), transparent 68%);
-  animation: auroraDriftA 18s ease-in-out infinite alternate;
+  left: 8%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.24), transparent 70%);
+  animation: auroraDriftA 22s ease-in-out infinite alternate;
 }
 
 .aurora-glow-gold {
   width: 44vw;
-  height: 44vw;
-  max-width: 600px;
-  max-height: 600px;
-  top: -6%;
-  right: -12%;
-  background: radial-gradient(circle, rgba(253, 185, 169, 0.44), transparent 68%);
-  animation: auroraDriftB 22s ease-in-out infinite alternate;
+  height: 38vw;
+  max-width: 620px;
+  max-height: 500px;
+  top: -8%;
+  right: -8%;
+  background: radial-gradient(circle, rgba(167, 139, 250, 0.16), transparent 70%);
+  animation: auroraDriftB 26s ease-in-out infinite alternate;
 }
 
 .aurora-glow-teal {
-  width: 50vw;
-  height: 50vw;
+  width: 48vw;
+  height: 40vw;
   max-width: 660px;
-  max-height: 660px;
-  bottom: -22%;
-  left: 20%;
-  background: radial-gradient(circle, rgba(11, 99, 117, 0.42), transparent 70%);
-  animation: auroraDriftA 25s ease-in-out infinite alternate-reverse;
+  max-height: 500px;
+  bottom: -24%;
+  left: 26%;
+  background: radial-gradient(circle, rgba(79, 70, 229, 0.14), transparent 72%);
+  animation: auroraDriftA 28s ease-in-out infinite alternate-reverse;
 }
 
 @keyframes auroraDriftA {
   0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(52px, 34px, 0) scale(1.08); }
+  100% { transform: translate3d(42px, 24px, 0) scale(1.06); }
 }
 
 @keyframes auroraDriftB {
   0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(-44px, -28px, 0) scale(1.1); }
+  100% { transform: translate3d(-38px, -20px, 0) scale(1.08); }
 }
 
-/* Semi-translucent frosted glass so Zenbase shapes & animations shine through clearly */
+/* Crisp Hairline Architectural Glass Cards (Linear / Vercel style) */
 .clean-card,
 .editorial-card {
-  @apply bg-[#FFFDF7]/[0.82] dark:bg-[#084452]/[0.66] backdrop-blur-md border border-[#0B6375]/15 dark:border-[#1ECDCB]/25 rounded-2xl shadow-card transition-[border-color,box-shadow,transform] duration-200 relative overflow-hidden;
+  @apply bg-white/85 dark:bg-[#111114]/80 backdrop-blur-md border border-zinc-200/90 dark:border-white/[0.08] rounded-2xl shadow-card transition-[border-color,box-shadow,transform] duration-200 relative overflow-hidden;
 }
 
 .dark .clean-card,
 .dark .editorial-card {
-  box-shadow: 0 12px 36px -12px rgba(3, 30, 36, 0.62), inset 0 1px 0 0 rgba(255, 242, 210, 0.14);
+  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.05) inset, 0 14px 36px -16px rgba(0, 0, 0, 0.72);
 }
 
 .clean-card-hover:hover,
 .editorial-card-hover:hover {
-  @apply border-[#1ECDCB]/70 dark:border-[#FDB9A9]/65 shadow-card-hover;
+  @apply border-zinc-300 dark:border-indigo-400/40 shadow-card-hover;
 }
 
 .clean-card-hover::after,
@@ -111,10 +111,9 @@
   inset: 0;
   background: linear-gradient(
     115deg,
-    transparent 30%,
-    rgba(30, 205, 203, 0.16) 48%,
-    rgba(253, 185, 169, 0.16) 56%,
-    transparent 72%
+    transparent 35%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 65%
   );
   transform: translateX(-120%);
   transition: transform 0.65s ease;
@@ -126,44 +125,43 @@
   transform: translateX(120%);
 }
 
-/* Editorial Display Headline (Fraunces + Zenbase Teal / Aqua / Peach / Cream shimmer) */
+/* Refined Editorial Display Headline (Charcoal / Platinum / Soft Indigo sheen) */
 .gradient-title {
   font-family: 'Fraunces', Georgia, serif;
   font-weight: 600;
-  letter-spacing: -0.025em;
-  background: linear-gradient(115deg, #0B6375 0%, #109E9D 42%, #E87C64 78%, #0B6375 100%);
-  background-size: 220% auto;
+  letter-spacing: -0.03em;
+  background: linear-gradient(115deg, #09090B 0%, #3730A3 48%, #09090B 100%);
+  background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: titleFlow 8s linear infinite;
+  animation: titleFlow 10s linear infinite;
 }
 
 .dark .gradient-title {
-  background: linear-gradient(115deg, #FFF2D2 0%, #1ECDCB 38%, #FDB9A9 74%, #FFF2D2 100%);
-  background-size: 220% auto;
+  background: linear-gradient(115deg, #FAFAFA 0%, #C7D2FE 48%, #A1A1AA 80%, #FAFAFA 100%);
+  background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: titleFlow 8s linear infinite;
+  animation: titleFlow 10s linear infinite;
 }
 
 @keyframes titleFlow {
   0% { background-position: 0% center; }
-  100% { background-position: 220% center; }
+  100% { background-position: 200% center; }
 }
 
-/* Signature Zenbase Deep Teal -> Bright Aqua -> Soft Peach button */
+/* Executive Primary Action Button */
 .btn-aurora {
-  background: linear-gradient(120deg, #0B6375 0%, #15B5B3 58%, #F29C89 100%);
-  background-size: 200% 200%;
-  transition: background-position 0.4s ease, box-shadow 0.25s ease, opacity 0.2s ease;
-  box-shadow: 0 8px 24px -6px rgba(11, 99, 117, 0.5);
+  background: linear-gradient(135deg, #4F46E5 0%, #6366F1 100%);
+  transition: opacity 0.2s ease, box-shadow 0.25s ease, transform 0.15s ease;
+  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.22) inset, 0 8px 20px -8px rgba(79, 70, 229, 0.55);
 }
 
 .btn-aurora:hover {
-  background-position: 100% 0%;
-  box-shadow: 0 10px 28px -6px rgba(30, 205, 203, 0.52);
+  opacity: 0.94;
+  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.28) inset, 0 12px 26px -8px rgba(99, 102, 241, 0.65);
 }
 
 .code-editor-area {
@@ -191,13 +189,13 @@
   text-align: left;
   padding: 9px 14px;
   font-weight: 600;
-  border-bottom: 1px solid rgba(30, 205, 203, 0.34);
+  border-bottom: 1px solid rgba(113, 113, 122, 0.22);
   white-space: nowrap;
 }
 
 .console-table td {
   padding: 8px 14px;
-  border-bottom: 1px solid rgba(255, 242, 210, 0.16);
+  border-bottom: 1px solid rgba(113, 113, 122, 0.12);
   white-space: nowrap;
 }
 

@@ -370,10 +370,10 @@ export default function CloudComputingView({
     <div className="space-y-6 animate-view">
       {/* Executive Header Banner (inspired by reference portal hero) */}
       <section className="clean-card overflow-hidden">
-        <div className="h-1.5 w-full bg-gradient-to-r from-[#0B6375] via-[#1ECDCB] to-[#FDB9A9]" />
+        <div className="h-1 w-full bg-gradient-to-r from-indigo-600 via-violet-500 to-zinc-400" />
         <div className="p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="flex items-start gap-4 max-w-2xl">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0B6375] via-[#1ECDCB] to-[#FDB9A9] text-[#06333D] shadow-md">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 shadow-sm ring-1 ring-black/10 dark:ring-white/15">
               <Cloud className="h-6 w-6" />
             </div>
             <div>
@@ -491,7 +491,7 @@ export default function CloudComputingView({
             const isOpen = openModuleId === mod.id;
             const showPdf = pdfModuleId === mod.id;
             const linked = (ccData?.experiments || []).filter((e) => (mod.linkedExperiments || []).includes(e.id));
-            const accent = mod.accent || 'from-[#0B6375] to-[#1ECDCB]';
+            const accent = mod.accent || 'from-zinc-900 to-indigo-600';
 
             return (
               <article key={mod.id} className="clean-card overflow-hidden">
@@ -779,12 +779,12 @@ export default function CloudComputingView({
                       const snippet = exp.terminalCode || (exp.code && !String(exp.code).startsWith('EXP ') ? exp.code : '');
                       if (!snippet) return null;
                       return (
-                        <div className="relative rounded-xl bg-[#052B33] border border-[#1ECDCB]/30 text-[#FFF2D2] p-3.5 overflow-x-auto">
+                        <div className="relative rounded-xl bg-[#09090B] border border-white/10 text-zinc-100 p-3.5 overflow-x-auto">
                           <button
                             onClick={() => copyCode(exp.id, snippet)}
-                            className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-md bg-[#0B6375]/90 border border-[#1ECDCB]/35 px-2 py-1 text-[10px] font-medium text-[#FFF2D2] hover:bg-[#0F7C92]"
+                            className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-md bg-zinc-800/90 border border-white/10 px-2 py-1 text-[10px] font-medium text-zinc-200 hover:bg-zinc-700"
                           >
-                            {copiedId === exp.id ? <Check className="h-3 w-3 text-[#FDB9A9]" /> : <Copy className="h-3 w-3" />}
+                            {copiedId === exp.id ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
                             {copiedId === exp.id ? 'Copied' : 'Copy'}
                           </button>
                           <pre className="font-mono text-[11px] pr-16 leading-relaxed">{snippet}</pre>
@@ -826,7 +826,7 @@ export default function CloudComputingView({
                       ) : (
                         <button
                           onClick={() => openEdit(exp)}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-[#0B6375]/55 dark:border-[#1ECDCB]/60 bg-[#1ECDCB]/15 dark:bg-[#1ECDCB]/15 px-3.5 py-1.5 text-xs font-semibold text-[#0B6375] dark:text-[#FFF2D2] hover:bg-[#1ECDCB]/25"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-zinc-300 dark:border-white/20 bg-zinc-50 dark:bg-white/[0.04] px-3.5 py-1.5 text-xs font-semibold text-zinc-800 dark:text-zinc-200 hover:border-indigo-400/60 hover:bg-indigo-50/60 dark:hover:bg-indigo-500/10"
                         >
                           <Paperclip className="h-3.5 w-3.5" />
                           Attach / Upload Experiment PDF
@@ -844,10 +844,10 @@ export default function CloudComputingView({
             <button
               type="button"
               onClick={openAdd}
-              className="w-full clean-card clean-card-hover border-dashed border-[#0B6375]/45 dark:border-[#FDB9A9]/50 p-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-left group"
+              className="w-full clean-card clean-card-hover border-dashed border-zinc-300 dark:border-white/15 p-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-left group"
             >
               <div className="flex items-center gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#1ECDCB]/25 to-[#FDB9A9]/25 border border-[#1ECDCB]/45 text-[#0B6375] dark:text-[#FFF2D2]">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200/80 dark:border-indigo-400/30 text-indigo-600 dark:text-indigo-300">
                   <Plus className="h-5 w-5" />
                 </div>
                 <div>
@@ -1162,7 +1162,7 @@ export default function CloudComputingView({
           </label>
 
           {(tab === 'modules' || tab === 'experiments') && (
-            <div className="rounded-xl border border-dashed border-[#0B6375]/45 dark:border-[#1ECDCB]/50 bg-[#1ECDCB]/10 dark:bg-[#1ECDCB]/10 p-4 space-y-2.5">
+            <div className="rounded-xl border border-dashed border-indigo-300/70 dark:border-indigo-400/35 bg-indigo-50/40 dark:bg-indigo-500/10 p-4 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold text-ink dark:text-ink-dark flex items-center gap-1.5">
                   <FileUp className="h-4 w-4 text-accent-700 dark:text-accent-300" />
@@ -1234,7 +1234,7 @@ export default function CloudComputingView({
                 value={form.terminalCode}
                 onChange={(e) => setForm({ ...form, terminalCode: e.target.value })}
                 placeholder="aws s3 mb s3://my-bookstore-bucket"
-                className="w-full rounded-lg border border-slate-200 dark:border-[#1ECDCB]/30 bg-[#052B33] text-[#FFF2D2] px-3 py-2 font-mono text-xs focus:border-[#1ECDCB] focus:outline-none"
+                className="w-full rounded-lg border border-zinc-200 dark:border-white/10 bg-[#09090B] text-zinc-100 px-3 py-2 font-mono text-xs focus:border-indigo-500 focus:outline-none"
               />
             </label>
           )}

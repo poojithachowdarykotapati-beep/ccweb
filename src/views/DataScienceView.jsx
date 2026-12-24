@@ -351,13 +351,13 @@ function ExperimentLab({ exp, onBack }) {
         <div className="space-y-1">
           <button
             onClick={onBack}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-[#1ECDCB]"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-indigo-500"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to Data Science Experiments
           </button>
-          <h1 className="font-display text-xl sm:text-2xl font-bold text-ink dark:text-[#FFF2D2]">
-            <span className="font-mono text-[#0B6375] dark:text-[#FDB9A9] mr-2">{exp.code}</span>
+          <h1 className="font-display text-xl sm:text-2xl font-bold text-ink dark:text-white">
+            <span className="font-mono text-indigo-600 dark:text-indigo-300 mr-2">{exp.code}</span>
             {exp.title}
           </h1>
         </div>
@@ -367,15 +367,15 @@ function ExperimentLab({ exp, onBack }) {
             href={exp.flipbookUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#0B6375]/20 dark:border-[#1ECDCB]/25 bg-[#FFFDF7]/75 dark:bg-white/5 px-3 py-1.5 text-xs font-medium hover:border-[#1ECDCB]/60"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 dark:border-white/10 bg-white/80 dark:bg-white/5 px-3 py-1.5 text-xs font-medium hover:border-indigo-400/50"
           >
-            <BookOpenCheck className="h-3.5 w-3.5 text-[#0B6375] dark:text-[#1ECDCB]" />
+            <BookOpenCheck className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-300" />
             Flipbook
           </a>
           <a
             href={exp.pdfUrl}
             download={exp.pdfFile}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#0B6375]/20 dark:border-[#1ECDCB]/25 bg-[#FFFDF7]/75 dark:bg-white/5 px-3 py-1.5 text-xs font-medium hover:border-[#1ECDCB]/60"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 dark:border-white/10 bg-white/80 dark:bg-white/5 px-3 py-1.5 text-xs font-medium hover:border-indigo-400/50"
           >
             <Download className="h-3.5 w-3.5" />
             {exp.pdfFile}
@@ -392,7 +392,7 @@ function ExperimentLab({ exp, onBack }) {
             className={`rounded-lg px-3 py-1.5 font-mono text-xs font-medium whitespace-nowrap transition-all border ${
               sub.id === activePart.id
                 ? 'btn-aurora border-transparent text-white'
-                : 'bg-[#FFFDF7]/75 dark:bg-white/5 border-[#0B6375]/20 dark:border-[#1ECDCB]/20 text-ink-secondary dark:text-[#CBECEB] hover:border-[#1ECDCB]/60'
+                : 'bg-white/80 dark:bg-white/5 border-zinc-200 dark:border-white/10 text-ink-secondary dark:text-zinc-300 hover:border-indigo-400/50'
             }`}
           >
             {sub.code}
