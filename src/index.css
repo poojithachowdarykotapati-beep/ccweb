@@ -157,6 +157,29 @@
 .cc-cloud-drift-5 { animation: cloudDriftLeft 64s linear -34s infinite, cloudBob 10s ease-in-out infinite; }
 .cc-cloud-drift-6 { animation: cloudDriftRight 46s linear -18s infinite, cloudBob 7.5s ease-in-out infinite; }
 
+/* ================== SUBTLE PROFESSIONAL BACKGROUND SPRINKLES ================== */
+@keyframes sprinkleDrift {
+  0% { transform: translate3d(0, 0, 0) scale(0.92); opacity: 0.16; }
+  35% { opacity: 0.55; }
+  65% { transform: translate3d(8px, -18px, 0) scale(1.08); opacity: 0.42; }
+  100% { transform: translate3d(-4px, -32px, 0) scale(0.9); opacity: 0.1; }
+}
+
+@keyframes sprinkleTwinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.75) rotate(0deg); }
+  50% { opacity: 0.65; transform: scale(1.1) rotate(12deg); }
+}
+
+.bg-sprinkle {
+  animation: sprinkleDrift var(--dur, 14s) ease-in-out var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.bg-glint {
+  animation: sprinkleTwinkle var(--dur, 6s) ease-in-out var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
 /* ================== ANIMATED OBJECTS INSIDE MODULE VISUALS ================== */
 @keyframes mvFloat {
   0%, 100% { transform: translateY(0px); }
@@ -255,6 +278,7 @@
 @media (prefers-reduced-motion: reduce) {
   .cc-cloud-drift-1, .cc-cloud-drift-2, .cc-cloud-drift-3,
   .cc-cloud-drift-4, .cc-cloud-drift-5, .cc-cloud-drift-6,
+  .bg-sprinkle, .bg-glint,
   .mv-float, .mv-float-slow, .mv-pulse-ring, .mv-blink,
   .mv-dash-flow, .mv-slide-right, .mv-bar-1, .mv-bar-2,
   .mv-layer-shift, .mv-cell-pulse, .mv-drift-a, .mv-drift-b,

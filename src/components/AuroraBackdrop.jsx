@@ -12,6 +12,38 @@ function CloudShape({ className, fill = '#FFFFFF', opacity = 0.85 }) {
   );
 }
 
+// Delicate deterministic positions for subtle executive sprinkles & glints
+const SPRINKLES = [
+  { x: '6%', y: '18%', size: 4, tone: 'sage', dur: '15s', delay: '0s' },
+  { x: '13%', y: '62%', size: 3.5, tone: 'gold', dur: '18s', delay: '-4s' },
+  { x: '21%', y: '34%', size: 3, tone: 'cream', dur: '13s', delay: '-7s' },
+  { x: '29%', y: '78%', size: 4.5, tone: 'sage', dur: '17s', delay: '-2s' },
+  { x: '37%', y: '14%', size: 3.5, tone: 'gold', dur: '14s', delay: '-9s' },
+  { x: '45%', y: '52%', size: 3, tone: 'sage', dur: '19s', delay: '-5s' },
+  { x: '54%', y: '24%', size: 4, tone: 'gold', dur: '16s', delay: '-11s' },
+  { x: '61%', y: '72%', size: 3.5, tone: 'cream', dur: '15s', delay: '-3s' },
+  { x: '68%', y: '40%', size: 3, tone: 'sage', dur: '13s', delay: '-6s' },
+  { x: '76%', y: '16%', size: 4.5, tone: 'gold', dur: '18s', delay: '-1s' },
+  { x: '82%', y: '66%', size: 3.5, tone: 'sage', dur: '16s', delay: '-8s' },
+  { x: '89%', y: '30%', size: 4, tone: 'gold', dur: '14s', delay: '-12s' },
+  { x: '94%', y: '56%', size: 3, tone: 'cream', dur: '17s', delay: '-4s' },
+  { x: '18%', y: '88%', size: 3.5, tone: 'gold', dur: '15s', delay: '-10s' },
+  { x: '48%', y: '86%', size: 4, tone: 'sage', dur: '19s', delay: '-6s' },
+  { x: '73%', y: '84%', size: 3, tone: 'gold', dur: '14s', delay: '-2s' },
+  { x: '33%', y: '44%', size: 3, tone: 'gold', dur: '16s', delay: '-13s' },
+  { x: '85%', y: '44%', size: 3.5, tone: 'sage', dur: '15s', delay: '-7s' },
+];
+
+const GLINTS = [
+  { x: '11%', y: '26%', size: 10, dur: '6.5s', delay: '0s' },
+  { x: '27%', y: '58%', size: 8, dur: '7.5s', delay: '-2s' },
+  { x: '43%', y: '20%', size: 9, dur: '6.8s', delay: '-4s' },
+  { x: '59%', y: '64%', size: 8, dur: '8s', delay: '-1s' },
+  { x: '78%', y: '28%', size: 10, dur: '6.2s', delay: '-3.5s' },
+  { x: '91%', y: '72%', size: 8, dur: '7.2s', delay: '-5s' },
+  { x: '66%', y: '12%', size: 7, dur: '6.9s', delay: '-2.8s' },
+];
+
 export default function AuroraBackdrop({ theme, activeRoute = 'home' }) {
   const isDark = theme === 'dark';
   const isCloudComputing = activeRoute === 'subjects/cc';
@@ -62,6 +94,57 @@ export default function AuroraBackdrop({ theme, activeRoute = 'home' }) {
           isDark ? 'bg-[#1D6135]/[0.16]' : 'bg-[#D6E6DA]/[0.45]'
         }`}
       />
+
+      {/* Light Professional Sprinkles & Delicate 4-Point Glints (All Pages) */}
+      <div className="absolute inset-0 overflow-hidden">
+        {SPRINKLES.map((s, idx) => {
+          const colorClass =
+            s.tone === 'sage'
+              ? isDark
+                ? 'bg-[#86EFAC]/60'
+                : 'bg-[#287842]/35'
+              : s.tone === 'gold'
+              ? isDark
+                ? 'bg-[#E8D9C3]/65'
+                : 'bg-[#AD865B]/40'
+              : isDark
+              ? 'bg-[#FFFCF7]/55'
+              : 'bg-[#C5A57E]/45';
+          return (
+            <span
+              key={`sp-${idx}`}
+              className={`bg-sprinkle absolute rounded-full ${colorClass}`}
+              style={{
+                left: s.x,
+                top: s.y,
+                width: `${s.size}px`,
+                height: `${s.size}px`,
+                '--dur': s.dur,
+                '--delay': s.delay,
+              }}
+            />
+          );
+        })}
+
+        {GLINTS.map((g, idx) => (
+          <svg
+            key={`gl-${idx}`}
+            viewBox="0 0 24 24"
+            className="bg-glint absolute"
+            style={{
+              left: g.x,
+              top: g.y,
+              width: `${g.size}px`,
+              height: `${g.size}px`,
+              '--dur': g.dur,
+              '--delay': g.delay,
+            }}
+            fill={isDark ? '#E8D9C3' : '#9B754B'}
+          >
+            <path d="M12 1 L14.2 9.8 L23 12 L14.2 14.2 L12 23 L9.8 14.2 L1 12 L9.8 9.8 Z" />
+          </svg>
+        ))}
+      </div>
 
       {/* Live Drifting Clouds — Shown when Cloud Computing is open! */}
       {isCloudComputing && (
