@@ -4,7 +4,10 @@ import { MODULES, EXPERIMENTS, TOOLS } from '../data/libraryData';
 
 export default function SubjectsView({ onNavigate, ccData }) {
   const ccMods = ccData?.modules?.length || 0;
-  const ccExps = ccData?.experiments?.length || 0;
+  const ccExpsList = ccData?.experiments || [];
+  const ccExpsTotal = Math.max(10, ccExpsList.length);
+  const ccExpsDone = ccExpsList.filter((e) => e.completed ?? Boolean(e.pdfUrl || e.hasLocalPdf)).length;
+  const ccExpPct = Math.round((ccExpsDone / ccExpsTotal) * 100);
   const ccTools = ccData?.tools?.length || 0;
   const ccProjects = ccData?.projects?.length || 0;
 
@@ -44,30 +47,47 @@ export default function SubjectsView({ onNavigate, ccData }) {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2">
               {[
                 { label: 'Modules', value: ccMods },
-                { label: 'Experiments', value: ccExps },
+                { label: 'Labs Done', value: `${ccExpsDone}/${ccExpsTotal}` },
                 { label: 'Tools', value: ccTools },
                 { label: 'Projects', value: ccProjects },
               ].map((s) => (
                 <div
                   key={s.label}
-                  className="rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 px-3 py-2.5"
+                  className="rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700 px-3 py-2.5"
                 >
-                  <div className="font-mono text-lg font-bold text-ink dark:text-ink-dark">
+                  <div className="font-mono text-lg font-bold text-slate-900 dark:text-white">
                     {s.value}
                   </div>
-                  <div className="text-[11px] text-ink-muted dark:text-ink-darkSecondary">
+                  <div className="text-[11px] text-slate-600 dark:text-slate-400">
                     {s.label}
                   </div>
                 </div>
               ))}
             </div>
+
+            <div className="rounded-xl bg-accent-50/70 dark:bg-accent-950/40 border border-accent-200/80 dark:border-accent-800/60 p-3 space-y-1.5">
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-semibold text-slate-800 dark:text-slate-100">
+                  Experiment Completion
+                </span>
+                <span className="font-mono font-bold text-accent-700 dark:text-accent-300">
+                  {ccExpPct}% ({ccExpsDone}/{ccExpsTotal})
+                </span>
+              </div>
+              <div className="h-2 w-full rounded-full bg-white dark:bg-slate-800 overflow-hidden border border-accent-200/60 dark:border-slate-700">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-accent-600 to-emerald-500 transition-all duration-500"
+                  style={{ width: `${ccExpPct}%` }}
+                />
+              </div>
+            </div>
           </div>
 
           <button
             onClick={() => onNavigate('subjects/cc')}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent-700 px-4 py-3 text-sm font-semibold text-white hover:bg-accent-800 transition-colors"
+            className="btn-aurora inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-semibold text-white"
           >
-            {ccMods + ccExps === 0 ? <Plus className="h-4 w-4" /> : null}
+            {ccMods + ccExpsDone === 0 ? <Plus className="h-4 w-4" /> : null}
             Open Cloud Computing
             <ArrowRight className="h-4 w-4" />
           </button>

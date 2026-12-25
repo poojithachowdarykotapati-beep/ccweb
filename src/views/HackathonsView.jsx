@@ -48,7 +48,7 @@ export default function HackathonsView() {
           >
             <div>
               <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-amberwarm-50 dark:bg-amber-950/40 text-amberwarm-700 dark:text-amber-300">
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/50">
                   <Trophy className="h-4 w-4" />
                 </span>
                 <span className="rounded-full bg-surface-muted dark:bg-surface-darkMuted px-2.5 py-0.5 font-mono text-[10px] font-semibold text-ink-secondary dark:text-ink-darkSecondary">

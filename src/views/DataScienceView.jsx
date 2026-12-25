@@ -22,6 +22,7 @@ import { MODULES, EXPERIMENTS, TOOLS, DATASETS } from '../data/libraryData';
 import { runSqlQuery } from '../utils/pyodideEngine';
 import PdfViewer from '../components/PdfViewer';
 import AdvancedPythonCompiler from '../components/AdvancedPythonCompiler';
+import ModuleVisual from '../components/ModuleVisual';
 
 const SQL_PRESETS = [
   { label: 'All Students', sql: 'SELECT * FROM students LIMIT 15;' },
@@ -143,62 +144,86 @@ export default function DataScienceView({
   );
 }
 
-/* ---------- MODULES (clean, NO Instructional Periods Distribution!) ---------- */
+/* ---------- MODULES WITH ATTRACTIVE VISUAL ARTWORK ---------- */
 function ModulesTab({ onOpenExp }) {
   const [openId, setOpenId] = useState(1);
   const [viewPdfId, setViewPdfId] = useState(null);
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       {MODULES.map((mod) => {
         const isOpen = openId === mod.id;
         const showPdf = viewPdfId === mod.id;
         const linked = EXPERIMENTS.filter((e) => mod.linkedExperiments.includes(e.id));
 
         return (
-          <article key={mod.id} className="clean-card overflow-hidden">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5">
+          <article key={mod.id} className="clean-card clean-card-hover overflow-hidden">
+            <div className="flex flex-col md:flex-row">
               <button
+                type="button"
                 onClick={() => setOpenId(isOpen ? null : mod.id)}
-                className="flex items-start gap-4 text-left flex-1 min-w-0"
+                className="w-full md:w-56 lg:w-64 h-36 md:h-auto shrink-0 text-left focus:outline-none group"
+                aria-label={`Toggle ${mod.title}`}
               >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent-50 dark:bg-accent-900/40 font-mono text-xs font-bold text-accent-800 dark:text-accent-200">
-                  0{mod.id}
-                </span>
-                <div className="min-w-0">
-                  <h2 className="font-display text-base font-bold text-ink dark:text-ink-dark">
-                    {mod.title}
-                  </h2>
-                  <p className="mt-1 text-xs text-ink-secondary dark:text-ink-darkSecondary">
-                    {mod.desc}
-                  </p>
-                </div>
+                <ModuleVisual
+                  subject="ds"
+                  num={mod.id}
+                  className="h-full w-full transition-transform duration-300 group-hover:scale-[1.03]"
+                />
               </button>
 
-              <div className="flex items-center gap-2 shrink-0">
-                <a
-                  href={mod.flipbookUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-accent-50 dark:bg-accent-900/40 px-2.5 py-1.5 text-[11px] font-semibold text-accent-800 dark:text-accent-200 hover:bg-accent-100"
-                >
-                  <BookOpenCheck className="h-3.5 w-3.5" />
-                  Flipbook
-                </a>
-                <a
-                  href={mod.pdfUrl}
-                  download={mod.pdfFile}
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-700 px-2.5 py-1.5 text-[11px] font-medium text-ink-secondary dark:text-ink-darkSecondary hover:bg-slate-50 dark:hover:bg-slate-800"
-                >
-                  <Download className="h-3.5 w-3.5" />
-                  PDF
-                </a>
+              <div className="flex-1 flex flex-col justify-between gap-4 p-5 min-w-0">
                 <button
                   onClick={() => setOpenId(isOpen ? null : mod.id)}
-                  className="rounded-lg border border-slate-200 dark:border-slate-700 p-1.5 text-ink-muted hover:text-ink"
+                  className="text-left min-w-0 space-y-1.5"
                 >
-                  {isOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="rounded-md bg-accent-50 dark:bg-accent-950/60 border border-accent-200/80 dark:border-accent-800/70 px-2 py-0.5 font-mono text-[10.5px] font-bold text-accent-700 dark:text-accent-300">
+                      {mod.code || `UNIT ${mod.id}`}
+                    </span>
+                    <span className="rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-0.5 font-mono text-[10.5px] font-medium text-slate-600 dark:text-slate-300">
+                      {mod.hours} Hours
+                    </span>
+                  </div>
+                  <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white leading-snug">
+                    {mod.title}
+                  </h2>
+                  <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                    {mod.desc}
+                  </p>
                 </button>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+                  <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                    {mod.topics.length} topics • {linked.length} linked labs
+                  </span>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <a
+                      href={mod.flipbookUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-accent-50 dark:bg-accent-950/60 border border-accent-200/80 dark:border-accent-800 px-2.5 py-1.5 text-[11px] font-semibold text-accent-700 dark:text-accent-300 hover:bg-accent-100"
+                    >
+                      <BookOpenCheck className="h-3.5 w-3.5" />
+                      Flipbook
+                    </a>
+                    <a
+                      href={mod.pdfUrl}
+                      download={mod.pdfFile}
+                      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-700 px-2.5 py-1.5 text-[11px] font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
+                    >
+                      <Download className="h-3.5 w-3.5" />
+                      PDF
+                    </a>
+                    <button
+                      onClick={() => setOpenId(isOpen ? null : mod.id)}
+                      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-700 px-2 py-1.5 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
+                    >
+                      {isOpen ? 'Hide' : 'Details'}
+                      {isOpen ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -351,13 +376,13 @@ function ExperimentLab({ exp, onBack }) {
         <div className="space-y-1">
           <button
             onClick={onBack}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-[#B88F3F]"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-accent-700 dark:hover:text-accent-400"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to Data Science Experiments
           </button>
           <h1 className="font-display text-xl sm:text-2xl font-bold text-ink dark:text-white">
-            <span className="font-mono text-[#96722E] dark:text-[#DEC280] mr-2">{exp.code}</span>
+            <span className="font-mono text-accent-700 dark:text-accent-400 mr-2">{exp.code}</span>
             {exp.title}
           </h1>
         </div>
@@ -367,15 +392,15 @@ function ExperimentLab({ exp, onBack }) {
             href={exp.flipbookUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#0B1A33]/15 dark:border-[#DEC280]/20 bg-white/85 dark:bg-white/5 px-3 py-1.5 text-xs font-medium hover:border-[#CCA658]/60"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-accent-400"
           >
-            <BookOpenCheck className="h-3.5 w-3.5 text-[#0B1A33] dark:text-[#DEC280]" />
+            <BookOpenCheck className="h-3.5 w-3.5 text-accent-700 dark:text-accent-400" />
             Flipbook
           </a>
           <a
             href={exp.pdfUrl}
             download={exp.pdfFile}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#0B1A33]/15 dark:border-[#DEC280]/20 bg-white/85 dark:bg-white/5 px-3 py-1.5 text-xs font-medium hover:border-[#CCA658]/60"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-accent-400"
           >
             <Download className="h-3.5 w-3.5" />
             {exp.pdfFile}
@@ -392,7 +417,7 @@ function ExperimentLab({ exp, onBack }) {
             className={`rounded-lg px-3 py-1.5 font-mono text-xs font-medium whitespace-nowrap transition-all border ${
               sub.id === activePart.id
                 ? 'btn-aurora border-transparent text-white'
-                : 'bg-white/85 dark:bg-white/5 border-[#0B1A33]/15 dark:border-[#DEC280]/20 text-ink-secondary dark:text-[#B6C4DB] hover:border-[#CCA658]/60'
+                : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-accent-400'
             }`}
           >
             {sub.code}

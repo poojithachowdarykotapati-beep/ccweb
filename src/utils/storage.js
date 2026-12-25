@@ -5,8 +5,8 @@ import {
   CC_DEFAULT_PROJECTS,
 } from '../data/cloudComputingData';
 
-const STORAGE_KEY = 'poojitha_library_ccweb_v5';
-const LEGACY_KEYS = ['poojitha_library_ccweb_v4', 'poojitha_library_ccweb_v3'];
+const STORAGE_KEY = 'poojitha_library_ccweb_v6';
+const LEGACY_KEYS = ['poojitha_library_ccweb_v5', 'poojitha_library_ccweb_v4', 'poojitha_library_ccweb_v3'];
 
 export const DEFAULT_CC_DATA = {
   modules: CC_DEFAULT_MODULES,
@@ -75,7 +75,7 @@ export function loadLibraryState() {
       ? rawExps.filter((e) => e.id === 'cc-exp-1' || !e.isOfficial)
       : rawExps;
     return {
-      // Fresh default to Light Mode when migrating to v5; respect user toggle afterward
+      // Fresh default to Light Mode when migrating to v6; respect user toggle afterward
       theme: isLegacy ? 'light' : parsed.theme === 'dark' ? 'dark' : 'light',
       bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [],
       ccData: {

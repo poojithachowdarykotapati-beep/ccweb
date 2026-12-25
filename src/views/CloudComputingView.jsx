@@ -30,6 +30,7 @@ import {
 } from 'lucide-react';
 import Modal from '../components/Modal';
 import PdfViewer from '../components/PdfViewer';
+import ModuleVisual from '../components/ModuleVisual';
 import { CC_COURSE_INFO, CC_VIVA_QUESTIONS } from '../data/cloudComputingData';
 import { resetCcDataToDefault } from '../utils/storage';
 import { savePdfBlob, getPdfBlob, deletePdfBlob, dataUrlToBlobUrl } from '../utils/pdfStore';
@@ -163,7 +164,21 @@ export default function CloudComputingView({
   };
 
   const modulesReadyCount = (ccData?.modules || []).filter((m) => m.pdfUrl || m.hasLocalPdf || m.link).length;
-  const expsReadyCount = (ccData?.experiments || []).filter((e) => e.pdfUrl || e.hasLocalPdf).length;
+  const ccExps = ccData?.experiments || [];
+  const totalTargetExps = Math.max(10, ccExps.length);
+  const completedExpsCount = ccExps.filter((e) => e.completed ?? Boolean(e.pdfUrl || e.hasLocalPdf)).length;
+  const expCompletionPct = Math.round((completedExpsCount / totalTargetExps) * 100);
+  const expsReadyCount = ccExps.filter((e) => e.pdfUrl || e.hasLocalPdf).length;
+
+  const toggleExpCompleted = (exp) => {
+    const currentlyDone = exp.completed ?? Boolean(exp.pdfUrl || exp.hasLocalPdf);
+    onUpdateCcData({
+      ...ccData,
+      experiments: (ccData?.experiments || []).map((it) =>
+        it.id === exp.id ? { ...it, completed: !currentlyDone } : it
+      ),
+    });
+  };
 
   const filteredExperiments = useMemo(() => {
     const q = expQuery.trim().toLowerCase();
@@ -368,28 +383,36 @@ export default function CloudComputingView({
 
   return (
     <div className="space-y-6 animate-view">
-      {/* Executive Header Banner (inspired by reference portal hero) */}
+      {/* Executive Header Banner */}
       <section className="clean-card overflow-hidden">
-        <div className="h-1 w-full bg-gradient-to-r from-[#0B1A33] via-[#41639A] to-[#CCA658]" />
+        <div className="h-1.5 w-full bg-gradient-to-r from-accent-700 via-indigo-600 to-emerald-500" />
         <div className="p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="flex items-start gap-4 max-w-2xl">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0B1A33] to-[#1D3B6C] text-[#EBDAB0] shadow-sm ring-1 ring-[#DEC280]/30">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-accent-700 to-indigo-600 text-white shadow-sm">
               <Cloud className="h-6 w-6" />
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">
-                <span className="rounded-full bg-accent-50 dark:bg-accent-900/40 px-2.5 py-0.5 font-semibold text-accent-800 dark:text-accent-200">
+                <span className="rounded-full bg-accent-50 dark:bg-accent-950/60 border border-accent-200/80 dark:border-accent-800/70 px-2.5 py-0.5 font-semibold text-accent-800 dark:text-accent-200">
                   {CC_COURSE_INFO.code}
                 </span>
-                <span className="text-ink-muted dark:text-ink-darkSecondary">
+                <span className="text-slate-600 dark:text-slate-400">
                   {CC_COURSE_INFO.yearSem} • {CC_COURSE_INFO.credits.C} Credits • {CC_COURSE_INFO.contactHours}
                 </span>
               </div>
-              <h1 className="mt-1.5 font-display text-2xl sm:text-3xl font-bold text-ink dark:text-ink-dark">
+              <h1 className="mt-1.5 font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
                 Cloud Computing
               </h1>
-              <p className="mt-1 text-xs sm:text-sm text-ink-secondary dark:text-ink-darkSecondary">
-                Instructor: <span className="font-semibold text-ink dark:text-ink-dark">{CC_COURSE_INFO.instructor}</span> ({CC_COURSE_INFO.email}) — 5 CHO-aligned module PDFs, Experiment 1 preloaded (add your own experiments anytime), and Viva preparation.
+              <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                Instructor:{' '}
+                <button
+                  type="button"
+                  onClick={() => onNavigate('faculty')}
+                  className="font-semibold text-accent-700 dark:text-accent-400 hover:underline"
+                >
+                  {CC_COURSE_INFO.instructor}
+                </button>{' '}
+                ({CC_COURSE_INFO.email}) — 5 visual CHO modules, {completedExpsCount}/{totalTargetExps} lab experiments completed ({expCompletionPct}%), and Viva preparation.
               </p>
             </div>
           </div>
@@ -439,20 +462,29 @@ export default function CloudComputingView({
         </div>
 
         {/* Mini KPI strip */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 border-t border-slate-200/70 dark:border-slate-800/80 bg-slate-50/60 dark:bg-slate-900/30">
+        <div className="grid grid-cols-2 sm:grid-cols-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60">
           {[
             { label: 'Module PDFs', value: `${modulesReadyCount}/${(ccData?.modules || []).length}`, sub: 'CHO 2025-26' },
-            { label: 'Lab PDFs Ready', value: `${expsReadyCount}/${(ccData?.experiments || []).length}`, sub: 'Upload anytime' },
+            { label: 'Lab Progress', value: `${completedExpsCount}/${totalTargetExps} (${expCompletionPct}%)`, sub: `${totalTargetExps - completedExpsCount} remaining`, isProgress: true },
             { label: 'Cloud Tools', value: `${(ccData?.tools || []).length}`, sub: 'AWS, GCP, IBM' },
             { label: 'Viva Questions', value: `${CC_VIVA_QUESTIONS.length}`, sub: 'Modules 1-5' },
           ].map((stat, idx) => (
             <div
               key={stat.label}
-              className={`px-5 py-3 ${idx !== 0 ? 'sm:border-l border-slate-200/70 dark:border-slate-800/80' : ''}`}
+              className={`px-5 py-3.5 ${idx !== 0 ? 'sm:border-l border-slate-200 dark:border-slate-800' : ''}`}
             >
-              <div className="font-mono text-base font-bold text-ink dark:text-ink-dark">{stat.value}</div>
-              <div className="text-[11px] font-medium text-ink-secondary dark:text-ink-darkSecondary">{stat.label}</div>
-              <div className="text-[10px] text-ink-muted">{stat.sub}</div>
+              <div className="font-mono text-base font-bold text-slate-900 dark:text-white">{stat.value}</div>
+              <div className="text-[11px] font-semibold text-slate-700 dark:text-slate-300">{stat.label}</div>
+              {stat.isProgress ? (
+                <div className="mt-1.5 h-1.5 w-full rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-accent-600 to-emerald-500 transition-all duration-500"
+                    style={{ width: `${expCompletionPct}%` }}
+                  />
+                </div>
+              ) : (
+                <div className="text-[10.5px] text-slate-500 dark:text-slate-400">{stat.sub}</div>
+              )}
             </div>
           ))}
         </div>
@@ -486,92 +518,108 @@ export default function CloudComputingView({
 
       {/* ================== MODULES TAB ================== */}
       {tab === 'modules' && (
-        <div className="space-y-3.5">
+        <div className="space-y-4">
           {(ccData?.modules || []).map((mod, idx) => {
             const isOpen = openModuleId === mod.id;
             const showPdf = pdfModuleId === mod.id;
             const linked = (ccData?.experiments || []).filter((e) => (mod.linkedExperiments || []).includes(e.id));
-            const accent = mod.accent || 'from-[#0B1A33] to-[#27477B]';
+            const modNum = mod.num || idx + 1;
 
             return (
-              <article key={mod.id} className="clean-card overflow-hidden">
-                <div className={`h-1 w-full bg-gradient-to-r ${accent}`} />
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5">
+              <article key={mod.id} className="clean-card clean-card-hover overflow-hidden">
+                <div className="flex flex-col md:flex-row">
+                  {/* Bespoke attractive graphic visual */}
                   <button
+                    type="button"
                     onClick={() => setOpenModuleId(isOpen ? null : mod.id)}
-                    className="flex items-start gap-4 text-left flex-1 min-w-0"
+                    className="w-full md:w-56 lg:w-64 h-36 md:h-auto shrink-0 text-left focus:outline-none group"
+                    aria-label={`Toggle ${mod.title}`}
                   >
-                    <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${accent} font-mono text-xs font-bold text-white shadow-sm`}>
-                      {String(mod.num || idx + 1).padStart(2, '0')}
-                    </span>
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2 mb-0.5">
-                        <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-accent-700 dark:text-accent-300">
-                          {mod.code || `MODULE ${idx + 1}`}
+                    <ModuleVisual
+                      subject="cc"
+                      num={modNum}
+                      className="h-full w-full transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  </button>
+
+                  <div className="flex-1 flex flex-col justify-between gap-4 p-5 min-w-0">
+                    <button
+                      onClick={() => setOpenModuleId(isOpen ? null : mod.id)}
+                      className="text-left min-w-0 space-y-1.5"
+                    >
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="rounded-md bg-accent-50 dark:bg-accent-950/60 border border-accent-200/80 dark:border-accent-800/70 px-2 py-0.5 font-mono text-[10.5px] font-bold uppercase tracking-wider text-accent-700 dark:text-accent-300">
+                          {mod.code || `MODULE ${modNum}`}
                         </span>
                         {mod.category && (
-                          <span className="rounded bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-ink-muted dark:text-ink-darkSecondary">
+                          <span className="rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-0.5 font-mono text-[10.5px] font-medium text-slate-600 dark:text-slate-300">
                             {mod.category}
                           </span>
                         )}
                       </div>
-                      <h2 className="font-display text-base font-bold text-ink dark:text-ink-dark">
+                      <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white leading-snug">
                         {mod.title}
                       </h2>
-                      <p className="mt-1 text-xs text-ink-secondary dark:text-ink-darkSecondary line-clamp-2">
+                      <p className="text-xs sm:text-[13px] leading-relaxed text-slate-600 dark:text-slate-300 line-clamp-2">
                         {mod.desc}
                       </p>
-                    </div>
-                  </button>
+                    </button>
 
-                  <div className="flex flex-wrap items-center gap-1.5 shrink-0">
-                    {onToggleBookmark && (
-                      <button
-                        onClick={() => toggleBm(mod.id)}
-                        title={isBookmarked(mod.id) ? 'Remove bookmark' : 'Bookmark module'}
-                        className={`rounded-lg border p-1.5 transition-colors ${
-                          isBookmarked(mod.id)
-                            ? 'border-amber-300 bg-amber-50 text-amber-600 dark:bg-amber-950/40 dark:border-amber-700 dark:text-amber-300'
-                            : 'border-slate-200 dark:border-slate-700 text-slate-400 hover:text-ink'
-                        }`}
-                      >
-                        <Bookmark className="h-3.5 w-3.5" fill={isBookmarked(mod.id) ? 'currentColor' : 'none'} />
-                      </button>
-                    )}
-                    {mod.flipbookUrl && !mod.hasLocalPdf && (
-                      <a
-                        href={mod.flipbookUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-accent-50 dark:bg-accent-900/40 px-2.5 py-1.5 text-[11px] font-semibold text-accent-800 dark:text-accent-200 hover:bg-accent-100"
-                      >
-                        <BookOpenCheck className="h-3.5 w-3.5" />
-                        Flipbook
-                      </a>
-                    )}
-                    {(mod.pdfUrl || mod.hasLocalPdf) && <DownloadPdfBtn item={mod} />}
-                    <button
-                      onClick={() => openEdit(mod)}
-                      title="Edit / Upload PDF"
-                      className="rounded-lg border border-slate-200 dark:border-slate-700 p-1.5 text-slate-400 hover:text-ink"
-                    >
-                      <Pencil className="h-3.5 w-3.5" />
-                    </button>
-                    {!mod.isOfficial && (
-                      <button
-                        onClick={() => handleDelete(mod.id)}
-                        title="Delete"
-                        className="rounded-lg border border-slate-200 dark:border-slate-700 p-1.5 text-slate-400 hover:text-rose-500"
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                      </button>
-                    )}
-                    <button
-                      onClick={() => setOpenModuleId(isOpen ? null : mod.id)}
-                      className="rounded-lg border border-slate-200 dark:border-slate-700 p-1.5 text-ink-muted hover:text-ink"
-                    >
-                      {isOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
-                    </button>
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+                      <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                        {(mod.topics || []).length} topics • PDF ready
+                      </span>
+                      <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                        {onToggleBookmark && (
+                          <button
+                            onClick={() => toggleBm(mod.id)}
+                            title={isBookmarked(mod.id) ? 'Remove bookmark' : 'Bookmark module'}
+                            className={`rounded-lg border p-1.5 transition-colors ${
+                              isBookmarked(mod.id)
+                                ? 'border-amber-300 bg-amber-50 text-amber-600 dark:bg-amber-950/40 dark:border-amber-700 dark:text-amber-300'
+                                : 'border-slate-200 dark:border-slate-700 text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                            }`}
+                          >
+                            <Bookmark className="h-3.5 w-3.5" fill={isBookmarked(mod.id) ? 'currentColor' : 'none'} />
+                          </button>
+                        )}
+                        {mod.flipbookUrl && !mod.hasLocalPdf && (
+                          <a
+                            href={mod.flipbookUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 rounded-lg bg-accent-50 dark:bg-accent-950/60 border border-accent-200/80 dark:border-accent-800 px-2.5 py-1.5 text-[11px] font-semibold text-accent-700 dark:text-accent-300 hover:bg-accent-100 dark:hover:bg-accent-900/50"
+                          >
+                            <BookOpenCheck className="h-3.5 w-3.5" />
+                            Flipbook
+                          </a>
+                        )}
+                        {(mod.pdfUrl || mod.hasLocalPdf) && <DownloadPdfBtn item={mod} />}
+                        <button
+                          onClick={() => openEdit(mod)}
+                          title="Edit / Upload PDF"
+                          className="rounded-lg border border-slate-200 dark:border-slate-700 p-1.5 text-slate-500 hover:text-slate-900 dark:hover:text-white"
+                        >
+                          <Pencil className="h-3.5 w-3.5" />
+                        </button>
+                        {!mod.isOfficial && (
+                          <button
+                            onClick={() => handleDelete(mod.id)}
+                            title="Delete"
+                            className="rounded-lg border border-slate-200 dark:border-slate-700 p-1.5 text-slate-500 hover:text-rose-600"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </button>
+                        )}
+                        <button
+                          onClick={() => setOpenModuleId(isOpen ? null : mod.id)}
+                          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-700 px-2 py-1.5 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
+                        >
+                          {isOpen ? 'Hide' : 'Details'}
+                          {isOpen ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
@@ -653,7 +701,73 @@ export default function CloudComputingView({
 
       {/* ================== EXPERIMENTS TAB ================== */}
       {tab === 'experiments' && (
-        <div className="space-y-4">
+        <div className="space-y-5">
+          {/* Prominent 10-Experiment Progress & Percentage Card */}
+          <section className="clean-card p-5 sm:p-6 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="space-y-1">
+                <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-accent-700 dark:text-accent-400">
+                  <FlaskConical className="h-3.5 w-3.5" />
+                  Cloud Computing Lab Progress
+                </div>
+                <h2 className="font-display text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
+                  {completedExpsCount} of {totalTargetExps} Experiments Completed
+                </h2>
+                <p className="text-xs text-slate-600 dark:text-slate-300">
+                  {totalTargetExps - completedExpsCount === 0
+                    ? 'All planned lab experiments are completed!'
+                    : `${totalTargetExps - completedExpsCount} experiment${totalTargetExps - completedExpsCount === 1 ? '' : 's'} remaining. Click "Mark Complete" or add new experiments to update your percentage automatically.`}
+                </p>
+              </div>
+
+              <div className="flex items-center gap-3 shrink-0">
+                <div className="text-right">
+                  <div className="font-display text-3xl sm:text-4xl font-extrabold text-accent-700 dark:text-accent-400 leading-none">
+                    {expCompletionPct}%
+                  </div>
+                  <div className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 mt-1">
+                    Completed
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Smooth Progress Bar */}
+            <div className="h-3 w-full rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 overflow-hidden">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-accent-600 via-blue-500 to-emerald-500 transition-all duration-500"
+                style={{ width: `${Math.max(expCompletionPct, completedExpsCount > 0 ? 4 : 0)}%` }}
+              />
+            </div>
+
+            {/* 10-slot Visual Lab Tracker */}
+            <div className="grid grid-cols-5 sm:grid-cols-10 gap-2">
+              {Array.from({ length: totalTargetExps }, (_, i) => {
+                const slotNum = i + 1;
+                const expObj = ccExps.find((e, idx) => (e.num || idx + 1) === slotNum) || ccExps[i];
+                const isDone = expObj ? (expObj.completed ?? Boolean(expObj.pdfUrl || expObj.hasLocalPdf)) : false;
+                return (
+                  <div
+                    key={slotNum}
+                    title={expObj ? `EXP ${String(slotNum).padStart(2, '0')}: ${expObj.title}` : `EXP ${String(slotNum).padStart(2, '0')}: Pending`}
+                    className={`flex flex-col items-center justify-center rounded-xl border py-2 px-1 text-center transition-colors ${
+                      isDone
+                        ? 'bg-emerald-50 border-emerald-300 text-emerald-800 dark:bg-emerald-950/50 dark:border-emerald-700 dark:text-emerald-300'
+                        : 'bg-slate-50 border-slate-200 text-slate-500 dark:bg-slate-800/50 dark:border-slate-700 dark:text-slate-400'
+                    }`}
+                  >
+                    <span className="font-mono text-[11px] font-bold">
+                      {String(slotNum).padStart(2, '0')}
+                    </span>
+                    <span className="text-[9px] font-semibold mt-0.5">
+                      {isDone ? 'Done' : 'Pending'}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="relative flex-1 max-w-sm">
               <Search className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -779,12 +893,12 @@ export default function CloudComputingView({
                       const snippet = exp.terminalCode || (exp.code && !String(exp.code).startsWith('EXP ') ? exp.code : '');
                       if (!snippet) return null;
                       return (
-                        <div className="relative rounded-xl bg-[#0A1529] border border-[#DEC280]/20 text-[#F5F7FB] p-3.5 overflow-x-auto">
+                        <div className="relative rounded-xl bg-slate-950 border border-slate-800 text-slate-100 p-3.5 overflow-x-auto">
                           <button
                             onClick={() => copyCode(exp.id, snippet)}
-                            className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-md bg-[#162A4D] border border-[#DEC280]/25 px-2 py-1 text-[10px] font-medium text-[#EBDAB0] hover:bg-[#1E3866]"
+                            className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-md bg-slate-800 border border-slate-700 px-2 py-1 text-[10px] font-medium text-slate-200 hover:bg-slate-700"
                           >
-                            {copiedId === exp.id ? <Check className="h-3 w-3 text-[#DEC280]" /> : <Copy className="h-3 w-3" />}
+                            {copiedId === exp.id ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
                             {copiedId === exp.id ? 'Copied' : 'Copy'}
                           </button>
                           <pre className="font-mono text-[11px] pr-16 leading-relaxed">{snippet}</pre>
@@ -793,7 +907,20 @@ export default function CloudComputingView({
                     })()}
 
                     {/* PDF Action Bar */}
-                    <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100 dark:border-slate-800/80">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => toggleExpCompleted(exp)}
+                          className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold border transition-colors ${
+                            exp.completed ?? hasPdf
+                              ? 'bg-emerald-50 border-emerald-300 text-emerald-700 dark:bg-emerald-950/50 dark:border-emerald-700 dark:text-emerald-300'
+                              : 'bg-white border-slate-300 text-slate-700 hover:border-emerald-400 dark:bg-slate-800 dark:border-slate-600 dark:text-slate-200'
+                          }`}
+                        >
+                          <CheckCircle2 className="h-3.5 w-3.5" />
+                          {exp.completed ?? hasPdf ? 'Completed' : 'Mark Complete'}
+                        </button>
                       {hasPdf ? (
                         <>
                           <button
@@ -826,12 +953,13 @@ export default function CloudComputingView({
                       ) : (
                         <button
                           onClick={() => openEdit(exp)}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-[#0B1A33]/25 dark:border-[#DEC280]/35 bg-[#F2F5FA] dark:bg-white/[0.04] px-3.5 py-1.5 text-xs font-semibold text-[#0B1A33] dark:text-[#EBDAB0] hover:border-[#B88F3F] hover:bg-[#FCF9F1] dark:hover:bg-[#DEC280]/10"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-accent-300 dark:border-accent-700 bg-accent-50/70 dark:bg-accent-950/40 px-3.5 py-1.5 text-xs font-semibold text-accent-800 dark:text-accent-200 hover:bg-accent-100 dark:hover:bg-accent-900/50"
                         >
                           <Paperclip className="h-3.5 w-3.5" />
                           Attach / Upload Experiment PDF
                         </button>
                       )}
+                      </div>
                     </div>
 
                     {showPdf && <InlineExperimentPdf item={exp} />}
@@ -844,10 +972,10 @@ export default function CloudComputingView({
             <button
               type="button"
               onClick={openAdd}
-              className="w-full clean-card clean-card-hover border-dashed border-[#0B1A33]/20 dark:border-[#DEC280]/30 p-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-left group"
+              className="w-full clean-card clean-card-hover border-dashed border-accent-300 dark:border-accent-700 p-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-left group"
             >
               <div className="flex items-center gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FCF9F1] dark:bg-[#DEC280]/10 border border-[#CCA658]/40 text-[#96722E] dark:text-[#DEC280]">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-50 dark:bg-accent-950/60 border border-accent-200 dark:border-accent-800 text-accent-700 dark:text-accent-300">
                   <Plus className="h-5 w-5" />
                 </div>
                 <div>
@@ -1162,7 +1290,7 @@ export default function CloudComputingView({
           </label>
 
           {(tab === 'modules' || tab === 'experiments') && (
-            <div className="rounded-xl border border-dashed border-[#CCA658]/50 dark:border-[#DEC280]/35 bg-[#FCF9F1]/70 dark:bg-[#DEC280]/10 p-4 space-y-2.5">
+            <div className="rounded-xl border border-dashed border-accent-300 dark:border-accent-700 bg-accent-50/50 dark:bg-accent-950/30 p-4 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold text-ink dark:text-ink-dark flex items-center gap-1.5">
                   <FileUp className="h-4 w-4 text-accent-700 dark:text-accent-300" />
@@ -1234,7 +1362,7 @@ export default function CloudComputingView({
                 value={form.terminalCode}
                 onChange={(e) => setForm({ ...form, terminalCode: e.target.value })}
                 placeholder="aws s3 mb s3://my-bookstore-bucket"
-                className="w-full rounded-lg border border-slate-200 dark:border-[#DEC280]/20 bg-[#0A1529] text-[#F5F7FB] px-3 py-2 font-mono text-xs focus:border-[#CCA658] focus:outline-none"
+                className="w-full rounded-lg border border-slate-700 bg-slate-950 text-slate-100 px-3 py-2 font-mono text-xs focus:border-accent-500 focus:outline-none"
               />
             </label>
           )}

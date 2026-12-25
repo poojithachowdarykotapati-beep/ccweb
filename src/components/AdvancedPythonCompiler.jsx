@@ -164,7 +164,7 @@ export default function AdvancedPythonCompiler({
       <div className="clean-card p-3.5 flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-gradient-to-br from-[#0B1A33] to-[#B88F3F] text-[#F6EED9]">
+            <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-gradient-to-br from-accent-700 to-indigo-600 text-white">
               <Terminal className="h-3.5 w-3.5" />
             </span>
             <h2 className="font-display text-sm font-bold text-ink dark:text-white truncate">
@@ -181,8 +181,8 @@ export default function AdvancedPythonCompiler({
             onClick={() => setShowPkgDrawer((v) => !v)}
             className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
               showPkgDrawer
-                ? 'border-[#CCA658]/60 bg-[#FCF9F1] dark:bg-[#DEC280]/15 text-[#745622] dark:text-[#EBDAB0]'
-                : 'border-[#0B1A33]/15 dark:border-[#DEC280]/20 bg-white/85 dark:bg-white/5 text-ink-secondary dark:text-[#B6C4DB] hover:border-[#CCA658]/60'
+                ? 'border-accent-400 bg-accent-50 dark:bg-accent-950/60 text-accent-800 dark:text-accent-200'
+                : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-accent-400'
             }`}
           >
             <Package className="h-3.5 w-3.5" />
@@ -205,7 +205,7 @@ export default function AdvancedPythonCompiler({
         <div className="clean-card p-4 space-y-3 animate-view">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="text-xs font-semibold text-ink dark:text-white flex items-center gap-1.5">
-              <Sparkles className="h-3.5 w-3.5 text-[#B88F3F] dark:text-[#DEC280]" />
+              <Sparkles className="h-3.5 w-3.5 text-accent-700 dark:text-accent-400" />
               Python Package Manager (Auto-Micropip)
             </div>
             <button
@@ -222,7 +222,7 @@ export default function AdvancedPythonCompiler({
                   'wordcloud',
                 ])
               }
-              className="rounded-lg bg-[#0B1A33] dark:bg-[#DEC280] px-3 py-1.5 text-[11px] font-semibold text-white dark:text-[#0B1A33] hover:opacity-90 disabled:opacity-60"
+              className="rounded-lg bg-accent-700 dark:bg-accent-600 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-accent-800 disabled:opacity-60"
             >
               {installingPkg ? 'Installing...' : 'Install All DS Packages'}
             </button>
@@ -239,12 +239,12 @@ export default function AdvancedPythonCompiler({
               value={pkgInput}
               onChange={(e) => setPkgInput(e.target.value)}
               placeholder="pip install package name (e.g., seaborn sympy plotly)"
-              className="flex-1 min-w-[220px] rounded-lg border border-[#0B1A33]/15 dark:border-[#DEC280]/20 bg-white dark:bg-[#0A1529] px-3 py-1.5 font-mono text-xs text-ink dark:text-white focus:border-[#CCA658] focus:outline-none"
+              className="flex-1 min-w-[220px] rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 font-mono text-xs text-slate-900 dark:text-white focus:border-accent-500 focus:outline-none"
             />
             <button
               type="submit"
               disabled={installingPkg || !pkgInput.trim()}
-              className="rounded-lg border border-[#CCA658]/50 bg-[#FCF9F1] dark:bg-[#DEC280]/15 px-3.5 py-1.5 text-xs font-semibold text-[#745622] dark:text-[#EBDAB0] disabled:opacity-50"
+              className="rounded-lg border border-accent-300 dark:border-accent-700 bg-accent-50 dark:bg-accent-950/60 px-3.5 py-1.5 text-xs font-semibold text-accent-800 dark:text-accent-200 disabled:opacity-50"
             >
               Install
             </button>
@@ -290,7 +290,7 @@ export default function AdvancedPythonCompiler({
       <div className="grid xl:grid-cols-12 gap-5 items-start">
         {/* Editor */}
         <div className="xl:col-span-7 clean-card overflow-hidden">
-          <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-[#0B1A33]/10 dark:border-[#DEC280]/15 bg-[#F2F5FA]/70 dark:bg-white/[0.03]">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70">
             <div className="flex items-center gap-2">
               <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
               <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
@@ -323,10 +323,10 @@ export default function AdvancedPythonCompiler({
             </div>
           </div>
 
-          <div className="flex bg-[#0A1529] text-[#F5F7FB] min-h-[390px] max-h-[540px] overflow-auto">
+          <div className="flex bg-slate-950 text-slate-100 min-h-[390px] max-h-[540px] overflow-auto">
             <div
               aria-hidden="true"
-              className="select-none shrink-0 border-r border-[#DEC280]/15 bg-[#071020] px-3 py-4 text-right font-mono text-[13px] text-[#6D8AB8] leading-[1.6]"
+              className="select-none shrink-0 border-r border-slate-800 bg-slate-900 px-3 py-4 text-right font-mono text-[13px] text-slate-500 leading-[1.6]"
             >
               {Array.from({ length: lineCount }, (_, i) => (
                 <div key={i}>{i + 1}</div>
@@ -347,10 +347,10 @@ export default function AdvancedPythonCompiler({
             />
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 border-t border-[#0B1A33]/10 dark:border-[#DEC280]/15 bg-[#F2F5FA]/70 dark:bg-white/[0.03] text-[11px]">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 text-[11px]">
             <button
               onClick={() => fileRef.current?.click()}
-              className="inline-flex items-center gap-1.5 font-medium text-ink-secondary dark:text-[#B6C4DB] hover:text-[#B88F3F]"
+              className="inline-flex items-center gap-1.5 font-medium text-slate-600 dark:text-slate-300 hover:text-accent-700 dark:hover:text-accent-400"
             >
               <Upload className="h-3 w-3" /> Upload Dataset (CSV/JSON/TXT)
             </button>
@@ -376,7 +376,7 @@ export default function AdvancedPythonCompiler({
 
         {/* Console / Plots / Lab PDF */}
         <div className="xl:col-span-5 clean-card overflow-hidden">
-          <div className="flex border-b border-[#0B1A33]/10 dark:border-[#DEC280]/15 px-2 bg-[#F2F5FA]/70 dark:bg-white/[0.03]">
+          <div className="flex border-b border-slate-200 dark:border-slate-800 px-2 bg-slate-50 dark:bg-slate-900/70">
             {[
               { id: 'console', label: 'Console', icon: Terminal },
               {
@@ -394,7 +394,7 @@ export default function AdvancedPythonCompiler({
                   onClick={() => setRightTab(t.id)}
                   className={`inline-flex items-center gap-1.5 px-3 py-3 text-xs font-semibold border-b-2 transition-colors ${
                     active
-                      ? 'border-[#B88F3F] text-[#0B1A33] dark:text-[#DEC280]'
+                      ? 'border-accent-700 text-accent-800 dark:border-accent-400 dark:text-accent-300'
                       : 'border-transparent text-ink-muted dark:text-slate-400 hover:text-ink dark:hover:text-white'
                   }`}
                 >
@@ -410,20 +410,20 @@ export default function AdvancedPythonCompiler({
               <div className="space-y-3">
                 {!output && !running && (
                   <div className="py-16 text-center space-y-2">
-                    <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-[#FCF9F1] dark:bg-[#DEC280]/10 text-[#96722E] dark:text-[#DEC280] border border-[#CCA658]/35">
+                    <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-accent-50 dark:bg-accent-950/60 text-accent-700 dark:text-accent-300 border border-accent-200 dark:border-accent-800">
                       <Terminal className="h-5 w-5" />
                     </div>
                     <p className="text-sm font-semibold text-ink dark:text-white">
                       Compiler Ready
                     </p>
                     <p className="text-xs text-ink-muted dark:text-[#B6C4DB] max-w-xs mx-auto">
-                      Click <strong className="text-[#0B1A33] dark:text-[#DEC280]">Run Code</strong> or press <kbd className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-white/10">Ctrl+Enter</kbd>. Missing packages install automatically.
+                      Click <strong className="text-slate-900 dark:text-white">Run Code</strong> or press <kbd className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-100">Ctrl+Enter</kbd>. Missing packages install automatically.
                     </p>
                   </div>
                 )}
 
                 {running && (
-                  <div className="flex items-center gap-2.5 rounded-xl border border-[#CCA658]/40 bg-[#FCF9F1] dark:bg-[#DEC280]/10 p-3.5 text-xs text-[#745622] dark:text-[#EBDAB0]">
+                  <div className="flex items-center gap-2.5 rounded-xl border border-accent-200 dark:border-accent-800 bg-accent-50 dark:bg-accent-950/50 p-3.5 text-xs text-accent-800 dark:text-accent-200">
                     <Loader2 className="h-4 w-4 animate-spin shrink-0" />
                     <span>{status}</span>
                   </div>
@@ -472,7 +472,7 @@ export default function AdvancedPythonCompiler({
                     {output.plots.length > 0 && (
                       <button
                         onClick={() => setRightTab('plots')}
-                        className="w-full rounded-xl border border-[#CCA658]/45 bg-[#FCF9F1] dark:bg-[#DEC280]/15 py-2 text-xs font-semibold text-[#745622] dark:text-[#EBDAB0] hover:bg-[#F6EED9] dark:hover:bg-[#DEC280]/20"
+                        className="w-full rounded-xl border border-accent-300 dark:border-accent-700 bg-accent-50 dark:bg-accent-950/60 py-2 text-xs font-semibold text-accent-800 dark:text-accent-200 hover:bg-accent-100 dark:hover:bg-accent-900/50"
                       >
                         View {output.plots.length} generated chart{output.plots.length > 1 ? 's' : ''} →
                       </button>

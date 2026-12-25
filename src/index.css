@@ -10,11 +10,34 @@
 
   body {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: #0F172A;
+    background-color: #F8FAFC;
+  }
+
+  .dark body {
+    color: #F8FAFC;
+    background-color: #0B1120;
   }
 
   h1, h2, h3, h4 {
-    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
     letter-spacing: -0.025em;
+  }
+
+  input, textarea, select {
+    color: #0F172A;
+  }
+
+  .dark input, .dark textarea, .dark select {
+    color: #F8FAFC;
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: #64748B;
+  }
+
+  .dark input::placeholder, .dark textarea::placeholder {
+    color: #94A3B8;
   }
 }
 
@@ -29,140 +52,72 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(24, 50, 92, 0.22);
+  background: rgba(15, 23, 42, 0.18);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(184, 143, 63, 0.65);
+  background: rgba(29, 78, 216, 0.48);
 }
 
-/* Midnight Navy & Champagne Gold calm executive glows */
-.aurora-glow {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(125px);
-  will-change: transform;
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
 }
 
-.aurora-glow-emerald {
-  width: 54vw;
-  height: 46vw;
-  max-width: 760px;
-  max-height: 600px;
-  top: -18%;
-  left: -8%;
-  background: radial-gradient(circle, rgba(24, 50, 92, 0.26), transparent 70%);
-  animation: auroraDriftA 22s ease-in-out infinite alternate;
+/* Subtle executive dot-grid backdrop */
+.bg-arch-grid {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
-.aurora-glow-gold {
-  width: 44vw;
-  height: 40vw;
-  max-width: 620px;
-  max-height: 520px;
-  top: -8%;
-  right: -10%;
-  background: radial-gradient(circle, rgba(204, 166, 88, 0.24), transparent 70%);
-  animation: auroraDriftB 26s ease-in-out infinite alternate;
+.dark .bg-arch-grid {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.11) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
-.aurora-glow-teal {
-  width: 48vw;
-  height: 42vw;
-  max-width: 660px;
-  max-height: 520px;
-  bottom: -24%;
-  left: 24%;
-  background: radial-gradient(circle, rgba(155, 176, 211, 0.24), transparent 72%);
-  animation: auroraDriftA 28s ease-in-out infinite alternate-reverse;
-}
-
-@keyframes auroraDriftA {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(44px, 24px, 0) scale(1.06); }
-}
-
-@keyframes auroraDriftB {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(-40px, -22px, 0) scale(1.08); }
-}
-
-/* Executive Pearl Glass (Light) & Midnight Navy Glass (Dark) */
+/* Crisp High-Contrast Professional Cards */
 .clean-card,
 .editorial-card {
-  @apply bg-white/[0.88] dark:bg-[#10203C]/[0.78] backdrop-blur-md border border-[#0B1A33]/[0.08] dark:border-[#DEC280]/[0.14] rounded-2xl shadow-card transition-[border-color,box-shadow,transform] duration-200 relative overflow-hidden;
+  @apply bg-white dark:bg-[#111827] border border-slate-200/90 dark:border-slate-800 rounded-2xl shadow-card transition-[border-color,box-shadow,transform] duration-200 relative overflow-hidden;
 }
 
 .dark .clean-card,
 .dark .editorial-card {
-  box-shadow: 0 1px 0 0 rgba(235, 218, 176, 0.08) inset, 0 14px 38px -14px rgba(3, 10, 22, 0.7);
+  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.04) inset, 0 10px 30px -14px rgba(2, 6, 23, 0.7);
 }
 
 .clean-card-hover:hover,
 .editorial-card-hover:hover {
-  @apply border-[#CCA658]/60 dark:border-[#DEC280]/50 shadow-card-hover;
+  @apply border-accent-300 dark:border-accent-500/50 shadow-card-hover -translate-y-0.5;
 }
 
-.clean-card-hover::after,
-.editorial-card-hover::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    115deg,
-    transparent 34%,
-    rgba(222, 194, 128, 0.12) 50%,
-    transparent 66%
-  );
-  transform: translateX(-120%);
-  transition: transform 0.7s ease;
-  pointer-events: none;
-}
-
-.clean-card-hover:hover::after,
-.editorial-card-hover::after {
-  transform: translateX(120%);
-}
-
-/* Prestigious Editorial Headline (Navy + Warm Champagne Gold shimmer) */
+/* Crisp, always-legible hero heading (no low-contrast transparent clipping) */
 .gradient-title {
-  font-family: 'Fraunces', Georgia, serif;
-  font-weight: 600;
-  letter-spacing: -0.028em;
-  background: linear-gradient(115deg, #0B1A33 0%, #1F3D6E 45%, #9C762D 80%, #0B1A33 100%);
-  background-size: 220% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: titleFlow 10s linear infinite;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #0F172A;
 }
 
 .dark .gradient-title {
-  background: linear-gradient(115deg, #F5F7FB 0%, #EBDAB0 46%, #B6C4DB 80%, #F5F7FB 100%);
-  background-size: 220% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: titleFlow 10s linear infinite;
+  color: #F8FAFC;
 }
 
-@keyframes titleFlow {
-  0% { background-position: 0% center; }
-  100% { background-position: 220% center; }
-}
-
-/* Signature Executive Navy & Warm Gold Button */
+/* Primary Action Button — Royal Sapphire */
 .btn-aurora {
-  background: linear-gradient(130deg, #0B1A33 0%, #1A3664 62%, #9C762D 100%);
-  background-size: 180% 180%;
-  transition: background-position 0.4s ease, box-shadow 0.25s ease, opacity 0.2s ease;
-  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.16) inset, 0 8px 22px -8px rgba(11, 26, 51, 0.48);
+  background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 60%, #4338CA 100%);
+  color: #FFFFFF;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.18) inset, 0 6px 18px -6px rgba(29, 78, 216, 0.55);
 }
 
 .btn-aurora:hover {
-  background-position: 100% 0%;
-  box-shadow: 0 1px 0 0 rgba(235, 218, 176, 0.28) inset, 0 10px 26px -8px rgba(184, 143, 63, 0.45);
+  filter: brightness(1.06);
+  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.25) inset, 0 10px 24px -6px rgba(29, 78, 216, 0.65);
+}
+
+.btn-aurora:active {
+  transform: translateY(1px);
 }
 
 .code-editor-area {
@@ -171,12 +126,12 @@
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(5px); }
+  from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: none; }
 }
 
 .animate-view {
-  animation: fadeIn 0.22s ease-out;
+  animation: fadeIn 0.24s ease-out;
 }
 
 .console-table {
@@ -188,16 +143,28 @@
 
 .console-table th {
   text-align: left;
-  padding: 9px 14px;
+  padding: 10px 14px;
   font-weight: 600;
-  border-bottom: 1px solid rgba(184, 143, 63, 0.28);
+  background: #F1F5F9;
+  color: #0F172A;
+  border-bottom: 1px solid #CBD5E1;
   white-space: nowrap;
 }
 
+.dark .console-table th {
+  background: #1E293B;
+  color: #F8FAFC;
+  border-bottom: 1px solid #334155;
+}
+
 .console-table td {
-  padding: 8px 14px;
-  border-bottom: 1px solid rgba(11, 26, 51, 0.08);
+  padding: 9px 14px;
+  border-bottom: 1px solid #E2E8F0;
   white-space: nowrap;
+}
+
+.dark .console-table td {
+  border-bottom: 1px solid #1E293B;
 }
 
 .console-table tr:last-child td {
@@ -221,7 +188,6 @@
   .editorial-card {
     border: 1px solid #cbd5e1 !important;
     box-shadow: none !important;
-    backdrop-filter: none !important;
     background: #fff !important;
     break-inside: avoid;
   }

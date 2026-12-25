@@ -10,6 +10,7 @@ import {
   Award,
   Briefcase,
   User,
+  GraduationCap,
   PanelLeftClose,
   PanelLeftOpen,
   X,
@@ -33,8 +34,8 @@ export default function Sidebar({
       indent && !collapsed ? 'pl-8 pr-2.5 py-1.5 text-[12.5px]' : 'px-2.5 py-2 text-[13px]'
     } font-medium transition-colors ${
       active
-        ? 'bg-[#0B1A33] text-white dark:bg-[#DEC280]/15 dark:text-[#F6EED9] border border-[#0B1A33] dark:border-[#DEC280]/40 shadow-sm'
-        : 'text-[#324665] hover:bg-[#0B1A33]/[0.05] hover:text-[#0B1A33] dark:text-[#B6C4DB] dark:hover:bg-white/[0.06] dark:hover:text-white border border-transparent'
+        ? 'bg-accent-700 text-white dark:bg-accent-600 dark:text-white shadow-sm'
+        : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-white'
     } ${collapsed ? 'justify-center px-2' : ''}`;
 
   const renderLink = ({ id, label, icon: Icon, active, indent = false }, isMobile) => (
@@ -50,8 +51,8 @@ export default function Sidebar({
         <Icon
           className={`h-4 w-4 shrink-0 ${
             active
-              ? 'text-accent-700 dark:text-accent-300'
-              : 'text-slate-400 group-hover:text-ink dark:text-slate-500 dark:group-hover:text-slate-200'
+              ? 'text-white'
+              : 'text-slate-500 group-hover:text-accent-700 dark:text-slate-400 dark:group-hover:text-accent-400'
           }`}
         />
         {(!collapsed || isMobile) && <span className="truncate">{label}</span>}
@@ -70,7 +71,7 @@ export default function Sidebar({
           }}
           className="flex items-center gap-2.5 text-left min-w-0"
         >
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#0B1A33] via-[#1A3664] to-[#B88F3F] text-[#F6EED9] font-editorial font-bold text-xs tracking-tight shadow-sm ring-1 ring-[#DEC280]/30">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-accent-700 via-accent-600 to-indigo-600 text-white font-display font-extrabold text-xs tracking-tight shadow-sm">
             PL
           </div>
           {(!collapsed || isMobile) && (
@@ -135,7 +136,7 @@ export default function Sidebar({
 
         <div>
           {(!collapsed || isMobile) && (
-            <div className="px-2.5 mb-2 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-slate-400 dark:text-slate-500">
+            <div className="px-2.5 mb-2 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
               Portfolio
             </div>
           )}
@@ -165,11 +166,15 @@ export default function Sidebar({
 
         <div>
           {(!collapsed || isMobile) && (
-            <div className="px-2.5 mb-2 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-slate-400 dark:text-slate-500">
+            <div className="px-2.5 mb-2 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
               About
             </div>
           )}
           <ul className="space-y-0.5">
+            {renderLink(
+              { id: 'faculty', label: 'Faculty Profile', icon: GraduationCap, active: activeRoute === 'faculty' },
+              isMobile
+            )}
             {renderLink(
               { id: 'profile', label: 'Profile & CV', icon: User, active: activeRoute === 'profile' },
               isMobile
@@ -213,7 +218,7 @@ export default function Sidebar({
   return (
     <>
       <aside
-        className={`no-print hidden lg:flex lg:flex-col lg:shrink-0 border-r border-[#0B1A33]/[0.08] dark:border-[#DEC280]/[0.12] bg-white/[0.84] dark:bg-[#0C1930]/[0.86] backdrop-blur-xl transition-[width] duration-200 h-screen sticky top-0 z-30 ${
+        className={`no-print hidden lg:flex lg:flex-col lg:shrink-0 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] transition-[width] duration-200 h-screen sticky top-0 z-30 ${
           collapsed ? 'w-[68px]' : 'w-60'
         }`}
       >
@@ -223,10 +228,10 @@ export default function Sidebar({
       {mobileOpen && (
         <div className="no-print fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-[#060E1E]/55 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-slate-950/60 backdrop-blur-[2px]"
             onClick={onCloseMobile}
           />
-          <aside className="relative flex w-64 max-w-[82vw] flex-col bg-white/95 dark:bg-[#0C1930]/95 backdrop-blur-xl border-r border-[#0B1A33]/[0.08] dark:border-[#DEC280]/[0.12] shadow-elevated h-full">
+          <aside className="relative flex w-64 max-w-[82vw] flex-col bg-white dark:bg-[#0F172A] border-r border-slate-200 dark:border-slate-800 shadow-elevated h-full">
             {renderContent(true)}
           </aside>
         </div>

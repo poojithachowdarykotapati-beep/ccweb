@@ -13,6 +13,7 @@ import {
   Briefcase,
   ArrowRight,
   X,
+  GraduationCap,
 } from 'lucide-react';
 import {
   MODULES,
@@ -63,6 +64,14 @@ export default function CommandSearch({ open, onClose, onNavigate, ccData }) {
         subtitle: '5 modules, 10 lab experiments, Python tools & datasets',
         keywords: 'ds data science pandas numpy matplotlib ml nlp',
         route: 'subjects/ds',
+      },
+      {
+        group: 'Faculty',
+        icon: GraduationCap,
+        title: 'Bosubabu Sambana — Faculty Profile',
+        subtitle: 'Assistant Professor, MBU · IPv16 Innovator · Education, Research & Contact',
+        keywords: 'faculty professor bosubabu sambana mbu contact youtube patent ipv16',
+        route: 'faculty',
       },
     ];
 

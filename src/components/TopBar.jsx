@@ -16,6 +16,7 @@ function getBreadcrumb(route) {
     hackathons: { parent: 'Portfolio', label: 'Hackathons' },
     skills: { parent: 'Portfolio', label: 'Skills' },
     careers: { parent: 'Portfolio', label: 'Careers' },
+    faculty: { parent: 'About', label: 'Faculty Profile' },
     profile: { parent: 'About', label: 'Profile & CV' },
   };
   return map[route] || { parent: 'Library', label: 'Home' };
@@ -32,7 +33,7 @@ export default function TopBar({
   const crumb = getBreadcrumb(activeRoute);
 
   return (
-    <header className="no-print sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between border-b border-[#0B1A33]/[0.08] dark:border-[#DEC280]/[0.12] bg-white/[0.78] dark:bg-[#0A1529]/[0.78] backdrop-blur-xl px-4 sm:px-6 lg:px-8">
+    <header className="no-print sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#0B1120]/95 backdrop-blur-md px-4 sm:px-6 lg:px-8">
       <div className="flex items-center gap-3 min-w-0">
         <button
           onClick={onOpenMobile}
@@ -71,7 +72,7 @@ export default function TopBar({
           aria-label="Toggle theme"
           className="rounded-lg border border-slate-200 dark:border-slate-700/80 p-2 text-ink-secondary dark:text-ink-darkSecondary hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
         >
-          {theme === 'dark' ? <Sun className="h-4 w-4 text-[#DEC280]" /> : <Moon className="h-4 w-4 text-[#0B1A33]" />}
+          {theme === 'dark' ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4 text-slate-700" />}
         </button>
 
         <button

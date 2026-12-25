@@ -11,6 +11,7 @@ import HackathonsView from './views/HackathonsView';
 import SkillsView from './views/SkillsView';
 import CertificationsView from './views/CertificationsView';
 import CareersView from './views/CareersView';
+import FacultyView from './views/FacultyView';
 import ProfileView from './views/ProfileView';
 import { PROFILE } from './data/libraryData';
 import { loadLibraryState, saveLibraryState } from './utils/storage';
@@ -123,6 +124,8 @@ export default function App() {
         return <SkillsView onNavigate={navigate} />;
       case 'careers':
         return <CareersView />;
+      case 'faculty':
+        return <FacultyView onNavigate={navigate} />;
       case 'profile':
         return <ProfileView />;
       default:
@@ -156,7 +159,7 @@ export default function App() {
           {renderView()}
         </main>
 
-        <footer className="no-print border-t border-[#0B1A33]/[0.08] dark:border-[#DEC280]/[0.12] mt-10">
+        <footer className="no-print border-t border-slate-200 dark:border-slate-800 mt-10">
           <div className="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-ink-muted dark:text-ink-darkSecondary">
             <div>
               © 2026 <span className="font-medium text-ink dark:text-ink-dark">Poojitha&rsquo;s Digital Library</span> • {PROFILE.university}
