@@ -135,7 +135,7 @@ export default function App() {
 
   return (
     <div className="relative flex min-h-screen bg-canvas dark:bg-canvas-dark text-ink dark:text-ink-dark overflow-x-clip">
-      <AuroraBackdrop theme={state.theme} />
+      <AuroraBackdrop theme={state.theme} activeRoute={route} />
       <Sidebar
         activeRoute={route}
         onNavigate={navigate}
@@ -159,7 +159,7 @@ export default function App() {
           {renderView()}
         </main>
 
-        <footer className="no-print border-t border-slate-200 dark:border-slate-800 mt-10">
+        <footer className="no-print border-t border-[#DFD1BC] dark:border-[#274033] mt-10">
           <div className="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-ink-muted dark:text-ink-darkSecondary">
             <div>
               © 2026 <span className="font-medium text-ink dark:text-ink-dark">Poojitha&rsquo;s Digital Library</span> • {PROFILE.university}

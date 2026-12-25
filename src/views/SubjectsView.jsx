@@ -76,7 +76,7 @@ export default function SubjectsView({ onNavigate, ccData }) {
               </div>
               <div className="h-2 w-full rounded-full bg-white dark:bg-slate-800 overflow-hidden border border-accent-200/60 dark:border-slate-700">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-accent-600 to-emerald-500 transition-all duration-500"
+                  className="h-full rounded-full bg-gradient-to-r from-accent-700 via-accent-500 to-foundation-500 transition-all duration-500"
                   style={{ width: `${ccExpPct}%` }}
                 />
               </div>

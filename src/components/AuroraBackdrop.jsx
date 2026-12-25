@@ -1,47 +1,133 @@
 import React from 'react';
 
-export default function AuroraBackdrop({ theme }) {
+function CloudShape({ className, fill = '#FFFFFF', opacity = 0.85 }) {
+  return (
+    <svg viewBox="0 0 280 120" className={className} fill="none" aria-hidden="true">
+      <path
+        d="M52 102h174c24 0 42-16 42-37 0-19-14-35-33-38-6-17-23-29-43-29-14 0-27 6-35 16-5-3-11-5-18-5-19 0-35 14-38 32-3-.5-6-.8-9-.8-24 0-43 18-43 40 0 11 4 21 11 21h-8z"
+        fill={fill}
+        fillOpacity={opacity}
+      />
+    </svg>
+  );
+}
+
+export default function AuroraBackdrop({ theme, activeRoute = 'home' }) {
   const isDark = theme === 'dark';
+  const isCloudComputing = activeRoute === 'subjects/cc';
 
   return (
     <div
       className="no-print fixed inset-0 z-0 overflow-hidden pointer-events-none select-none"
       aria-hidden="true"
     >
-      {/* Crisp Solid Executive Canvas */}
+      {/* Base Warm Foundation & Botanical Forest Canvas (soft misty sky tint on Cloud Computing) */}
       <div
-        className={`absolute inset-0 ${
-          isDark ? 'bg-[#0B1120]' : 'bg-[#F8FAFC]'
+        className={`absolute inset-0 transition-colors duration-700 ${
+          isCloudComputing
+            ? isDark
+              ? 'bg-[linear-gradient(180deg,#0A1C16_0%,#112921_48%,#162A22_100%)]'
+              : 'bg-[linear-gradient(180deg,#E5EFEA_0%,#EFF2EC_44%,#F7F1E8_100%)]'
+            : isDark
+            ? 'bg-[linear-gradient(160deg,#0B1610_0%,#0F1E16_55%,#132219_100%)]'
+            : 'bg-[linear-gradient(160deg,#FAF5EC_0%,#F6EFE4_52%,#EFE5D6_100%)]'
         }`}
       />
 
-      {/* Subtle architectural dot-grid for depth without hurting readability */}
+      {/* Subtle architectural botanical dot-grid */}
       <div
-        className="bg-arch-grid absolute inset-0"
+        className={`bg-arch-grid absolute inset-0 transition-opacity duration-500 ${
+          isCloudComputing ? 'opacity-40' : 'opacity-100'
+        }`}
         style={{
-          maskImage:
-            'radial-gradient(ellipse 80% 70% at 50% 0%, #000 35%, transparent 100%)',
-          WebkitMaskImage:
-            'radial-gradient(ellipse 80% 70% at 50% 0%, #000 35%, transparent 100%)',
+          maskImage: 'radial-gradient(ellipse 85% 75% at 50% 0%, #000 30%, transparent 100%)',
+          WebkitMaskImage: 'radial-gradient(ellipse 85% 75% at 50% 0%, #000 30%, transparent 100%)',
         }}
       />
 
-      {/* Very soft corner ambient tints (whisper-subtle so text stays razor sharp) */}
+      {/* Soft Ambient Glows (Warm Foundation + Forest Sage) */}
       <div
-        className={`absolute -top-32 left-1/4 h-[420px] w-[620px] rounded-full blur-[120px] ${
-          isDark ? 'bg-blue-600/[0.14]' : 'bg-blue-500/[0.08]'
+        className={`absolute -top-28 left-1/4 h-[440px] w-[660px] rounded-full blur-[130px] ${
+          isDark ? 'bg-emerald-700/[0.18]' : 'bg-[#8FBE9D]/[0.20]'
         }`}
       />
       <div
-        className={`absolute -top-24 right-0 h-[360px] w-[480px] rounded-full blur-[120px] ${
-          isDark ? 'bg-indigo-600/[0.12]' : 'bg-indigo-500/[0.06]'
+        className={`absolute top-12 -right-24 h-[420px] w-[540px] rounded-full blur-[130px] ${
+          isDark ? 'bg-[#C5A57E]/[0.12]' : 'bg-[#DFC6A6]/[0.35]'
         }`}
       />
       <div
-        className={`absolute bottom-0 left-0 h-[320px] w-[500px] rounded-full blur-[120px] ${
-          isDark ? 'bg-sky-700/[0.08]' : 'bg-sky-400/[0.06]'
+        className={`absolute -bottom-24 left-0 h-[360px] w-[520px] rounded-full blur-[130px] ${
+          isDark ? 'bg-[#1D6135]/[0.16]' : 'bg-[#D6E6DA]/[0.45]'
         }`}
       />
+
+      {/* Live Drifting Clouds — Shown when Cloud Computing is open! */}
+      {isCloudComputing && (
+        <div className="absolute inset-0 overflow-hidden transition-opacity duration-700">
+          {/* Soft sun / warm glow behind clouds */}
+          <div
+            className={`absolute top-10 right-[12%] h-52 w-52 rounded-full blur-3xl ${
+              isDark ? 'bg-[#D9C2A3]/[0.12]' : 'bg-[#F5E1C3]/[0.65]'
+            }`}
+          />
+
+          {/* Layer 1: Upper distant wispy clouds */}
+          <CloudShape
+            className="cc-cloud-drift-1 absolute top-[6%] left-0 w-[290px] sm:w-[370px] drop-shadow-sm"
+            fill={isDark ? '#86B89A' : '#FFFFFF'}
+            opacity={isDark ? 0.12 : 0.85}
+          />
+          <CloudShape
+            className="cc-cloud-drift-3 absolute top-[14%] left-0 w-[230px] sm:w-[300px]"
+            fill={isDark ? '#D9C2A3' : '#FFFCF7'}
+            opacity={isDark ? 0.09 : 0.72}
+          />
+
+          {/* Layer 2: Mid-height fluffy drifting clouds */}
+          <CloudShape
+            className="cc-cloud-drift-2 absolute top-[34%] left-0 w-[320px] sm:w-[420px]"
+            fill={isDark ? '#6EA383' : '#FFFFFF'}
+            opacity={isDark ? 0.10 : 0.78}
+          />
+          <CloudShape
+            className="cc-cloud-drift-5 absolute top-[48%] left-0 w-[250px] sm:w-[330px]"
+            fill={isDark ? '#D9C2A3' : '#FAF3E7'}
+            opacity={isDark ? 0.08 : 0.72}
+          />
+
+          {/* Layer 3: Lower calm horizon clouds */}
+          <CloudShape
+            className="cc-cloud-drift-4 absolute top-[68%] left-0 w-[360px] sm:w-[460px]"
+            fill={isDark ? '#548C6A' : '#FFFFFF'}
+            opacity={isDark ? 0.10 : 0.75}
+          />
+          <CloudShape
+            className="cc-cloud-drift-6 absolute bottom-[6%] left-0 w-[240px] sm:w-[320px]"
+            fill={isDark ? '#A9D2B4' : '#FFFBF3'}
+            opacity={isDark ? 0.09 : 0.78}
+          />
+
+          {/* Soft bottom horizon cloud bank */}
+          <svg
+            viewBox="0 0 1440 160"
+            className="absolute bottom-0 left-0 w-full h-28 sm:h-36 opacity-80"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M0,105 C120,65 210,115 340,92 C470,68 560,35 720,76 C880,118 980,55 1130,82 C1260,104 1360,65 1440,92 L1440,160 L0,160 Z"
+              fill={isDark ? '#1A3428' : '#FFFFFF'}
+              fillOpacity={isDark ? '0.45' : '0.52'}
+            />
+            <path
+              d="M0,126 C160,96 290,136 440,112 C590,88 730,122 900,102 C1080,82 1260,128 1440,108 L1440,160 L0,160 Z"
+              fill={isDark ? '#13261D' : '#FBF4E9'}
+              fillOpacity={isDark ? '0.6' : '0.72'}
+            />
+          </svg>
+        </div>
+      )}
     </div>
   );
 }

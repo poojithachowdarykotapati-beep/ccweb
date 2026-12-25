@@ -34,7 +34,7 @@ export default function FacultyView({ onNavigate }) {
 
       {/* Hero Profile Card */}
       <section className="clean-card overflow-hidden">
-        <div className="h-2 w-full bg-gradient-to-r from-accent-700 via-indigo-600 to-sky-500" />
+        <div className="h-2 w-full bg-gradient-to-r from-accent-800 via-accent-600 to-[#C5A57E]" />
         <div className="p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center gap-6">
           <img
             src={f.photo}

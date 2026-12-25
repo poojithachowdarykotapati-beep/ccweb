@@ -385,10 +385,10 @@ export default function CloudComputingView({
     <div className="space-y-6 animate-view">
       {/* Executive Header Banner */}
       <section className="clean-card overflow-hidden">
-        <div className="h-1.5 w-full bg-gradient-to-r from-accent-700 via-indigo-600 to-emerald-500" />
+        <div className="h-1.5 w-full bg-gradient-to-r from-accent-800 via-accent-600 to-[#C5A57E]" />
         <div className="p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="flex items-start gap-4 max-w-2xl">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-accent-700 to-indigo-600 text-white shadow-sm">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-accent-800 to-accent-600 text-[#FFFCF7] shadow-sm ring-1 ring-[#E8D9C3]/60">
               <Cloud className="h-6 w-6" />
             </div>
             <div>
@@ -478,7 +478,7 @@ export default function CloudComputingView({
               {stat.isProgress ? (
                 <div className="mt-1.5 h-1.5 w-full rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-accent-600 to-emerald-500 transition-all duration-500"
+                    className="h-full rounded-full bg-gradient-to-r from-accent-700 via-accent-500 to-foundation-500 transition-all duration-500"
                     style={{ width: `${expCompletionPct}%` }}
                   />
                 </div>
@@ -733,9 +733,9 @@ export default function CloudComputingView({
             </div>
 
             {/* Smooth Progress Bar */}
-            <div className="h-3 w-full rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 overflow-hidden">
+            <div className="h-3 w-full rounded-full bg-foundation-200/80 dark:bg-slate-800 border border-foundation-300/70 dark:border-slate-700 overflow-hidden">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-accent-600 via-blue-500 to-emerald-500 transition-all duration-500"
+                className="h-full rounded-full bg-gradient-to-r from-accent-800 via-accent-500 to-foundation-500 transition-all duration-500"
                 style={{ width: `${Math.max(expCompletionPct, completedExpsCount > 0 ? 4 : 0)}%` }}
               />
             </div>

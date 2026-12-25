@@ -71,15 +71,15 @@ export default function Sidebar({
           }}
           className="flex items-center gap-2.5 text-left min-w-0"
         >
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-accent-700 via-accent-600 to-indigo-600 text-white font-display font-extrabold text-xs tracking-tight shadow-sm">
-            PL
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-accent-800 via-accent-600 to-[#AD865B] text-[#FFFCF7] font-editorial font-bold text-sm tracking-tight shadow-sm ring-1 ring-[#E8D9C3]/60">
+            P
           </div>
           {(!collapsed || isMobile) && (
             <div className="min-w-0">
-              <div className="font-display font-bold text-[13.5px] leading-tight text-ink dark:text-ink-dark truncate">
-                Poojitha&rsquo;s Library
+              <div className="font-editorial font-bold text-[15px] leading-tight text-ink dark:text-ink-dark truncate">
+                Poojitha&rsquo;s
               </div>
-              <div className="text-[10.5px] text-ink-muted dark:text-ink-darkSecondary truncate">
+              <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-accent-700 dark:text-accent-300 truncate">
                 Digital Library
               </div>
             </div>
@@ -218,7 +218,7 @@ export default function Sidebar({
   return (
     <>
       <aside
-        className={`no-print hidden lg:flex lg:flex-col lg:shrink-0 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] transition-[width] duration-200 h-screen sticky top-0 z-30 ${
+        className={`no-print hidden lg:flex lg:flex-col lg:shrink-0 border-r border-[#DFD1BC] dark:border-[#274033] bg-[#FBF6EE]/95 dark:bg-[#0F1E16]/95 backdrop-blur-md transition-[width] duration-200 h-screen sticky top-0 z-30 ${
           collapsed ? 'w-[68px]' : 'w-60'
         }`}
       >
@@ -228,10 +228,10 @@ export default function Sidebar({
       {mobileOpen && (
         <div className="no-print fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-slate-950/60 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-[#08150E]/60 backdrop-blur-[2px]"
             onClick={onCloseMobile}
           />
-          <aside className="relative flex w-64 max-w-[82vw] flex-col bg-white dark:bg-[#0F172A] border-r border-slate-200 dark:border-slate-800 shadow-elevated h-full">
+          <aside className="relative flex w-64 max-w-[82vw] flex-col bg-[#FBF6EE] dark:bg-[#0F1E16] border-r border-[#DFD1BC] dark:border-[#274033] shadow-elevated h-full">
             {renderContent(true)}
           </aside>
         </div>

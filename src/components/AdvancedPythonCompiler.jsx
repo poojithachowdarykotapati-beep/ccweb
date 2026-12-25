@@ -164,7 +164,7 @@ export default function AdvancedPythonCompiler({
       <div className="clean-card p-3.5 flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-gradient-to-br from-accent-700 to-indigo-600 text-white">
+            <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-gradient-to-br from-accent-800 to-foundation-500 text-[#FFFCF7]">
               <Terminal className="h-3.5 w-3.5" />
             </span>
             <h2 className="font-display text-sm font-bold text-ink dark:text-white truncate">
