@@ -31,6 +31,7 @@ import {
 import Modal from '../components/Modal';
 import PdfViewer from '../components/PdfViewer';
 import ModuleVisual from '../components/ModuleVisual';
+import ExperimentVisual from '../components/ExperimentVisual';
 import { CC_COURSE_INFO, CC_VIVA_QUESTIONS } from '../data/cloudComputingData';
 import { resetCcDataToDefault } from '../utils/storage';
 import { savePdfBlob, getPdfBlob, deletePdfBlob, dataUrlToBlobUrl } from '../utils/pdfStore';
@@ -812,8 +813,14 @@ export default function CloudComputingView({
                   className={`clean-card overflow-hidden ${hasPdf ? 'border-emerald-300/70 dark:border-emerald-800/60' : ''}`}
                 >
                   <div className="p-5 space-y-3.5">
-                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                      <div className="space-y-1.5 flex-1 min-w-0">
+                    <div className="flex flex-col md:flex-row md:items-start gap-4">
+                      {/* Animated Experiment Visual */}
+                      <div className="w-full md:w-56 h-28 md:h-[112px] shrink-0 rounded-xl overflow-hidden border border-slate-200/80 dark:border-slate-700 shadow-sm">
+                        <ExperimentVisual subject="cc" num={exp.num || idx + 1} className="h-full w-full" />
+                      </div>
+
+                      <div className="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                        <div className="space-y-1.5 flex-1 min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="rounded-md bg-accent-50 dark:bg-accent-900/40 px-2 py-0.5 font-mono text-[10.5px] font-bold text-accent-800 dark:text-accent-200">
                             {exp.code || `EXP ${String(idx + 1).padStart(2, '0')}`}
@@ -873,6 +880,7 @@ export default function CloudComputingView({
                           </button>
                         )}
                       </div>
+                    </div>
                     </div>
 
                     {Array.isArray(exp.subTasks) && exp.subTasks.length > 0 && (

@@ -10,8 +10,10 @@ import {
   Briefcase,
   ExternalLink,
   GraduationCap,
+  Code2,
 } from 'lucide-react';
 import { FACULTY_PROFILE } from '../data/facultyData';
+import HeroLibraryVisual from '../components/HeroLibraryVisual';
 import {
   PROFILE,
   MODULES,
@@ -35,63 +37,76 @@ export default function HomeView({ onNavigate, ccData }) {
       {/* Editorial Forest Green & Warm Foundation Hero */}
       <section className="clean-card overflow-hidden">
         <div className="h-1.5 w-full bg-gradient-to-r from-[#123F23] via-[#287842] to-[#C5A57E]" />
-        <div className="relative p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div className="relative p-6 sm:p-9 lg:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-7">
           <div className="pointer-events-none absolute -top-20 -right-12 h-56 w-56 rounded-full bg-[#E8D9C3]/45 dark:bg-[#287842]/15 blur-3xl" />
 
-          <div className="relative max-w-2xl space-y-5">
-            <div className="inline-flex items-center gap-2 rounded-full bg-foundation-100 dark:bg-accent-950/60 border border-foundation-300 dark:border-accent-800/70 px-3.5 py-1 text-[11px] font-semibold text-accent-800 dark:text-accent-200">
-              <span className="h-2 w-2 rounded-full bg-accent-600 dark:bg-emerald-400" />
-              <span>{PROFILE.university}</span>
-              <span className="opacity-40">•</span>
-              <span>{PROFILE.department}</span>
-            </div>
+          <div className="relative flex-1 min-w-0 flex flex-col md:flex-row md:items-center gap-6">
+            <div className="flex-1 min-w-0 space-y-5">
+              <a
+                href={PROFILE.universityUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-foundation-100 dark:bg-accent-950/60 border border-foundation-300 dark:border-accent-800/70 px-3.5 py-1 text-[11px] font-semibold text-accent-800 dark:text-accent-200 hover:border-accent-500 transition-colors"
+              >
+                <span className="h-2 w-2 rounded-full bg-accent-600 dark:bg-emerald-400" />
+                <span>{PROFILE.university}</span>
+                <span className="opacity-40">•</span>
+                <span>{PROFILE.department}</span>
+                <ExternalLink className="h-3 w-3 opacity-70" />
+              </a>
 
-            <div className="space-y-1.5">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-foundation-600 dark:text-foundation-300">
-                Academic Workspace &amp; Portfolio
+              <div className="space-y-1.5">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-foundation-600 dark:text-foundation-300">
+                  Academic Workspace &amp; Portfolio
+                </p>
+                <h1 className="font-editorial text-4xl sm:text-5xl font-bold tracking-tight leading-[1.08] text-ink dark:text-ink-dark">
+                  Poojitha&rsquo;s{' '}
+                  <span className="block italic font-semibold text-accent-700 dark:text-emerald-300">
+                    Digital Library
+                  </span>
+                </h1>
+                <div className="flex items-center gap-2 pt-1.5">
+                  <span className="h-[2.5px] w-14 rounded-full bg-accent-700 dark:bg-emerald-400" />
+                  <span className="h-[2.5px] w-5 rounded-full bg-foundation-400 dark:bg-foundation-300" />
+                </div>
+              </div>
+
+              <p className="text-sm sm:text-[15px] leading-relaxed text-ink-secondary dark:text-ink-darkSecondary max-w-lg">
+                Curated academic workspace organizing Cloud Computing &amp; Data Science modules with animated visual guides, live lab progress tracking, verified certifications, and engineering portfolio.
               </p>
-              <h1 className="font-editorial text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-tight leading-[1.08] text-ink dark:text-ink-dark">
-                Poojitha&rsquo;s{' '}
-                <span className="block sm:inline italic font-semibold text-accent-700 dark:text-emerald-300">
-                  Digital Library
-                </span>
-              </h1>
-              <div className="flex items-center gap-2 pt-1.5">
-                <span className="h-[2.5px] w-14 rounded-full bg-accent-700 dark:bg-emerald-400" />
-                <span className="h-[2.5px] w-5 rounded-full bg-foundation-400 dark:bg-foundation-300" />
+
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                <button
+                  onClick={() => onNavigate('subjects')}
+                  className="btn-aurora inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white"
+                >
+                  Explore Subjects
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+                <button
+                  onClick={() => onNavigate('subjects/cc')}
+                  className="inline-flex items-center gap-2 rounded-xl border border-foundation-300 dark:border-slate-700 bg-foundation-50 dark:bg-surface-darkMuted px-4 py-2.5 text-sm font-semibold text-ink dark:text-ink-dark hover:border-accent-500 hover:bg-accent-50 dark:hover:bg-accent-950/60 transition-colors"
+                >
+                  <Cloud className="h-4 w-4 text-accent-700 dark:text-emerald-300" />
+                  Cloud Computing
+                </button>
+                <button
+                  onClick={() => onNavigate('certifications')}
+                  className="inline-flex items-center gap-2 rounded-xl border border-foundation-300 dark:border-slate-700 bg-white dark:bg-surface-dark px-4 py-2.5 text-sm font-medium text-ink-secondary dark:text-ink-darkSecondary hover:bg-foundation-100 dark:hover:bg-slate-800 transition-colors"
+                >
+                  Certifications ({CERTIFICATIONS.length})
+                </button>
               </div>
             </div>
 
-            <p className="text-sm sm:text-[15px] leading-relaxed text-ink-secondary dark:text-ink-darkSecondary max-w-xl">
-              Curated academic workspace organizing Cloud Computing &amp; Data Science modules with animated visual guides, live lab progress tracking, verified certifications, and engineering portfolio.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <button
-                onClick={() => onNavigate('subjects')}
-                className="btn-aurora inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white"
-              >
-                Explore Subjects
-                <ArrowRight className="h-4 w-4" />
-              </button>
-              <button
-                onClick={() => onNavigate('subjects/cc')}
-                className="inline-flex items-center gap-2 rounded-xl border border-foundation-300 dark:border-slate-700 bg-foundation-50 dark:bg-surface-darkMuted px-4 py-2.5 text-sm font-semibold text-ink dark:text-ink-dark hover:border-accent-500 hover:bg-accent-50 dark:hover:bg-accent-950/60 transition-colors"
-              >
-                <Cloud className="h-4 w-4 text-accent-700 dark:text-emerald-300" />
-                Cloud Computing
-              </button>
-              <button
-                onClick={() => onNavigate('certifications')}
-                className="inline-flex items-center gap-2 rounded-xl border border-foundation-300 dark:border-slate-700 bg-white dark:bg-surface-dark px-4 py-2.5 text-sm font-medium text-ink-secondary dark:text-ink-darkSecondary hover:bg-foundation-100 dark:hover:bg-slate-800 transition-colors"
-              >
-                Certifications ({CERTIFICATIONS.length})
-              </button>
+            {/* Animated Visual right beside "Poojitha's Digital Library" */}
+            <div className="w-52 sm:w-60 md:w-56 lg:w-60 shrink-0 mx-auto md:mx-0">
+              <HeroLibraryVisual />
             </div>
           </div>
 
-          {/* Clean Identity Card */}
-          <div className="relative flex items-center gap-4 lg:flex-col lg:items-start lg:w-64 lg:border-l lg:border-[#DFD1BC] lg:dark:border-[#274033] lg:pl-8 shrink-0">
+          {/* Clean Identity Card with MBU, GitHub, LinkedIn & LeetCode */}
+          <div className="relative flex items-center gap-4 lg:flex-col lg:items-start lg:w-56 lg:border-l lg:border-[#DFD1BC] lg:dark:border-[#274033] lg:pl-7 shrink-0">
             <img
               src={PROFILE.photo}
               alt={PROFILE.displayName}
@@ -107,7 +122,15 @@ export default function HomeView({ onNavigate, ccData }) {
               <div className="text-xs text-ink-muted dark:text-ink-darkSecondary">
                 {PROFILE.section} • Prof. {PROFILE.professor}
               </div>
-              <div className="flex items-center gap-3 pt-1.5 text-xs font-semibold">
+              <a
+                href={PROFILE.universityUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-[11px] font-semibold text-foundation-700 dark:text-foundation-300 hover:text-accent-700 dark:hover:text-emerald-300"
+              >
+                mbu.asia <ExternalLink className="h-3 w-3" />
+              </a>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-1.5 text-xs font-semibold">
                 <a
                   href={PROFILE.github}
                   target="_blank"
@@ -123,6 +146,15 @@ export default function HomeView({ onNavigate, ccData }) {
                   className="text-ink-secondary hover:text-accent-700 dark:text-ink-darkSecondary dark:hover:text-emerald-300 inline-flex items-center gap-1"
                 >
                   LinkedIn <ExternalLink className="h-3 w-3" />
+                </a>
+                <a
+                  href={PROFILE.leetcode}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-foundation-700 hover:text-accent-700 dark:text-foundation-300 dark:hover:text-emerald-300 inline-flex items-center gap-1"
+                >
+                  <Code2 className="h-3 w-3" />
+                  LeetCode <ExternalLink className="h-3 w-3" />
                 </a>
               </div>
             </div>
@@ -224,13 +256,26 @@ export default function HomeView({ onNavigate, ccData }) {
               </div>
             </div>
 
-            <div className="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800 text-xs">
-              <span className="font-mono text-ink-muted dark:text-ink-darkSecondary">
-                {MODULES.length} Modules • {EXPERIMENTS.length} Experiments • {TOOLS.length} Tools
-              </span>
-              <span className="inline-flex items-center gap-1 font-semibold text-accent-700 dark:text-accent-300 group-hover:gap-2 transition-all">
-                Open Subject <ArrowRight className="h-3.5 w-3.5" />
-              </span>
+            <div className="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs">
+              <div className="flex items-center justify-between">
+                <span className="font-semibold text-slate-700 dark:text-slate-200">
+                  Lab Progress: {EXPERIMENTS.length}/{EXPERIMENTS.length} Experiments
+                </span>
+                <span className="font-mono font-bold text-accent-700 dark:text-emerald-400">
+                  100%
+                </span>
+              </div>
+              <div className="h-2 w-full rounded-full bg-foundation-200/80 dark:bg-slate-800 overflow-hidden">
+                <div className="h-full w-full rounded-full bg-gradient-to-r from-accent-700 via-accent-500 to-foundation-500" />
+              </div>
+              <div className="flex items-center justify-between pt-1">
+                <span className="font-mono text-slate-600 dark:text-slate-400">
+                  {MODULES.length} Modules • {EXPERIMENTS.length} Labs • {TOOLS.length} Tools
+                </span>
+                <span className="inline-flex items-center gap-1 font-semibold text-accent-700 dark:text-emerald-300 group-hover:gap-2 transition-all">
+                  Open Subject <ArrowRight className="h-3.5 w-3.5" />
+                </span>
+              </div>
             </div>
           </button>
         </div>

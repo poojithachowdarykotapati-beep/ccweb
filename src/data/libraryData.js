@@ -8,12 +8,38 @@ export const PROFILE = {
   "subject": "Data Science",
   "professor": "S.Bosubabu",
   "university": "Mohan Babu University",
+  "universityUrl": "https://www.mbu.asia/",
   "location": "Tirupati, Andhra Pradesh",
   "batch": "2024 – 2028",
   "photo": "./profile.jpg",
   "github": "https://github.com/poojithachowdarykotapati-beep",
   "linkedin": "https://www.linkedin.com/in/poojitha-kotapati-b25880322/",
+  "leetcode": "https://leetcode.com/u/kotapatipoojitha/",
   "email": "poojithachowdarykotapati@gmail.com",
+  "education": [
+    {
+      "level": "B.Tech (Undergraduate)",
+      "institution": "Mohan Babu University",
+      "program": "CSE – Data Science",
+      "period": "2024 – 2028",
+      "score": "Ongoing",
+      "url": "https://www.mbu.asia/"
+    },
+    {
+      "level": "Intermediate (12th)",
+      "institution": "Vardhan Reddy Junior College, Nellore",
+      "program": "MPC / Intermediate",
+      "period": "Completed",
+      "score": "97.7 percentile"
+    },
+    {
+      "level": "SSC (10th)",
+      "institution": "DNR Girls School",
+      "program": "Secondary School Certificate",
+      "period": "Completed",
+      "score": "88 percentile"
+    }
+  ],
   "bio": "Undergraduate in Computer Science & Engineering (Data Science) at Mohan Babu University focused on practical Python analytics, machine learning pipelines, cloud-native deployment, and full-stack web engineering.",
   "dslabUrl": "https://poojithachowdarykotapati-beep.github.io/dslab/",
   "dataScienceRepo": "https://github.com/poojithachowdarykotapati-beep/DataScience"

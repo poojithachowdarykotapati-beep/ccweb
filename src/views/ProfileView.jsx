@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Printer, Mail, MapPin, GraduationCap, ExternalLink, Award, CheckCircle2 } from 'lucide-react';
+import { Printer, Mail, MapPin, GraduationCap, ExternalLink, Award, CheckCircle2, Code2, Globe } from 'lucide-react';
 import {
   PROFILE,
   PROJECTS,
@@ -81,21 +81,58 @@ export default function ProfileView() {
               <p className="text-sm leading-relaxed text-ink-secondary dark:text-ink-darkSecondary max-w-2xl">
                 {PROFILE.bio}
               </p>
-              <div className="flex flex-wrap items-center gap-4 text-xs text-ink-muted dark:text-ink-darkSecondary pt-1">
-                <span className="inline-flex items-center gap-1">
+              <div className="flex flex-wrap items-center gap-3 text-xs text-ink-muted dark:text-ink-darkSecondary pt-1">
+                <a
+                  href={PROFILE.universityUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-medium text-accent-700 dark:text-emerald-300 hover:underline"
+                >
                   <GraduationCap className="h-3.5 w-3.5" /> {PROFILE.university}
-                </span>
+                  <ExternalLink className="h-3 w-3 opacity-75" />
+                </a>
                 <span className="inline-flex items-center gap-1">
                   <MapPin className="h-3.5 w-3.5" /> {PROFILE.location}
                 </span>
-                <a href={`mailto:${PROFILE.email}`} className="inline-flex items-center gap-1 hover:text-accent-700">
+                <a href={`mailto:${PROFILE.email}`} className="inline-flex items-center gap-1 hover:text-accent-700 dark:hover:text-emerald-300">
                   <Mail className="h-3.5 w-3.5" /> {PROFILE.email}
                 </a>
-                <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-accent-700">
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 pt-1.5">
+                <a
+                  href={PROFILE.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-semibold text-ink dark:text-ink-dark hover:border-accent-500 hover:text-accent-700 dark:hover:text-emerald-300 transition-colors"
+                >
                   GitHub <ExternalLink className="h-3 w-3" />
                 </a>
-                <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-accent-700">
+                <a
+                  href={PROFILE.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-semibold text-ink dark:text-ink-dark hover:border-accent-500 hover:text-accent-700 dark:hover:text-emerald-300 transition-colors"
+                >
                   LinkedIn <ExternalLink className="h-3 w-3" />
+                </a>
+                <a
+                  href={PROFILE.leetcode}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-foundation-300 dark:border-foundation-600/60 bg-foundation-100 dark:bg-foundation-700/20 px-3 py-1.5 text-xs font-semibold text-foundation-700 dark:text-foundation-200 hover:border-accent-500 transition-colors"
+                >
+                  <Code2 className="h-3.5 w-3.5" />
+                  LeetCode <ExternalLink className="h-3 w-3" />
+                </a>
+                <a
+                  href={PROFILE.universityUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-accent-200 dark:border-accent-800 bg-accent-50 dark:bg-accent-950/60 px-3 py-1.5 text-xs font-semibold text-accent-800 dark:text-emerald-300 hover:bg-accent-100 dark:hover:bg-accent-900/50 transition-colors"
+                >
+                  <Globe className="h-3.5 w-3.5" />
+                  MBU Website <ExternalLink className="h-3 w-3" />
                 </a>
               </div>
             </div>
@@ -110,7 +147,16 @@ export default function ProfileView() {
               <dl className="grid grid-cols-2 gap-y-3 gap-x-4 text-xs">
                 <div>
                   <dt className="text-ink-muted">Institution</dt>
-                  <dd className="font-semibold text-ink dark:text-ink-dark mt-0.5">{PROFILE.university}</dd>
+                  <dd className="font-semibold text-ink dark:text-ink-dark mt-0.5">
+                    <a
+                      href={PROFILE.universityUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-accent-700 dark:text-emerald-300 hover:underline inline-flex items-center gap-1"
+                    >
+                      {PROFILE.university} <ExternalLink className="h-3 w-3" />
+                    </a>
+                  </dd>
                 </div>
                 <div>
                   <dt className="text-ink-muted">Department</dt>
@@ -125,6 +171,36 @@ export default function ProfileView() {
                   <dd className="font-semibold text-ink dark:text-ink-dark mt-0.5">Prof. {PROFILE.professor}</dd>
                 </div>
               </dl>
+
+              {/* Academic History Timeline */}
+              <div className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2.5">
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+                  Academic Qualifications
+                </div>
+                <ol className="space-y-2.5 border-l-2 border-accent-200 dark:border-accent-800 pl-3.5">
+                  {(PROFILE.education || []).map((ed) => (
+                    <li key={ed.level} className="relative text-xs">
+                      <span className="absolute -left-[20px] top-1.5 h-2.5 w-2.5 rounded-full bg-accent-600 ring-4 ring-[#FFFCF7] dark:ring-[#13231B]" />
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-bold text-ink dark:text-ink-dark">{ed.level}</span>
+                        <span className="rounded-full bg-accent-50 dark:bg-accent-950/60 border border-accent-200/80 dark:border-accent-800 px-2 py-0.5 font-mono text-[10px] font-bold text-accent-800 dark:text-emerald-300">
+                          {ed.score}
+                        </span>
+                      </div>
+                      <div className="text-ink-secondary dark:text-ink-darkSecondary mt-0.5">
+                        {ed.url ? (
+                          <a href={ed.url} target="_blank" rel="noopener noreferrer" className="hover:text-accent-700 dark:hover:text-emerald-300 underline decoration-dotted">
+                            {ed.institution}
+                          </a>
+                        ) : (
+                          ed.institution
+                        )}
+                        {ed.program ? ` • ${ed.program}` : ''}
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
 
               {completedInternship && (
                 <div className="pt-4 border-t border-gray-100 dark:border-gray-800">
@@ -198,6 +274,8 @@ export default function ProfileView() {
               <div>{PROFILE.email}</div>
               <div>Roll: {PROFILE.roll} | {PROFILE.location}</div>
               <div>github.com/poojithachowdarykotapati-beep</div>
+              <div>leetcode.com/u/kotapatipoojitha</div>
+              <div>linkedin.com/in/poojitha-kotapati-b25880322</div>
             </div>
           </header>
 
@@ -212,15 +290,29 @@ export default function ProfileView() {
             <h3 className="text-xs font-bold uppercase tracking-widest border-b border-gray-300 pb-1 mb-2 text-gray-900">
               Education
             </h3>
-            <div className="flex justify-between text-xs">
-              <div>
-                <span className="font-bold">{PROFILE.university}</span> — B.Tech in {PROFILE.department}
+            <div className="space-y-2">
+              <div className="flex justify-between text-xs">
+                <div>
+                  <span className="font-bold">{PROFILE.university}</span> (mbu.asia) — B.Tech in {PROFILE.department}
+                </div>
+                <span className="font-mono text-gray-600">{PROFILE.batch}</span>
               </div>
-              <span className="font-mono text-gray-600">{PROFILE.batch}</span>
+              <p className="text-[11px] text-gray-600">
+                Completed {EXPERIMENTS.length} structured Data Science laboratory practicals (Pandas, NumPy, Visualization, Time Series, Scraping, K-Means, NLP).
+              </p>
+              <div className="flex justify-between text-xs">
+                <div>
+                  <span className="font-bold">Vardhan Reddy Junior College, Nellore</span> — Intermediate
+                </div>
+                <span className="font-mono font-semibold text-gray-700">97.7 percentile</span>
+              </div>
+              <div className="flex justify-between text-xs">
+                <div>
+                  <span className="font-bold">DNR Girls School</span> — SSC (10th)
+                </div>
+                <span className="font-mono font-semibold text-gray-700">88 percentile</span>
+              </div>
             </div>
-            <p className="text-[11px] text-gray-600 mt-0.5">
-              Completed {EXPERIMENTS.length} structured Data Science laboratory practicals (Pandas, NumPy, Visualization, Time Series, Scraping, K-Means, NLP).
-            </p>
           </section>
 
           {completedInternship && (

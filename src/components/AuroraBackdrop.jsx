@@ -15,6 +15,7 @@ function CloudShape({ className, fill = '#FFFFFF', opacity = 0.85 }) {
 export default function AuroraBackdrop({ theme, activeRoute = 'home' }) {
   const isDark = theme === 'dark';
   const isCloudComputing = activeRoute === 'subjects/cc';
+  const isDataScience = activeRoute === 'subjects/ds' || activeRoute.startsWith('experiment/');
 
   return (
     <div
@@ -125,6 +126,28 @@ export default function AuroraBackdrop({ theme, activeRoute = 'home' }) {
               fill={isDark ? '#13261D' : '#FBF4E9'}
               fillOpacity={isDark ? '0.6' : '0.72'}
             />
+          </svg>
+        </div>
+      )}
+
+      {/* Subtle Animated Data Science Constellation Backdrop */}
+      {isDataScience && (
+        <div className="absolute inset-0 overflow-hidden transition-opacity duration-700">
+          <svg viewBox="0 0 1200 720" className="w-full h-full opacity-55" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g stroke={isDark ? '#86EFAC' : '#1D6135'} strokeOpacity={isDark ? '0.18' : '0.12'} strokeWidth="1.2" strokeDasharray="5 7" className="mv-dash-flow">
+              <path d="M120 160 L340 240 L580 140 L840 260 L1080 160" fill="none" />
+              <path d="M220 480 L460 390 L700 520 L980 410" fill="none" />
+              <path d="M340 240 L460 390 M580 140 L700 520 M840 260 L980 410" fill="none" />
+            </g>
+            {[
+              [120, 160, '0s'], [340, 240, '0.4s'], [580, 140, '0.8s'], [840, 260, '1.2s'], [1080, 160, '1.6s'],
+              [220, 480, '0.3s'], [460, 390, '0.7s'], [700, 520, '1.1s'], [980, 410, '1.5s'],
+            ].map(([cx, cy, delay], i) => (
+              <g key={i} className="mv-float-slow" style={{ animationDelay: delay }}>
+                <circle cx={cx} cy={cy} r="6" fill={isDark ? '#4ADE80' : '#287842'} fillOpacity={isDark ? '0.28' : '0.18'} />
+                <circle cx={cx} cy={cy} r="2.6" fill={isDark ? '#D9C2A3' : '#164E2B'} fillOpacity={isDark ? '0.55' : '0.35'} />
+              </g>
+            ))}
           </svg>
         </div>
       )}

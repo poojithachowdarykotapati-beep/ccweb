@@ -23,6 +23,8 @@ import { runSqlQuery } from '../utils/pyodideEngine';
 import PdfViewer from '../components/PdfViewer';
 import AdvancedPythonCompiler from '../components/AdvancedPythonCompiler';
 import ModuleVisual from '../components/ModuleVisual';
+import ExperimentVisual from '../components/ExperimentVisual';
+import { FACULTY_PROFILE } from '../data/facultyData';
 
 const SQL_PRESETS = [
   { label: 'All Students', sql: 'SELECT * FROM students LIMIT 15;' },
@@ -80,30 +82,74 @@ export default function DataScienceView({
 
   return (
     <div className="space-y-6 animate-view">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div className="flex items-start gap-3.5">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-ink dark:text-ink-dark mt-0.5">
-            <Database className="h-5 w-5" />
+      {/* Executive Header Banner (Matching Cloud Computing) */}
+      <section className="clean-card overflow-hidden">
+        <div className="h-1.5 w-full bg-gradient-to-r from-accent-800 via-accent-600 to-[#C5A57E]" />
+        <div className="p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div className="flex items-start gap-4 max-w-2xl">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-accent-800 to-accent-600 text-[#FFFCF7] shadow-sm ring-1 ring-[#E8D9C3]/60">
+              <Database className="h-6 w-6" />
+            </div>
+            <div>
+              <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">
+                <span className="rounded-full bg-accent-50 dark:bg-accent-950/60 border border-accent-200/80 dark:border-accent-800/70 px-2.5 py-0.5 font-semibold text-accent-800 dark:text-accent-200">
+                  B.Tech · CSE (DS)
+                </span>
+                <span className="text-slate-600 dark:text-slate-400">
+                  Mohan Babu University • Interactive Python &amp; SQL Lab
+                </span>
+              </div>
+              <h1 className="mt-1.5 font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+                Data Science
+              </h1>
+              <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                Instructor:{' '}
+                <button
+                  type="button"
+                  onClick={() => onNavigate('faculty')}
+                  className="font-semibold text-accent-700 dark:text-emerald-300 hover:underline"
+                >
+                  {FACULTY_PROFILE.name}
+                </button>{' '}
+                — {MODULES.length} animated visual modules, {EXPERIMENTS.length}/{EXPERIMENTS.length} runnable Python experiments (100%), {TOOLS.length} tools &amp; {DATASETS.length} datasets.
+              </p>
+            </div>
           </div>
-          <div>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold text-ink dark:text-ink-dark">
-              Data Science
-            </h1>
-            <p className="mt-1 text-sm text-ink-secondary dark:text-ink-darkSecondary">
-              {MODULES.length} modules, {EXPERIMENTS.length} lab experiments, {TOOLS.length} Python tools, and {DATASETS.length} sample datasets.
-            </p>
-          </div>
+
+          <button
+            onClick={() => onNavigate('subjects/cc')}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-surface-dark px-3.5 py-2 text-xs font-semibold text-ink dark:text-ink-dark hover:border-accent-500 transition-colors w-fit shrink-0"
+          >
+            <ArrowLeftRight className="h-3.5 w-3.5 text-accent-700 dark:text-emerald-300" />
+            Switch to Cloud Computing
+          </button>
         </div>
 
-        <button
-          onClick={() => onNavigate('subjects/cc')}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-surface-dark px-3 py-2 text-xs font-medium text-ink-secondary dark:text-ink-darkSecondary hover:bg-slate-50 dark:hover:bg-slate-800 w-fit"
-        >
-          <ArrowLeftRight className="h-3.5 w-3.5" />
-          Switch to Cloud Computing
-        </button>
-      </div>
+        {/* Mini KPI Strip matching Cloud Computing */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60">
+          {[
+            { label: 'Module PDFs', value: `${MODULES.length}/${MODULES.length}`, sub: '3D Flipbooks ready' },
+            { label: 'Lab Progress', value: `${EXPERIMENTS.length}/${EXPERIMENTS.length} (100%)`, sub: 'All labs runnable', isProgress: true },
+            { label: 'Python Tools', value: `${TOOLS.length}`, sub: 'NumPy, Pandas, SKL' },
+            { label: 'Sample Datasets', value: `${DATASETS.length}`, sub: 'CSV, Excel, JSON' },
+          ].map((stat, idx) => (
+            <div
+              key={stat.label}
+              className={`px-5 py-3.5 ${idx !== 0 ? 'sm:border-l border-slate-200 dark:border-slate-800' : ''}`}
+            >
+              <div className="font-mono text-base font-bold text-slate-900 dark:text-white">{stat.value}</div>
+              <div className="text-[11px] font-semibold text-slate-700 dark:text-slate-300">{stat.label}</div>
+              {stat.isProgress ? (
+                <div className="mt-1.5 h-1.5 w-full rounded-full bg-foundation-200/80 dark:bg-slate-700 overflow-hidden">
+                  <div className="h-full w-full rounded-full bg-gradient-to-r from-accent-700 via-accent-500 to-foundation-500" />
+                </div>
+              ) : (
+                <div className="text-[10.5px] text-slate-500 dark:text-slate-400">{stat.sub}</div>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
 
       {/* Tabs */}
       <div className="flex items-center gap-1 border-b border-slate-200 dark:border-slate-800 overflow-x-auto">
@@ -278,7 +324,7 @@ function ModulesTab({ onOpenExp }) {
   );
 }
 
-/* ---------- EXPERIMENTS CATALOG (clean, NO progress bars!) ---------- */
+/* ---------- EXPERIMENTS CATALOG (matching CC Progress Tracker + Animated Visuals) ---------- */
 function ExperimentsTab({ onOpenExp }) {
   const [query, setQuery] = useState('');
 
@@ -294,7 +340,52 @@ function ExperimentsTab({ onOpenExp }) {
   }, [query]);
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
+      {/* Progress & Percentage Card matching Cloud Computing */}
+      <section className="clean-card p-5 sm:p-6 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-accent-700 dark:text-emerald-300">
+              <FlaskConical className="h-3.5 w-3.5" />
+              Data Science Lab Progress
+            </div>
+            <h2 className="font-display text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
+              {EXPERIMENTS.length} of {EXPERIMENTS.length} Experiments Completed
+            </h2>
+            <p className="text-xs text-slate-600 dark:text-slate-300">
+              Every experiment includes interactive runnable Python code, PDF lab manual, and 3D Flipbook.
+            </p>
+          </div>
+          <div className="text-right shrink-0">
+            <div className="font-display text-3xl sm:text-4xl font-extrabold text-accent-700 dark:text-emerald-300 leading-none">
+              100%
+            </div>
+            <div className="text-[11px] font-semibold text-accent-700 dark:text-emerald-400 mt-1">
+              Completed
+            </div>
+          </div>
+        </div>
+
+        <div className="h-3 w-full rounded-full bg-foundation-200/80 dark:bg-slate-800 border border-foundation-300/70 dark:border-slate-700 overflow-hidden">
+          <div className="h-full w-full rounded-full bg-gradient-to-r from-accent-800 via-accent-500 to-foundation-500" />
+        </div>
+
+        <div className="grid grid-cols-5 sm:grid-cols-10 gap-2">
+          {EXPERIMENTS.map((e) => (
+            <button
+              key={e.id}
+              type="button"
+              onClick={() => onOpenExp(e.id)}
+              title={`${e.code}: ${e.title}`}
+              className="flex flex-col items-center justify-center rounded-xl border border-accent-300 bg-accent-50 text-accent-800 hover:bg-accent-100 dark:bg-accent-950/60 dark:border-accent-700 dark:text-emerald-300 py-2 px-1 transition-colors"
+            >
+              <span className="font-mono text-[11px] font-bold">{String(e.id).padStart(2, '0')}</span>
+              <span className="text-[9px] font-semibold mt-0.5">Done</span>
+            </button>
+          ))}
+        </div>
+      </section>
+
       <div className="relative max-w-sm">
         <Search className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
         <input
@@ -307,36 +398,50 @@ function ExperimentsTab({ onOpenExp }) {
 
       <div className="grid md:grid-cols-2 gap-4">
         {filtered.map((exp) => (
-          <article key={exp.id} className="clean-card clean-card-hover p-5 flex flex-col justify-between gap-4">
-            <div className="space-y-2.5">
-              <div className="flex items-center justify-between text-[11px] font-mono">
-                <span className="font-bold text-accent-700 dark:text-accent-300 bg-accent-50 dark:bg-accent-900/40 px-2 py-0.5 rounded">
-                  {exp.code}
-                </span>
-                <span className="text-ink-muted">{exp.subExperiments.length} programs</span>
-              </div>
-              <h3 className="font-display text-base font-bold text-ink dark:text-ink-dark">
-                {exp.title}
-              </h3>
-              <p className="text-xs leading-relaxed text-ink-secondary dark:text-ink-darkSecondary line-clamp-2">
-                {exp.summary}
-              </p>
-              <div className="flex flex-wrap gap-1.5 pt-0.5">
-                {exp.technologies.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded bg-slate-100 dark:bg-slate-800 px-2 py-0.5 font-mono text-[10px] text-ink-secondary dark:text-ink-darkSecondary"
-                  >
-                    {tech}
+          <article key={exp.id} className="clean-card clean-card-hover overflow-hidden flex flex-col justify-between">
+            <div>
+              <button
+                type="button"
+                onClick={() => onOpenExp(exp.id)}
+                className="w-full h-28 block overflow-hidden group text-left"
+                aria-label={`Open ${exp.title}`}
+              >
+                <ExperimentVisual
+                  subject="ds"
+                  num={exp.id}
+                  className="h-full w-full transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              </button>
+              <div className="p-5 space-y-2.5">
+                <div className="flex items-center justify-between text-[11px] font-mono">
+                  <span className="font-bold text-accent-800 dark:text-emerald-300 bg-accent-50 dark:bg-accent-950/60 border border-accent-200/80 dark:border-accent-800 px-2 py-0.5 rounded">
+                    {exp.code}
                   </span>
-                ))}
+                  <span className="text-ink-muted">{exp.subExperiments.length} programs</span>
+                </div>
+                <h3 className="font-display text-base font-bold text-ink dark:text-ink-dark">
+                  {exp.title}
+                </h3>
+                <p className="text-xs leading-relaxed text-ink-secondary dark:text-ink-darkSecondary line-clamp-2">
+                  {exp.summary}
+                </p>
+                <div className="flex flex-wrap gap-1.5 pt-0.5">
+                  {exp.technologies.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded bg-slate-100 dark:bg-slate-800 px-2 py-0.5 font-mono text-[10px] text-ink-secondary dark:text-ink-darkSecondary"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <div className="flex flex-wrap items-center gap-2 px-5 py-3.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/30">
               <button
                 onClick={() => onOpenExp(exp.id)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-accent-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-accent-800"
+                className="btn-aurora inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-white"
               >
                 <Terminal className="h-3.5 w-3.5" />
                 Open Lab
@@ -345,7 +450,7 @@ function ExperimentsTab({ onOpenExp }) {
                 href={exp.flipbookUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-700 px-2.5 py-1.5 text-xs font-medium text-ink-secondary dark:text-ink-darkSecondary hover:bg-slate-50 dark:hover:bg-slate-800"
+                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-ink-secondary dark:text-ink-darkSecondary hover:border-accent-400"
               >
                 <BookOpenCheck className="h-3.5 w-3.5" />
                 Flipbook
@@ -353,7 +458,7 @@ function ExperimentsTab({ onOpenExp }) {
               <a
                 href={exp.pdfUrl}
                 download={exp.pdfFile}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-700 px-2.5 py-1.5 text-xs font-medium text-ink-secondary dark:text-ink-darkSecondary hover:bg-slate-50 dark:hover:bg-slate-800"
+                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-ink-secondary dark:text-ink-darkSecondary hover:border-accent-400"
               >
                 <Download className="h-3.5 w-3.5" />
                 PDF
