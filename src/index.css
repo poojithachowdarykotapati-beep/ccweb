@@ -75,10 +75,10 @@
   background-size: 26px 26px;
 }
 
-/* Crisp High-Contrast Cream & Forest Cards */
+/* Crisp Frosted Cream & Forest Cards (let subtle luxury background shimmer through edges) */
 .clean-card,
 .editorial-card {
-  @apply bg-[#FFFCF7]/95 dark:bg-[#13231B]/95 backdrop-blur-sm border border-[#DFD1BC] dark:border-[#274033] rounded-2xl shadow-card transition-[border-color,box-shadow,transform] duration-200 relative overflow-hidden;
+  @apply bg-[#FFFCF7]/[0.88] dark:bg-[#13231B]/[0.84] backdrop-blur-md border border-[#DFD1BC] dark:border-[#274033] rounded-2xl shadow-card transition-[border-color,box-shadow,transform] duration-200 relative overflow-hidden;
 }
 
 .dark .clean-card,
