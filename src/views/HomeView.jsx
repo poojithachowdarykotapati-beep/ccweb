@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { FACULTY_PROFILE } from '../data/facultyData';
 import HeroLibraryVisual from '../components/HeroLibraryVisual';
+import SubjectVisual from '../components/SubjectVisual';
 import {
   PROFILE,
   MODULES,
@@ -185,28 +186,23 @@ export default function HomeView({ onNavigate, ccData }) {
           {/* Cloud Computing */}
           <button
             onClick={() => onNavigate('subjects/cc')}
-            className="clean-card clean-card-hover p-6 sm:p-7 text-left flex flex-col justify-between gap-6 group"
+            className="clean-card clean-card-hover text-left flex flex-col justify-between overflow-hidden group"
           >
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-50 dark:bg-accent-900/40 text-accent-700 dark:text-accent-300">
-                  <Cloud className="h-5 w-5" />
-                </div>
-                <span className="font-mono text-[11px] font-medium text-ink-muted dark:text-ink-darkSecondary">
-                  Subject 01
-                </span>
+            <div className="w-full">
+              <div className="w-full h-36 overflow-hidden border-b border-slate-200/80 dark:border-slate-800">
+                <SubjectVisual subject="cc" className="h-full w-full transition-transform duration-300 group-hover:scale-[1.03]" />
               </div>
-              <div>
-                <h3 className="font-display text-xl font-bold text-ink dark:text-ink-dark group-hover:text-accent-700 dark:group-hover:text-accent-300 transition-colors">
+              <div className="p-6 pb-4 space-y-2">
+                <h3 className="font-display text-xl font-bold text-ink dark:text-ink-dark group-hover:text-accent-700 dark:group-hover:text-emerald-300 transition-colors">
                   Cloud Computing
                 </h3>
-                <p className="mt-1.5 text-sm text-ink-secondary dark:text-ink-darkSecondary leading-relaxed">
-                  5 CHO-aligned module PDFs with 3D Flipbooks, Experiment 1 preloaded (add your own experiments anytime), AWS/GCP tools, and Viva prep.
+                <p className="text-sm text-ink-secondary dark:text-ink-darkSecondary leading-relaxed">
+                  5 CHO-aligned module PDFs with animated visuals &amp; 3D Flipbooks, Experiment 1 preloaded (add your own anytime), AWS/GCP tools, and Viva prep.
                 </p>
               </div>
             </div>
 
-            <div className="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs">
+            <div className="w-full space-y-2.5 px-6 pb-6 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs">
               <div className="flex items-center justify-between">
                 <span className="font-semibold text-slate-700 dark:text-slate-200">
                   Lab Progress: {ccExpDone}/{ccExpTotal} Experiments
@@ -225,7 +221,7 @@ export default function HomeView({ onNavigate, ccData }) {
                 <span className="font-mono text-slate-600 dark:text-slate-400">
                   {ccModCount} Modules • {ccExpDone}/{ccExpTotal} Labs Done
                 </span>
-                <span className="inline-flex items-center gap-1 font-semibold text-accent-700 dark:text-accent-400 group-hover:gap-2 transition-all">
+                <span className="inline-flex items-center gap-1 font-semibold text-accent-700 dark:text-emerald-300 group-hover:gap-2 transition-all">
                   Open Subject <ArrowRight className="h-3.5 w-3.5" />
                 </span>
               </div>
@@ -235,28 +231,23 @@ export default function HomeView({ onNavigate, ccData }) {
           {/* Data Science */}
           <button
             onClick={() => onNavigate('subjects/ds')}
-            className="clean-card clean-card-hover p-6 sm:p-7 text-left flex flex-col justify-between gap-6 group"
+            className="clean-card clean-card-hover text-left flex flex-col justify-between overflow-hidden group"
           >
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-ink dark:text-ink-dark">
-                  <Database className="h-5 w-5" />
-                </div>
-                <span className="font-mono text-[11px] font-medium text-ink-muted dark:text-ink-darkSecondary">
-                  Subject 02
-                </span>
+            <div className="w-full">
+              <div className="w-full h-36 overflow-hidden border-b border-slate-200/80 dark:border-slate-800">
+                <SubjectVisual subject="ds" className="h-full w-full transition-transform duration-300 group-hover:scale-[1.03]" />
               </div>
-              <div>
-                <h3 className="font-display text-xl font-bold text-ink dark:text-ink-dark group-hover:text-accent-700 dark:group-hover:text-accent-300 transition-colors">
+              <div className="p-6 pb-4 space-y-2">
+                <h3 className="font-display text-xl font-bold text-ink dark:text-ink-dark group-hover:text-accent-700 dark:group-hover:text-emerald-300 transition-colors">
                   Data Science
                 </h3>
-                <p className="mt-1.5 text-sm text-ink-secondary dark:text-ink-darkSecondary leading-relaxed">
-                  Complete syllabus modules with PDFs and flipbooks, 10 runnable Python lab experiments, tools, datasets, and SQL studio.
+                <p className="text-sm text-ink-secondary dark:text-ink-darkSecondary leading-relaxed">
+                  Complete syllabus modules with animated visuals &amp; flipbooks, 10 runnable Python lab experiments, tools, datasets, and SQL studio.
                 </p>
               </div>
             </div>
 
-            <div className="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs">
+            <div className="w-full space-y-2.5 px-6 pb-6 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs">
               <div className="flex items-center justify-between">
                 <span className="font-semibold text-slate-700 dark:text-slate-200">
                   Lab Progress: {EXPERIMENTS.length}/{EXPERIMENTS.length} Experiments

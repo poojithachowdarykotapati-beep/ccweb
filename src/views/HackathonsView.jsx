@@ -44,7 +44,16 @@ export default function HackathonsView() {
         {filtered.map((h) => (
           <article
             key={h.id}
-            className="editorial-card editorial-card-hover p-6 flex flex-col justify-between gap-5"
+            role="button"
+            tabIndex={0}
+            onClick={() => setSelected(h)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setSelected(h);
+              }
+            }}
+            className="editorial-card editorial-card-hover p-6 flex flex-col justify-between gap-5 cursor-pointer group focus:outline-none focus:ring-2 focus:ring-accent-500"
           >
             <div>
               <div className="flex items-center justify-between gap-2 mb-3">
@@ -81,19 +90,13 @@ export default function HackathonsView() {
               </div>
             </div>
 
-            <div className="flex items-center justify-between pt-3 border-t border-gray-100 dark:border-gray-800">
-              <button
-                onClick={() => setSelected(h)}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-accent-700 dark:text-accent-200 hover:underline"
-              >
-                Read Case Study
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </button>
+            <div className="flex items-center justify-end pt-3 border-t border-gray-100 dark:border-gray-800">
               <a
                 href={h.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs text-ink-muted hover:text-ink dark:hover:text-ink-dark"
+                onClick={(e) => e.stopPropagation()}
+                className="inline-flex items-center gap-1 text-xs font-medium text-ink-muted hover:text-accent-700 dark:hover:text-emerald-300 transition-colors"
               >
                 Repo ↗
               </a>

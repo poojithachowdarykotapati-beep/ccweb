@@ -70,7 +70,16 @@ export default function ProjectsView() {
         {filtered.map((proj) => (
           <article
             key={proj.id}
-            className="editorial-card editorial-card-hover p-6 flex flex-col justify-between gap-5"
+            role="button"
+            tabIndex={0}
+            onClick={() => setSelected(proj)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setSelected(proj);
+              }
+            }}
+            className="editorial-card editorial-card-hover p-6 flex flex-col justify-between gap-5 cursor-pointer group focus:outline-none focus:ring-2 focus:ring-accent-500"
           >
             <div>
               <div className="flex items-center justify-between gap-2 mb-3">
@@ -101,19 +110,13 @@ export default function ProjectsView() {
               </div>
             </div>
 
-            <div className="flex items-center justify-between pt-3 border-t border-gray-100 dark:border-gray-800">
-              <button
-                onClick={() => setSelected(proj)}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-700 dark:text-accent-200 hover:underline"
-              >
-                <Layers className="h-3.5 w-3.5" />
-                View Details
-              </button>
+            <div className="flex items-center justify-end pt-3 border-t border-gray-100 dark:border-gray-800">
               <a
                 href={proj.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 dark:border-gray-700 px-3 py-1.5 text-xs font-medium text-ink-secondary dark:text-ink-darkSecondary hover:bg-gray-50 dark:hover:bg-gray-800"
+                onClick={(e) => e.stopPropagation()}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-medium text-ink-secondary dark:text-ink-darkSecondary hover:border-accent-400 hover:text-accent-700 dark:hover:text-emerald-300 transition-colors"
               >
                 <FolderGit2 className="h-3.5 w-3.5" />
                 Repository

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Cloud, Database, ArrowRight, BookOpen, FlaskConical, Wrench, Plus } from 'lucide-react';
 import { MODULES, EXPERIMENTS, TOOLS } from '../data/libraryData';
+import SubjectVisual from '../components/SubjectVisual';
 
 export default function SubjectsView({ onNavigate, ccData }) {
   const ccMods = ccData?.modules?.length || 0;
@@ -24,25 +25,25 @@ export default function SubjectsView({ onNavigate, ccData }) {
 
       <div className="grid md:grid-cols-2 gap-6">
         {/* Cloud Computing Card */}
-        <article className="clean-card clean-card-hover p-7 sm:p-8 flex flex-col justify-between gap-8">
-          <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent-50 dark:bg-accent-900/40 text-accent-700 dark:text-accent-300">
-                <Cloud className="h-6 w-6" />
+        <article className="clean-card clean-card-hover overflow-hidden flex flex-col justify-between group">
+          <div>
+            <button
+              type="button"
+              onClick={() => onNavigate('subjects/cc')}
+              className="w-full h-40 block overflow-hidden border-b border-slate-200 dark:border-slate-800 text-left"
+              aria-label="Open Cloud Computing"
+            >
+              <SubjectVisual subject="cc" className="h-full w-full transition-transform duration-300 group-hover:scale-[1.03]" />
+            </button>
+            <div className="p-6 sm:p-7 space-y-4">
+              <div>
+                <h2 className="font-display text-2xl font-bold text-ink dark:text-ink-dark">
+                  Cloud Computing
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-ink-secondary dark:text-ink-darkSecondary">
+                  Complete 22IT102003 Cloud Computing library with 5 visual CHO module PDFs, 3D Flipbooks, Experiment 1 preloaded (add your own anytime), tools, and Viva Q&amp;A.
+                </p>
               </div>
-              <span className="rounded-full bg-slate-100 dark:bg-slate-800 px-3 py-1 font-mono text-[11px] font-semibold text-ink-secondary dark:text-ink-darkSecondary">
-                SUBJECT 01
-              </span>
-            </div>
-
-            <div>
-              <h2 className="font-display text-2xl font-bold text-ink dark:text-ink-dark">
-                Cloud Computing
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-ink-secondary dark:text-ink-darkSecondary">
-                Complete 22IT102003 Cloud Computing library with 5 CHO module PDFs, 3D Flipbooks, Experiment 1 preloaded (add your own experiments anytime), tools, and Viva Q&amp;A.
-              </p>
-            </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2">
               {[
@@ -81,38 +82,41 @@ export default function SubjectsView({ onNavigate, ccData }) {
                 />
               </div>
             </div>
+            </div>
           </div>
 
-          <button
-            onClick={() => onNavigate('subjects/cc')}
-            className="btn-aurora inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-semibold text-white"
-          >
-            {ccMods + ccExpsDone === 0 ? <Plus className="h-4 w-4" /> : null}
-            Open Cloud Computing
-            <ArrowRight className="h-4 w-4" />
-          </button>
+          <div className="px-6 sm:px-7 pb-6 sm:pb-7">
+            <button
+              onClick={() => onNavigate('subjects/cc')}
+              className="btn-aurora inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold text-white"
+            >
+              {ccMods + ccExpsDone === 0 ? <Plus className="h-4 w-4" /> : null}
+              Open Cloud Computing
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          </div>
         </article>
 
         {/* Data Science Card */}
-        <article className="clean-card clean-card-hover p-7 sm:p-8 flex flex-col justify-between gap-8">
-          <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-ink dark:text-ink-dark">
-                <Database className="h-6 w-6" />
+        <article className="clean-card clean-card-hover overflow-hidden flex flex-col justify-between group">
+          <div>
+            <button
+              type="button"
+              onClick={() => onNavigate('subjects/ds')}
+              className="w-full h-40 block overflow-hidden border-b border-slate-200 dark:border-slate-800 text-left"
+              aria-label="Open Data Science"
+            >
+              <SubjectVisual subject="ds" className="h-full w-full transition-transform duration-300 group-hover:scale-[1.03]" />
+            </button>
+            <div className="p-6 sm:p-7 space-y-4">
+              <div>
+                <h2 className="font-display text-2xl font-bold text-ink dark:text-ink-dark">
+                  Data Science
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-ink-secondary dark:text-ink-darkSecondary">
+                  Full Data Science library with 5 animated visual modules, 3D Flipbooks, 10 runnable Python labs, datasets, and SQL Studio.
+                </p>
               </div>
-              <span className="rounded-full bg-accent-50 dark:bg-accent-900/40 px-3 py-1 font-mono text-[11px] font-semibold text-accent-800 dark:text-accent-200">
-                SUBJECT 02
-              </span>
-            </div>
-
-            <div>
-              <h2 className="font-display text-2xl font-bold text-ink dark:text-ink-dark">
-                Data Science
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-ink-secondary dark:text-ink-darkSecondary">
-                Full Data Science library preloaded from your dslab repository — PDFs, 3D Flipbooks, runnable Python labs, datasets, and SQL Studio.
-              </p>
-            </div>
 
             <div className="grid grid-cols-3 gap-2.5 pt-2">
               {[
@@ -133,15 +137,18 @@ export default function SubjectsView({ onNavigate, ccData }) {
                 </div>
               ))}
             </div>
+            </div>
           </div>
 
-          <button
-            onClick={() => onNavigate('subjects/ds')}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-ink dark:bg-white px-4 py-3 text-sm font-semibold text-white dark:text-ink hover:opacity-90 transition-opacity"
-          >
-            Open Data Science
-            <ArrowRight className="h-4 w-4" />
-          </button>
+          <div className="px-6 sm:px-7 pb-6 sm:pb-7">
+            <button
+              onClick={() => onNavigate('subjects/ds')}
+              className="btn-aurora inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold text-white"
+            >
+              Open Data Science
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          </div>
         </article>
       </div>
     </div>
